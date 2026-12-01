@@ -695,7 +695,7 @@ const progressOf = e => e && e.dur > 0 ? Math.min(1, e.pos / e.dur) : 0;
 /** The app icon in any colour: a soft pool of light on the icon colour + the Nuqta mark (icons/mark.png). */
 const MARK_IMG = new Image();
 MARK_IMG.onload = () => { applyTheme(); if (document.querySelector('.ap-icons')) appearanceView(); document.querySelectorAll('.lmark').forEach(i => { i.src = iconURL((typeof S !== 'undefined' && S && S.iconColor) || 'midnight', 128); }); };
-MARK_IMG.src = 'icons/mark.png';
+MARK_IMG.src = 'icons/mark.png?v=nuqta';
 function mixHex(a, b, t) {
   const pa = [1, 3, 5].map(i => parseInt(a.substr(i, 2), 16)), pb = [1, 3, 5].map(i => parseInt(b.substr(i, 2), 16));
   return '#' + pa.map((v, i) => Math.round(v + (pb[i] - v) * t).toString(16).padStart(2, '0')).join('');
@@ -4285,17 +4285,19 @@ function sentryEnvelope({ message, stack, name, version, origin, now, id }) {
 // ---- Who's watching? / Manage Profiles
 function profilesView(managing = false) {
   renderNav(null); closePop();
+  const again = !!document.querySelector('.welcome.profiles:not(.editor)');   // Manage ↔ Done: the phone panel stays put
   document.querySelectorAll('.welcome').forEach(x => x.remove());
   const list = profiles();
-  const w = document.createElement('div'); w.className = 'welcome profiles';
-  w.innerHTML = `<div class="pbox">${lumioLogo()}
+  const w = document.createElement('div'); w.className = 'welcome profiles' + (again ? ' again' : '');
+  // On phones the logo sits at the top and the rest in a panel docked at the bottom, like the sign-in screen
+  w.innerHTML = `<div class="pbox"><div class="ptop">${lumioLogo()}</div><div class="ppanel">
     <h1 class="who">${T(managing ? 'Manage Profiles' : "Who's watching? 👀")}</h1>
     <div class="pgrid">${list.map((p, i) => `<button class="ptile ${managing ? 'managing' : ''}" data-id="${esc(p.id)}" style="animation-delay:${i * 70}ms">
         <span class="pav">${avatarHTML(p.avatar, p.avatarUrl, 96)}${p.pinHash && !managing ? `<span class="plock">${ic('lock')}</span>` : ''}${managing ? '<span class="pen">✏️</span>' : ''}</span>
         <span class="pname">${esc(p.name || T('Profile'))}</span></button>`).join('')}
       ${managing && list.length < 8 ? `<button class="ptile add" id="padd" style="animation-delay:${list.length * 70}ms"><span class="pav"><span class="addbox">+</span></span><span class="pname dim">${T('Add Profile')}</span></button>` : ''}</div>
     <button class="btn outline" id="pmanage">${ic(managing ? 'check' : 'settings')}${T(managing ? 'Done' : 'Manage Profiles')}</button>
-    ${managing ? '' : `<button class="linkbtn" id="psignout">${T('Sign out')} · ${esc(SESSION?.email || '')}</button>`}</div>`;
+    ${managing ? '' : `<button class="linkbtn" id="psignout">${T('Sign out')} · ${esc(SESSION?.email || '')}</button>`}</div></div>`;
   document.body.appendChild(w);
   w.querySelectorAll('.ptile[data-id]').forEach(b => b.onclick = async () => {
     const p = profiles().find(x => x.id === b.dataset.id);
