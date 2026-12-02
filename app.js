@@ -951,7 +951,7 @@ function mountTrailer(box, key, { muted = true, loop = false, controls = false, 
   f.className = 'yt'; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.tabIndex = -1; f.setAttribute('aria-hidden', 'true');
   // Always starts muted: every browser lets a muted video play by itself, while Safari (iPhone and Mac) freezes a
   // trailer that tries to start with sound. The sound is turned on right after it starts moving, if the browser allows.
-  f.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(key)}?autoplay=1&mute=1&controls=${controls ? 1 : 0}&rel=0&playsinline=1&modestbranding=1&iv_load_policy=3&disablekb=${controls ? 0 : 1}&fs=0&enablejsapi=1&origin=${encodeURIComponent(location.origin)}${loop ? '&loop=1&playlist=' + encodeURIComponent(key) : ''}`;
+  f.src = (window.LumioTV ? LumioTV.trailer : u => u)(`https://www.youtube-nocookie.com/embed/${encodeURIComponent(key)}?autoplay=1&mute=1&controls=${controls ? 1 : 0}&rel=0&playsinline=1&modestbranding=1&iv_load_policy=3&disablekb=${controls ? 0 : 1}&fs=0&enablejsapi=1&origin=${encodeURIComponent(location.origin)}${loop ? '&loop=1&playlist=' + encodeURIComponent(key) : ''}`);
   let played = false, wantSound = !muted, soundAt = 0;
   const cmd = (func, args = []) => f.contentWindow?.postMessage(JSON.stringify({ event: 'command', func, args }), '*');
   const trySound = () => { soundAt = performance.now(); cmd('unMute'); cmd('setVolume', [100]); cmd('playVideo'); onSound && onSound(true); };
@@ -1062,7 +1062,9 @@ function streamScore(s, orig) {
   if (/\[(RD|TB|AD|PM|DL|ED|OC|PK)\+]/.test(s.label) || s.label.includes('⚡')) sc += 400;
   sc += { '4K': 260, '1080p': 200, '720p': 110 }[s.q] ?? 70;
   if (/\b(CAM|HDCAM|TS|TELESYNC|HDTS|TC)\b/.test(up)) sc -= 900;
-  if (s.h === 'Dolby Vision') sc += /HDR/.test(up) ? 25 : 0; else if (s.h) sc += 20;
+  // Samsung TVs don't play Dolby Vision: a Dolby Vision-only copy shows purple and green there (one that also carries
+  // HDR10 plays as HDR10)
+  if (s.h === 'Dolby Vision') sc += /HDR/.test(up) ? 25 : window.LumioTV ? -1500 : 0; else if (s.h) sc += 20;
   if (s.imax) sc += squareScreen() ? 40 : 15;                     // more picture; never outranks a sharper resolution
   sc += containerScore(s, isIOS() || SAFARI);                      // Safari / iPhone can't play MKV: a copy they can play first
   // Sound the browser can actually play: no browser decodes DTS or TrueHD, and only Safari (Apple) decodes Dolby
@@ -1070,7 +1072,7 @@ function streamScore(s, orig) {
   const dts = /\bDTS\b|DTS-HD|DTS:X/.test(up) || s.a === 'DTS:X' || s.a === 'DTS-HD MA', truehd = s.a === 'Dolby TrueHD' || /TRUE-?HD/.test(up);
   const dolby = ['Dolby Atmos', 'Dolby Digital+', 'Dolby Digital'].includes(s.a);
   if (dts || truehd) sc -= 700;
-  else if (dolby) sc += SAFARI ? 10 : -700;
+  else if (dolby) sc += SAFARI || window.LumioTV ? 10 : -700;   // Safari and Samsung TVs play Dolby sound
   if (/\bAAC\b|\bOPUS\b|\bMP3\b/.test(up)) sc += 60;
   sc += Math.min(s.gb || 0, 60) / 6;
   const seeds = +((text.match(/👤\s*(\d+)/) || [])[1] ?? NaN);
@@ -1465,7 +1467,8 @@ document.addEventListener('click', e => {
 });
 
 // ============================================================================ home
-const heroSrc = (x, wide) => wide ? IMG + 'w1280' + x.backdrop_path : IMG + 'w780' + (x.poster_path || x.backdrop_path);
+// (the Samsung TV app: the full-size picture, sharp on a big screen)
+const heroSrc = (x, wide) => wide ? IMG + (window.LumioTV ? 'original' : 'w1280') + x.backdrop_path : IMG + 'w780' + (x.poster_path || x.backdrop_path);
 async function homeView(token) {
   view.innerHTML = `<div class="sk" style="height:min(560px,78vh);border-radius:0"></div>${skeletonRows()}`;
   const [trend, popM, popT, now, air, topM, topT] = await Promise.all([
@@ -2408,7 +2411,8 @@ function needLib(k) {
     document.head.appendChild(sc);
   }));
 }
-const needsHls = url => /\.m3u8(\?|$)/i.test(url) && !document.createElement('video').canPlayType('application/vnd.apple.mpegurl');
+// (the Samsung TV app's player plays HLS itself)
+const needsHls = url => !window.LumioTV && /\.m3u8(\?|$)/i.test(url) && !document.createElement('video').canPlayType('application/vnd.apple.mpegurl');
 
 // ============================================================================ little moments (same as the apps)
 /** A star / heart flies from the middle of the screen (where menus open) — or out of the card — to the card. */
@@ -3105,6 +3109,7 @@ const stripTimes = (t, d) => {
 const stripJump = (t, cur) => { const d = t - cur; return Math.abs(d) < 1000 ? '' : (d > 0 ? '+' : '−') + fmt(Math.abs(d)); };
 /** Seek previews in the website player: a muted copy of the video jumps to the spot and its picture is kept. */
 function seekPictures(url) {
+  if (window.LumioTV) return null;   // the Samsung TV app: one copy of the video at a time
   // plain video files only (like the apps): streamed playlists (.m3u8 / .mpd) have no cheap way to jump around
   if (!/^https?:|^blob:/i.test(url || '') || /\.(m3u8|mpd)(\?|$)/i.test(url)) return null;
   // on the page (invisible): browsers only paint frames for a video that is part of the page and allowed to load
@@ -3176,7 +3181,8 @@ function openPlayer() {
           <span class="p-clock" id="ptime">${live ? '' : '0:00 / 0:00'}</span></div></div>
     </div>`;
   document.body.appendChild(el); document.body.style.overflow = 'hidden';
-  const v = $('video', el); PLAYER.el = el; PLAYER.v = v;
+  // the Samsung TV app plays through Samsung's own player (web/tv/tv.js), which stands in for the video element
+  const v = window.LumioTV ? LumioTV.video(el) : $('video', el); PLAYER.el = el; PLAYER.v = v;
   const ui = $('#pui', el), spin = $('#spin', el);
   const st = { segs: [], filters: store.get('filters', {})[titleKey(r)] || [], handled: new Set(), markStart: null, size: 0, subs: [] };
   PLAYER.st = st;
@@ -3985,6 +3991,7 @@ async function emailSession(mode, email, pw) {
 }
 
 async function loginView() {
+  if (window.LumioTV) return LumioTV.signIn();   // the Samsung TV app: QR code sign-in, like Lumio on Android TV
   const w = signInShell();
   w.querySelector('.slang').onclick = () => { const l = S.lang === 'ar' ? 'en' : 'ar'; raw.set('lumio.deviceLang', l); S.lang = l; applyLang(); loginView(); };
   const signedIn = async (j, method) => { saveSession(j); rememberSignIn(method); await afterSignIn(); w.remove(); };
