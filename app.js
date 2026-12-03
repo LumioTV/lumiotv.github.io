@@ -329,6 +329,7 @@ const P = {
   prevT: 'M6 6h2v12H6zm3.5 6l8.5 6V6z',
   logout: 'M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z',
   cal: 'M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zM9 14H7v-2h2v2zm4 0h-2v-2h2v2zm4 0h-2v-2h2v2zm-8 4H7v-2h2v2zm4 0h-2v-2h2v2zm4 0h-2v-2h2v2z',
+  srcs: 'M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-8 12.5v-9l6 4.5-6 4.5z',
   lang: 'M12.87 15.07l-2.54-2.51.03-.03A17.52 17.52 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7l1.62-4.33L19.12 17h-3.24z',
 };
 const ic = (name, extra = '') => `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" ${extra}><path d="${P[name]}"/></svg>`;
@@ -1060,7 +1061,10 @@ function streamScore(s, orig) {
   if (langs.size && !langs.has(o) && !langs.has('en') && !multi) sc -= 2000;
   if (/\b(DUB|DUBBED|DUBBING|DUBLADO|LEKTOR)\b/.test(up) && !langs.has(o) && !multi) sc -= 600;
   if (/\[(RD|TB|AD|PM|DL|ED|OC|PK)\+]/.test(s.label) || s.label.includes('⚡')) sc += 400;
-  sc += { '4K': 260, '1080p': 200, '720p': 110 }[s.q] ?? 70;
+  // the Samsung TV app: a 4K TV with Samsung's own player, so the sharpest copy it can play comes first
+  sc += (window.LumioTV ? { '4K': 560, '1080p': 300, '720p': 120 } : { '4K': 260, '1080p': 200, '720p': 110 })[s.q] ?? 70;
+  if (window.LumioTV && s.h === 'HDR10+') sc += 30;                // Samsung's own HDR
+  if (window.LumioTV && s.h && (s.h !== 'Dolby Vision' || /HDR/.test(up))) sc += 120;   // HDR before SDR at the same size
   if (/\b(CAM|HDCAM|TS|TELESYNC|HDTS|TC)\b/.test(up)) sc -= 900;
   // Samsung TVs don't play Dolby Vision: a Dolby Vision-only copy shows purple and green there (one that also carries
   // HDR10 plays as HDR10)
@@ -1071,7 +1075,7 @@ function streamScore(s, orig) {
   // Digital / Digital+ / Atmos — elsewhere those play as a silent picture. AAC / Opus / MP3 play everywhere.
   const dts = /\bDTS\b|DTS-HD|DTS:X/.test(up) || s.a === 'DTS:X' || s.a === 'DTS-HD MA', truehd = s.a === 'Dolby TrueHD' || /TRUE-?HD/.test(up);
   const dolby = ['Dolby Atmos', 'Dolby Digital+', 'Dolby Digital'].includes(s.a);
-  if (dts || truehd) sc -= 700;
+  if (dts || truehd) sc -= window.LumioTV ? 0 : 700;             // Samsung TVs play these too
   else if (dolby) sc += SAFARI || window.LumioTV ? 10 : -700;   // Safari and Samsung TVs play Dolby sound
   if (/\bAAC\b|\bOPUS\b|\bMP3\b/.test(up)) sc += 60;
   sc += Math.min(s.gb || 0, 60) / 6;
@@ -1094,7 +1098,8 @@ function playTraits(s) {
     : ['Dolby Atmos', 'Dolby Digital+', 'Dolby Digital'].includes(s.a) || /\bDDP?\b|EAC3|\bAC3\b|ATMOS/.test(up) ? 'dolby' : /\bAAC\b/.test(up) ? 'aac' : '';
   return [`c:${containerOf(s) || '?'}`, codec && `v:${codec}`, `h:${s.h || 'sdr'}`, sound && `a:${sound}`, s.addon && `src:${s.addon}`].filter(Boolean);
 }
-const PLAYS_KEY = 'lumio.plays';
+// the Samsung TV keeps its own (fresh) record: what failed on it during its early builds says nothing about it now
+const PLAYS_KEY = globalThis.LumioTV ? 'lumio.plays.tv2' : 'lumio.plays';
 /** A copy with these [traits] played well (+1) or wouldn't play here (−1). */
 function learnPlay(traits, ok) {
   if (!traits?.length) return;
@@ -1103,7 +1108,10 @@ function learnPlay(traits, ok) {
   raw.set(PLAYS_KEY, m);
 }
 /** The bonus (or penalty) for a copy from what has played on this device. */
-const playBonus = (s, m = raw.get(PLAYS_KEY, {})) => playTraits(s).reduce((sum, t) => sum + (m[t] || 0), 0) * 120;
+const playBonus = (s, m = raw.get(PLAYS_KEY, {})) => {
+  const b = playTraits(s).reduce((sum, t) => sum + (m[t] || 0), 0) * 120;
+  return globalThis.LumioTV ? Math.max(-240, Math.min(240, b)) : b;   // on the TV it can't outweigh 4K and HDR
+};
 
 const rankStreams = (list, orig) => { const m = raw.get(PLAYS_KEY, {}); return list.map(s => [s, streamScore(s, orig) + playBonus(s, m)]).sort((a, b) => b[1] - a[1]).map(x => x[0]); };
 const AUDIO_RANK = ['Dolby Atmos', 'Dolby TrueHD', 'DTS:X', 'DTS-HD MA', 'Dolby Digital+', 'Dolby Digital'];
@@ -1225,6 +1233,12 @@ try {
 } catch (e) {}
 const scoreSlot = (type, id, cls = '') => { const k = scoreKey(type, id), s = SCORES.known[k];
   return `<span class="sc ${cls}" data-sc="${k}"${s ? ' data-done="1"' : ''}>${scorePills(s)}</span>`; };
+/** Scores for titles drawn outside the page (the TV's Lightning pages): the known ones, after asking for the rest. */
+async function scoresFor(keys) {
+  const now = Date.now(), want = keys.filter(k => !SCORES.known[k] && !((SCORES.rest[k] || 0) > now));
+  if (want.length) { want.forEach(k => SCORES.pending.add(k)); clearTimeout(SCORES.timer); SCORES.timer = 0; await scoresFlush(); }
+  return Object.fromEntries(keys.filter(k => SCORES.known[k]).map(k => [k, SCORES.known[k]]));
+}
 function scoresWant(el) {
   const k = el.dataset.sc;
   if (SCORES.known[k]) { el.innerHTML = scorePills(SCORES.known[k]); el.dataset.done = '1'; return; }
@@ -1470,6 +1484,7 @@ document.addEventListener('click', e => {
 // (the Samsung TV app: the full-size picture, sharp on a big screen)
 const heroSrc = (x, wide) => wide ? IMG + (window.LumioTV ? 'original' : 'w1280') + x.backdrop_path : IMG + 'w780' + (x.poster_path || x.backdrop_path);
 async function homeView(token) {
+  if (window.LumioTV && LumioTV.fastHome && LumioTV.fastHome()) { view.innerHTML = ''; return; }   // Samsung TV: the fast home (test)
   view.innerHTML = `<div class="sk" style="height:min(560px,78vh);border-radius:0"></div>${skeletonRows()}`;
   const [trend, popM, popT, now, air, topM, topT] = await Promise.all([
     api.trending(), api.list('movie', 'popular'), api.list('tv', 'popular'), api.list('movie', 'now_playing'),
@@ -1519,6 +1534,7 @@ async function homeView(token) {
   const timer = setInterval(() => {
     if (!track.isConnected) return clearInterval(timer);
     if (document.hidden) return;
+    if (window.LumioTV && track.parentElement.contains(document.activeElement)) return;   // TV: not while you're on its buttons
     track.scrollTo({ left: ((idx + 1) % hero.length) * track.clientWidth, behavior: 'smooth' });
   }, 7000);
 }
@@ -1933,6 +1949,7 @@ function soccerView() {
  * playlist", then the free channels by country and by type. Each row: its picture on its colours, name and count.
  */
 async function liveTvView(token) {
+  if (window.LumioTV && LumioTV.fastLive && LumioTV.fastLive()) { view.innerHTML = ''; return; }   // Samsung TV: drawn with Lightning
   if (needsHls('x.m3u8')) setTimeout(() => needLib('hls'), 1500);   // channels are HLS: have the player library ready before one is picked
   const favs = S.favs || [], recents = S.recents || [];
   const cols = [['#2563EB', '#0B1E45'], ['#9333EA', '#2A0B45'], ['#0D9488', '#052A26'], ['#EA580C', '#3A1505']];
@@ -2056,7 +2073,28 @@ function addPlaylistSheet() {
   bg.onclick = e => { if (e.target === bg) bg.remove(); };
 }
 
+/** One page of a catalog's titles (a category, franchise, studio, decade, curated list), for its type and sort. */
+async function catalogPage(kind, key, info, sorts, myType, mySort, page) {
+  let res = [];
+  try {
+    const sort = sorts.find(s => s[0] === mySort);
+    if (info.franchise && info.franchise.cols.length) {
+      if (page === 1) {
+        const all = await api.parts(info.franchise.cols), by = {
+          order: (a, b) => a.release_date.localeCompare(b.release_date), new: (a, b) => b.release_date.localeCompare(a.release_date),
+          top: (a, b) => (b.vote_average || 0) - (a.vote_average || 0), popular: (a, b) => (b.popularity || 0) - (a.popularity || 0) };
+        res = all.sort(by[mySort] || by.order);
+      }
+    } else if (kind === 'discover') {
+      if (key === 'foryou') res = await forYou();
+      else if (key === 'trending') res = await api.trending(myType, 'week', page);
+      else res = await api.list(myType, key, page);
+    } else res = await api.discover(myType, (myType === 'movie' ? info.mq : info.tq) || '', myType === 'movie' ? sort[2] : sort[3], page);
+  } catch (e) { res = []; }
+  return res;
+}
 async function catalogView(kind, key, token) {
+  if (window.LumioTV && LumioTV.fastCatalog && LumioTV.fastCatalog(kind, key)) { view.innerHTML = ''; return; }   // Samsung TV: drawn with Lightning
   const info = catalogInfo(kind, key);
   if (!info) { location.replace('#/home'); return; }
   if (info.service) {
@@ -2088,22 +2126,7 @@ async function catalogView(kind, key, token) {
     if (st.loading || st.end) return; st.loading = true;
     const page = st.page + 1, myType = st.type, mySort = st.sort;
     if (!st.items.length) grid.innerHTML = Array.from({ length: 12 }, () => '<div class="sk" style="aspect-ratio:2/3"></div>').join('');
-    let res = [];
-    try {
-      const sort = sorts.find(s => s[0] === mySort);
-      if (info.franchise && info.franchise.cols.length) {
-        if (page === 1) {
-          const all = await api.parts(info.franchise.cols), by = {
-            order: (a, b) => a.release_date.localeCompare(b.release_date), new: (a, b) => b.release_date.localeCompare(a.release_date),
-            top: (a, b) => (b.vote_average || 0) - (a.vote_average || 0), popular: (a, b) => (b.popularity || 0) - (a.popularity || 0) };
-          res = all.sort(by[mySort] || by.order);
-        }
-      } else if (kind === 'discover') {
-        if (key === 'foryou') res = await forYou();
-        else if (key === 'trending') res = await api.trending(myType, 'week', page);
-        else res = await api.list(myType, key, page);
-      } else res = await api.discover(myType, (myType === 'movie' ? info.mq : info.tq) || '', myType === 'movie' ? sort[2] : sort[3], page);
-    } catch (e) { res = []; }
+    const res = await catalogPage(kind, key, info, sorts, myType, mySort, page);
     if (myType !== st.type || mySort !== st.sort || !grid.isConnected) return;
     st.loading = false; st.page = page;
     const seen = new Set(st.items.map(x => x.media_type + x.id));
@@ -2393,7 +2416,7 @@ async function streamsView(type, id, season, episode, token) {
     $('#sfil').querySelectorAll('.chip').forEach((b, i) => b.onclick = () => { filter = filters[i]; draw(); });
     const shown = streams.filter(s => filter === 'All' || (filter === 'IMAX' ? s.imax : filter === 'Dolby Vision' ? s.h === filter : filter === 'Atmos' ? s.a === 'Dolby Atmos' : s.addon === filter || s.q === filter));
     list.innerHTML = shown.map(card).join('');
-    list.querySelectorAll('.source').forEach(b => b.onclick = () => { const s = streams[+b.dataset.i]; play(s.url, { addon: s.addon, traits: playTraits(s) }); });
+    list.querySelectorAll('.source').forEach(b => b.onclick = () => { const s = streams[+b.dataset.i]; play(s.url, { addon: s.addon, traits: playTraits(s), tags: streamTags(s) }); });
   };
   draw();
 }
@@ -2670,13 +2693,14 @@ async function quickPlay(type, id, season, episode) {
     $('#qp-t', card).textContent = titleOf(d) + (season != null ? `  ·  S${season} • E${episode}` : '');
     const imdb = d.imdb_id || d.external_ids?.imdb_id;
     if (!imdb || !S.addons.some(a => supports(a, 'stream'))) return manual();
-    const ranked = rankStreams(await getStreams(type, imdb, season, episode), d.original_language), best = ranked[0];
+    // the Samsung TV uses (or waits for) the look-up already made while you were on the title
+    const ranked = window.LumioTV ? (await streamsFor(type, id, season, episode)).ranked : rankStreams(await getStreams(type, imdb, season, episode), d.original_language), best = ranked[0];
     if (my !== QP) return;
     if (!best) return manual('No stream found — choose one yourself');
     done();
     startPlayer({ url: best.url, title: titleOf(d), subtitle: season != null ? `S${season} • E${episode}` : yearOf(d), type, id, imdb, season, episode, poster: d.poster_path, backdrop: d.backdrop_path, addon: best.addon,
-      traits: playTraits(best),
-      alts: [...new Map(ranked.filter(x => x.url !== best.url && !((isIOS() || SAFARI) && containerOf(x) === 'mkv')).map(x => [x.url, { url: x.url, addon: x.addon, traits: playTraits(x) }])).values()].slice(0, 3) });
+      traits: playTraits(best), tags: streamTags(best),
+      alts: [...new Map(ranked.filter(x => x.url !== best.url && !((isIOS() || SAFARI) && containerOf(x) === 'mkv')).map(x => [x.url, { url: x.url, addon: x.addon, traits: playTraits(x), tags: streamTags(x) }])).values()].slice(0, 3) });
   } catch { manual(); }
 }
 /** Click = [tap]; touch-and-hold or right-click = [hold] (used for Play buttons and episodes). */
@@ -3062,6 +3086,44 @@ function parseFilter(text) {
 }
 const segLabel = k => ({ intro: 'Skip Intro', recap: 'Skip Recap', credits: 'Skip Credits', preview: 'Skip Preview' }[k] || 'Skip Scene');
 
+/** What the player shows about a copy at the top: picture (4K, HDR…), IMAX and sound, read from its description. */
+const streamTags = x => ({ q: x.q || '', h: x.h || '', a: x.a || '', imax: !!x.imax });
+/**
+ * A title's (or episode's) copies from your addons, ranked as on the sources page, kept for 10 minutes and asked for
+ * once even when several parts of the app want them at the same time: the player's Sources list, and on the Samsung
+ * TV the Play button (looked up ahead while you're on a title, so Play starts at once).
+ */
+const STREAMS = new Map();
+function streamsFor(type, id, season, episode) {
+  const key = [type, id, season ?? '', episode ?? ''].join(':'), hit = STREAMS.get(key);
+  if (hit && Date.now() - hit.t < 10 * 6e4) return hit.p;
+  const p = (async () => {
+    const d = await api.details(type, id), imdb = d.imdb_id || d.external_ids?.imdb_id;
+    if (!imdb || !S.addons.some(a => supports(a, 'stream'))) return { d, imdb, ranked: [] };
+    return { d, imdb, ranked: rankStreams(await getStreams(type, imdb, season, episode), d.original_language) };
+  })();
+  STREAMS.set(key, { t: Date.now(), p });
+  p.then(v => { if (!v.ranked.length) STREAMS.delete(key); }, () => STREAMS.delete(key));
+  return p;
+}
+const playerStreams = r => streamsFor(r.type, r.id, r.season, r.episode).then(v => v.ranked);
+/**
+ * Samsung TV, like Netflix: while you're on a title its copies are looked up ahead (resting on a movie's poster, or on
+ * its page), and on its page the best one is asked for ahead too (its first megabyte), so the server has it ready
+ * and Play starts straight away.
+ */
+const WARMED = new Set();
+async function prewarm(type, id, season, episode, lookOnly) {
+  try {
+    const { ranked } = await streamsFor(type, id, season, episode), best = ranked[0];
+    // only a copy your debrid service already has (⚡): asking for any other would start a download there
+    if (lookOnly || !best || WARMED.has(best.url) || !srcInfo(best).instant) return;
+    WARMED.add(best.url);
+    const ac = new AbortController(); setTimeout(() => ac.abort(), 8000);
+    const res = await fetch(best.url, { mode: 'no-cors', headers: { Range: 'bytes=0-1048575' }, signal: ac.signal });
+    if (res.body) { const rd = res.body.getReader(); let n = 0; while (n < 1048576) { const c = await rd.read(); if (c.done) break; n += c.value.length; } ac.abort(); }
+  } catch (e) { /* only a head start */ }
+}
 function startPlayer(req) {
   const e = libEntry(req.type, req.id);
   req.start = req.resumeAt != null ? req.resumeAt * 1000 : e && e.season == req.season && e.episode == req.episode && isContinue(e) ? e.pos : 0;
@@ -3167,7 +3229,7 @@ function openPlayer() {
   el.innerHTML = `<video playsinline webkit-playsinline preload="auto" x-webkit-airplay="allow"></video>
     <div class="spinner" id="spin"></div>
     <div class="p-ui" id="pui">
-      <div class="p-top"><button class="p-ic" id="pclose" aria-label="${T('Back')}">${ic('back')}</button><span class="p-sp"></span>
+      <div class="p-top"><button class="p-ic" id="pclose" aria-label="${T('Back')}">${ic('back')}</button><span class="p-sp"></span>${live ? '' : '<div class="p-tags" id="ptags"></div>'}
         ${r.id && !r.local && !live ? `<button class="p-ic pparty" id="pparty" aria-label="${T('Watch party')}">${ic('group')}</button>` : ''}<button class="p-ic" id="pair" aria-label="AirPlay">${ic('airplay')}</button><button class="p-ic" id="ppip" aria-label="Picture in picture">${ic('pip')}</button></div>
       <div class="p-mid">${zap ? `<button class="p-ic big" id="prew" aria-label="${T('Previous channel')}">${ic('prevT')}</button>` : live ? '<span class="p-gap"></span>' : `<button class="p-ic big" id="prew" aria-label="Back 10 seconds">${ic10('rew')}</button>`}
         <div class="p-pwrap"><button class="p-play" id="ppp" aria-label="Play or pause">${ic('play')}</button><i class="p-ring" id="pring"></i></div>
@@ -3176,7 +3238,7 @@ function openPlayer() {
         <div class="p-title">${live ? `<span class="p-live">${T('LIVE')}</span>` : ''}<b>${esc(r.title)}</b></div>
         <div class="p-meta" id="pmeta">${esc(r.subtitle || '')}</div><div class="p-next" id="pnext"></div>
         ${live ? '<div class="p-prog" id="pprog" hidden><i></i></div>' : `<div class="p-seek" id="seek"><div class="p-strip" id="pstrip" hidden><canvas width="320" height="180"></canvas><div class="mid"><canvas width="320" height="180"></canvas><b></b><small></small></div><canvas width="320" height="180"></canvas></div><div class="tr"><div class="buf" id="sbuf"></div><div class="cur" id="scur"></div></div><div class="th" id="sth"></div></div>`}
-        <div class="p-row"><div class="p-btns"><button id="bsub">${ic('subs')}<span>${T("Subtitles")}</span></button><button id="baud">${ic('audio')}<span>${T("Audio")}</span></button>${live ? '' : `<button id="bspd">${ic('speed')}<span>${T("Speed")}</span></button>`}
+        <div class="p-row"><div class="p-btns">${r.id && !r.local && !live ? `<button id="bsrc">${ic('srcs')}<span>${T("Sources")}</span></button>` : ''}<button id="bsub">${ic('subs')}<span>${T("Subtitles")}</span></button><button id="baud">${ic('audio')}<span>${T("Audio")}</span></button>${live ? '' : `<button id="bspd">${ic('speed')}<span>${T("Speed")}</span></button>`}
           <button id="bsize">${ic('aspect')}<span>${T("Size")}</span></button>${live ? '' : `<button id="bscn">${ic('eyeOff')}<span>${T("Scenes")}</span></button>`}<button id="bopen">${ic('open')}<span>${T("Open in…")}</span></button><button id="bfull">${ic('full')}<span>${T("Full screen")}</span></button></div>
           <span class="p-clock" id="ptime">${live ? '' : '0:00 / 0:00'}</span></div></div>
     </div>`;
@@ -3206,6 +3268,17 @@ function openPlayer() {
     b.innerHTML = `<i></i><div>${a.label ? `<b>${T('Rated')} ${esc(a.label)}</b>` : ''}${a.adv.length ? `<span>${a.adv.map(x => T(x).toLowerCase()).join(', ')}</span>` : ''}</div>`;
     setTimeout(() => { if (PLAYER.el !== el) return; el.appendChild(b); setTimeout(() => { b.classList.add('out'); setTimeout(() => b.remove(), 800); }, 7000); }, 1200);
   }, { once: true });
+
+  // ---- picture and sound tags at the top (as in the apps): the size the video really is once it's open, else what
+  // the copy's description says; HDR kind, IMAX and Dolby / DTS sound from the description
+  const drawTags = () => {
+    const box = $('#ptags', el); if (!box) return;
+    const t = r.tags || {}, vh = v.videoHeight || 0, vw = v.videoWidth || 0;
+    const res = vh >= 2000 || vw >= 3800 ? '4K' : vh >= 1000 || vw >= 1900 ? '1080p' : vh >= 700 ? '720p' : t.q;
+    const list = [t.imax && ['IMAX', 'teal'], res && [res, ''], t.h && [t.h === 'HDR' ? 'HDR10' : t.h, 'gold'], t.a && /Dolby|DTS/.test(t.a) && [t.a, 'blue']].filter(Boolean);
+    box.innerHTML = list.map(([x, c]) => `<span class="p-tag ${c}">${esc(x)}</span>`).join('');
+  };
+  drawTags(); v.addEventListener('loadedmetadata', drawTags);
 
   // ---- controls visibility
   let hideT;
@@ -3239,14 +3312,16 @@ function openPlayer() {
     if (r.alts?.length && !v.currentTime) {
       const [next, ...rest] = r.alts;
       toast(T('Trying another copy…'));
-      return startPlayer(Object.assign({}, r, { url: next.url, addon: next.addon, traits: next.traits, alts: rest, resumeAt: r.start ? r.start / 1000 : undefined }));
+      return startPlayer(Object.assign({}, r, { url: next.url, addon: next.addon, traits: next.traits, tags: next.tags, alts: rest, resumeAt: r.start ? r.start / 1000 : undefined }));
     }
     const mkv = /\.(mkv|avi)(\?|$)/i.test(r.url);
     const box = document.createElement('div'); box.className = 'p-err';
-    box.innerHTML = `<div><h3>Can't play this here</h3><p class="dim">${mkv ? "Safari can't play MKV files. Open it in Infuse or VLC instead (both free on the App Store)." : 'This source failed to load in Safari. Try another source, or open it in another player.'}</p>
-      <div class="row-btns" style="justify-content:center"><button class="btn white" id="eopen">${ic('open')}${T("Open in…")}</button><button class="btn tonal" id="eclose">${T("Close")}</button></div></div>`;
+    const srcBtn = r.id && !r.local && !live ? `<button class="btn ${window.LumioTV ? 'white' : 'tonal'}" id="esrc">${ic('srcs')}${T("Sources")}</button>` : '';
+    box.innerHTML = `<div><h3>${T("Can't play this here")}</h3><p class="dim">${window.LumioTV ? T("This copy won't play on this TV. Pick another one from Sources.") : mkv ? "Safari can't play MKV files. Open it in Infuse or VLC instead (both free on the App Store)." : 'This source failed to load in Safari. Try another source, or open it in another player.'}</p>
+      <div class="row-btns" style="justify-content:center">${window.LumioTV ? '' : `<button class="btn white" id="eopen">${ic('open')}${T("Open in…")}</button>`}${srcBtn}<button class="btn tonal" id="eclose">${T("Close")}</button></div></div>`;
     el.appendChild(box); loading(false);
-    $('#eopen', box).onclick = openIn; $('#eclose', box).onclick = () => closePlayer();
+    $('#eopen', box) && ($('#eopen', box).onclick = openIn); $('#eclose', box).onclick = () => closePlayer();
+    $('#esrc', box) && ($('#esrc', box).onclick = () => { box.remove(); sourcesSheet(); });
   });
 
   // ---- buttons
@@ -3269,6 +3344,28 @@ function openPlayer() {
     sheet('Audio', Array.from(at).map((t, i) => ({ t: t.label || langName(t.language) || `Track ${i + 1}`, s: langName(t.language) || '', on: t.enabled, fn: () => { for (let j = 0; j < at.length; j++) at[j].enabled = j === i; } })));
   };
   $('#bsub', el).onclick = subtitlesSheet;
+  $('#bsrc', el) && ($('#bsrc', el).onclick = sourcesSheet);
+  /**
+   * Sources: every copy your addons have for this title or episode, sharpest first (4K, 1080p, 720p…, the best of each
+   * first); pick one to switch to it at the same spot. On the Samsung TV a copy it can't show right says so.
+   */
+  async function sourcesSheet() {
+    sheet('Sources', [{ t: 'Finding servers…', icon: 'sync', keep: true }]);
+    const list = await playerStreams(r).catch(() => null);
+    if (PLAYER.el !== el || !$('.sheet')) return;
+    if (!list || !list.length) return sheet('Sources', [{ t: list ? "Other sources aren't available for this video." : "Couldn't load sources.", icon: 'info' }]);
+    const RES = ['4K', '1080p', '720p'], rank = x => RES.includes(x.q) ? RES.indexOf(x.q) : 3;
+    const shown = [...list].map((x, i) => [x, i]).sort((a, b) => rank(a[0]) - rank(b[0]) || a[1] - b[1]).map(x => x[0]);
+    const kept = RES.concat('').flatMap(q => shown.filter(x => (RES.includes(x.q) ? x.q : '') === q).slice(0, 20));
+    sheet('Sources', kept.map(x => {
+      const n = srcInfo(x), up = (x.label + ' ' + x.details).toUpperCase();
+      const warn = window.LumioTV && x.h === 'Dolby Vision' && !/HDR/.test(up) ? T('Dolby Vision only: shows purple on Samsung TVs') : '';
+      return { t: [x.q || 'SD', x.imax && 'IMAX', x.h, x.a, n.source].filter(Boolean).join(' · '),
+        s: [warn ? '⚠ ' + warn : '', n.size, n.codec, n.multi && T('Multi audio'), x.addon, n.site].filter(Boolean).join('  ·  '),
+        on: x.url === r.url, fn: () => { if (x.url !== r.url) startPlayer(Object.assign({}, r, { url: x.url, addon: x.addon, traits: playTraits(x), tags: streamTags(x), alts: [], resumeAt: v.currentTime || (r.start ? r.start / 1000 : undefined) })); } };
+    }));
+  }
+
   $('#bscn', el) && ($('#bscn', el).onclick = scenesSheet);
   $('#bopen', el).onclick = openIn;
 
@@ -3342,7 +3439,24 @@ function openPlayer() {
   function selectText(idx) {
     for (let i = 0; i < v.textTracks.length; i++) v.textTracks[i].mode = i === idx ? 'showing' : 'disabled';
     if (airplaying()) { if (idx < 0) airplaySubsOff(); else airplaySubs(); }
+    if (st.subDelay) { setTimeout(alignSubs, 300); setTimeout(alignSubs, 1500); }   // a track's lines arrive a moment after it's picked
   }
+  /** Subtitle timing: the TV's player moves them itself; in a browser each line of the tracks is moved. */
+  function alignSubs() {
+    const d = st.subDelay || 0;
+    if ('subDelay' in v) { v.subDelay = d; return; }
+    for (const t of Array.from(v.textTracks)) {
+      const by = (d - (t._shift || 0)) / 1000;
+      if (!by || !t.cues || !t.cues.length) continue;
+      for (const c of Array.from(t.cues)) { c.endTime = Math.max(0, c.endTime + by); c.startTime = Math.max(0, c.startTime + by); }
+      t._shift = d;
+    }
+  }
+  function shiftSubs(ms) {
+    st.subDelay = Math.max(-30000, Math.min(30000, (st.subDelay || 0) + ms));
+    alignSubs();
+  }
+  const delayText = d => !d ? T('In sync') : `${d > 0 ? '+' : '−'}${(Math.abs(d) / 1000).toFixed(2)} s`;
   async function addFromText(text, name, lang) { const vtt = /\.(ass|ssa)$/i.test(name) || /^\[Script Info\]/m.test(text) ? assToVtt(text) : srtToVtt(text); addTrack(vtt, name, lang); }
   function subtitlesSheet() {
     const tt = Array.from(v.textTracks).filter(t => t.kind === 'subtitles' || t.kind === 'captions');
@@ -3351,6 +3465,9 @@ function openPlayer() {
     opts.push({ t: 'Import subtitle file…', s: '.srt  .vtt  .ass  .ssa', icon: 'folder', fn: () => pickFile('.srt,.vtt,.ass,.ssa,.txt,text/*', f => f.text().then(t => addFromText(t, f.name, 'und'))) });
     opts.push({ t: 'Load subtitle from URL…', icon: 'link', fn: () => promptSheet('Subtitle URL', 'https://…/subtitle.srt', u => fetch(u).then(x => x.text()).then(t => addFromText(t, u.split('/').pop().split('?')[0] || 'Subtitle', 'und')).catch(() => toast("Couldn't load that subtitle (the site may block it)"))) });
     if (r.imdb) opts.push({ t: 'Search online subtitles', s: 'From your installed addons', icon: 'search', fn: onlineSubs });
+    // subtitles out of step with the voices: move them a quarter of a second at a time
+    opts.push({ t: 'Subtitles sooner', s: delayText(st.subDelay || 0), icon: 'rew', keep: true, fn: () => { shiftSubs(-250); subtitlesSheet(); } });
+    opts.push({ t: 'Subtitles later', s: delayText(st.subDelay || 0), icon: 'fwd', keep: true, fn: () => { shiftSubs(250); subtitlesSheet(); } });
     opts.push({ t: `${T('Subtitle size')}: ${Math.round(S.subScale * 100)}%`, s: 'Tap to cycle', icon: 'subs', keep: true, fn: () => { S.subScale = S.subScale >= 2 ? .6 : Math.round((S.subScale + .2) * 10) / 10; saveSettings(); subtitlesSheet(); } });
     sheet('Subtitles', opts);
   }
@@ -4405,6 +4522,7 @@ const SET_PAGES = {
 function settingsView(page) {
   if (page !== undefined) SET_PAGE = page || null;
   page = SET_PAGE;
+  if (window.LumioTV) return tvSettings(page);
   const standalone = navigator.standalone || matchMedia('(display-mode: standalone)').matches;
   const chev = `<span class="chev">${S.lang === 'ar' ? '‹' : '›'}</span>`;
   const row = (href, icon, tint, title, sub) => `<a class="hub-row" href="${href}"><span class="hub-ic" style="--t:${tint}">${ic(icon)}</span><div><b>${esc(T(title))}</b><small>${esc(sub)}</small></div>${chev}</a>`;
@@ -4432,6 +4550,59 @@ function settingsView(page) {
   const body = settingsPage(page, standalone);
   view.innerHTML = head + body + '<div style="height:40px"></div></div>';
   bindSettings(page);
+}
+/**
+ * Settings on the Samsung TV app, the way TV apps lay them out: the list on the left, the open page on the right. Moving
+ * through the list shows each page by itself; OK (or →) goes into it. Appearance opens as its own page.
+ */
+/** Settings → About on the TV: the fast home (drawn with Lightning; on unless switched off) and a speed meter. */
+function tvTests() {
+  const isOn = key => key === 'lumio.fasthome' ? localStorage.getItem(key) !== '0' : localStorage.getItem(key) === '1';   // the fast home is on unless switched off
+  const sw2 = (key, title, sub) => `<div class="set-row"><div><b>${T(title)}</b><small>${T(sub)}</small></div><button class="switch ${isOn(key) ? 'on' : ''}" data-tvtest="${key}" role="switch" aria-checked="${isOn(key)}"></button></div>`;
+  return `<div class="set-h">${T('Speed')}</div><div class="card">
+    ${sw2('lumio.fasthome', 'Fast home', 'Home drawn straight on the TV’s graphics chip (Lightning) instead of as a web page')}
+    ${sw2('lumio.speedmeter', 'Speed meter', 'Frames a second and how long a remote press takes, in the top corner')}</div>`;
+}
+const TV_SET = ['me', 'party', 'appearance', 'language', 'content', 'addons', 'playback', 'about'];
+function tvSettings(page) {
+  page = TV_SET.includes(page) ? page : 'me';
+  const p = activeProfile();
+  const label = k => k === 'me' ? p.name : k === 'appearance' ? T('Appearance') : T(SET_PAGES[k][0]);
+  const sub = k => k === 'me' ? T('Profile and sign out') : k === 'appearance' ? T('Theme, title colour, Arabic font and app icon') : k === 'about' ? T('Version and this TV') : settingsSummary(k);
+  const icon = k => k === 'me' ? `<span class="tvset-av">${avatarHTML(p.avatar, p.avatarUrl, 40)}</span>`
+    : k === 'appearance' ? `<span class="hub-ic" style="--t:#A855F7">${ic('palette')}</span>` : `<span class="hub-ic" style="--t:${SET_PAGES[k][2]}">${ic(SET_PAGES[k][1])}</span>`;
+  view.innerHTML = `<div class="tvset"><div class="tvset-nav" id="tvset-nav">${TV_SET.map(k => `<button class="tvset-row ${k === page ? 'on' : ''}" data-set="${k}">${icon(k)}<div><b>${esc(label(k))}</b><small>${esc(sub(k))}</small></div></button>`).join('')}</div>
+    <div class="tvset-pane" id="tvset-pane"></div></div>`;
+  const pane = $('#tvset-pane'), nav = $('#tvset-nav');
+  const show = k => {
+    if (k === 'appearance') { pane.innerHTML = `<div class="tvset-go">${ic('palette')}<h2>${T('Appearance')}</h2><p class="dim">${T('Theme, title colour, Arabic font and app icon')}</p><a class="btn acc" href="#/appearance">${ic('palette')}${T('Appearance')}</a></div>`; return; }
+    SET_PAGE = k;
+    nav.querySelectorAll('.tvset-row').forEach(b => b.classList.toggle('on', b.dataset.set === k));
+    if (k === 'me') {
+      pane.innerHTML = `<div class="me-head"><span class="me-av">${avatarHTML(p.avatar, p.avatarUrl, 104)}</span><h1>${esc(p.name)}</h1><small class="dim">${esc(SESSION?.email || '')}</small>
+        <div class="row-btns"><button class="btn tonal" id="me-switch">${ic('user')}${T('Switch profile')}</button>${SESSION ? `<button class="btn outline" id="me-out">${ic('logout')}${T('Sign out')}</button>` : ''}</div>${SESSION ? `<button class="danger-link" id="me-del">${T('Delete account')}</button>` : ''}</div>`;
+      $('#me-switch').onclick = () => profilesView();
+      $('#me-del') && ($('#me-del').onclick = deleteAccount);
+      $('#me-out') && ($('#me-out').onclick = async () => { if (await askSure('Sign out?', 'Your library and settings stay saved in your account.', 'Sign out')) signOut(); });
+      return;
+    }
+    pane.innerHTML = `<h1 class="tvset-h">${esc(label(k))}</h1>${settingsPage(k, false)}${k === 'about' ? tvTests() : ''}`;
+    bindSettings(k);
+    if (k === 'about') pane.querySelectorAll('[data-tvtest]').forEach(b => b.onclick = () => {
+      const key = b.dataset.tvtest, on = key === 'lumio.fasthome' ? localStorage.getItem(key) !== '0' : localStorage.getItem(key) === '1';
+      try { localStorage.setItem(key, on ? '0' : '1'); } catch (e) { /* storage full */ }
+      if (key === 'lumio.speedmeter') location.reload(); else show('about');
+    });
+  };
+  show(page);
+  let t;
+  nav.addEventListener('focusin', e => { const b = e.target.closest('.tvset-row'); clearTimeout(t); if (b && b.dataset.set !== SET_PAGE) t = setTimeout(() => { if (document.activeElement === b) show(b.dataset.set); }, 220); });
+  nav.querySelectorAll('.tvset-row').forEach(b => b.onclick = () => {
+    if (b.dataset.set === 'appearance') { location.hash = '#/appearance'; return; }
+    if (b.dataset.set !== SET_PAGE) show(b.dataset.set);
+    const first = [...pane.querySelectorAll('button, a[href], input, select, textarea')].find(x => x.offsetParent !== null);
+    first && first.focus();
+  });
 }
 function settingsSummary(k) {
   switch (k) {
@@ -4483,9 +4654,9 @@ function settingsPage(page, standalone) {
       <div class="set-row" style="display:block"><b>${T('Subtitle size')}: <span id="ssv">${Math.round(S.subScale * 100)}%</span></b><input type="range" id="subScale" min="0.6" max="2" step="0.1" value="${S.subScale}"></div>
       <div class="set-row" style="display:block"><b>${T("Preferred subtitle language")}</b><small>${T("ISO code, e.g. en, ar")}</small><input class="field" id="subLang" style="margin-top:8px" maxlength="3" value="${esc(S.subLang)}"></div></div>`;
     case 'install': return installPage();
-    default: return `<div class="card"><div class="set-row"><span class="pin-ic">${ic('info')}</span><div><b>Lumio web</b><small>${T('Version')} ${esc((document.querySelector('script[src^="app.js"]')?.getAttribute('src') || '').split('v=')[1] || '')}</small></div></div>
-      <div class="set-row"><div><b>${T('This browser')}</b><small>${esc(navigator.userAgent.replace(/^Mozilla\/5\.0 /, '').slice(0, 120))}</small></div></div>
-      <div class="set-row"><div><small>${T('Works best in Safari on iPhone. HDR & Dolby Vision play natively on supported iPhones for HLS/MP4 streams.')}</small></div></div></div>`;
+    default: return `<div class="card"><div class="set-row"><span class="pin-ic">${ic('info')}</span><div><b>${window.LumioTV ? 'Lumio for Samsung TV' : 'Lumio web'}</b><small>${T('Version')} ${esc((document.querySelector('script[src*="app.js"]')?.getAttribute('src') || '').split('v=')[1] || '')}</small></div></div>
+      <div class="set-row"><div><b>${T(window.LumioTV ? 'This TV' : 'This browser')}</b><small>${esc(navigator.userAgent.replace(/^Mozilla\/5\.0 /, '').slice(0, 120))}${window.LumioTV ? ` · ${innerWidth}×${innerHeight} · ${getComputedStyle(document.documentElement).getPropertyValue('--z').trim() || 1}×` : ''}</small></div></div>
+      ${window.LumioTV ? '' : `<div class="set-row"><div><small>${T('Works best in Safari on iPhone. HDR & Dolby Vision play natively on supported iPhones for HLS/MP4 streams.')}</small></div></div>`}</div>`;
   }
 }
 /** Settings → Install the app. iPhone: a one-tap installer profile (Settings → Install). Android/desktop: the browser's own install. */
