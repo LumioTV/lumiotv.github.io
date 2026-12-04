@@ -73,7 +73,7 @@
   const visible = el => { const r = el.getBoundingClientRect(); if (!r.width || !r.height) return false; const s = getComputedStyle(el); return s.visibility !== 'hidden' && s.display !== 'none' && +s.opacity !== 0; };
   /** Where the highlight may go now: the open window (menu, pop-up) when there is one, else the player, else the page. */
   function scope() {
-    const sheets = [...document.querySelectorAll('.sheet, .pop-bg, .welcome, .trailer-full')].filter(visible);
+    const sheets = [...document.querySelectorAll('.sheet, .pop-bg, .lift-bg, .welcome, .trailer-full')].filter(visible);
     if (sheets.length) return sheets[sheets.length - 1];
     const p = player();
     return (p && p.querySelector('.p-err')) || p || document.body;
@@ -165,10 +165,28 @@
   const atTop = () => !location.hash || /^#\/?(home)?$/.test(location.hash);
 
   let okDown = 0, okTimer = null, okHeld = false;
-  const fastFront = () => window.LumioFast && window.LumioFast.active && !document.querySelector('.player, .sheet, .qp, .pop-bg, .welcome, .docbox');
+  const SEEK = { at: 0, run: 0, to: null, go: 0 };   // the seek bar: last press, presses in a row, where you're scrubbing to
+  /** The scrub bubble over the seek bar: the time you're going to and the knob there ([to] null: gone). */
+  function scrubShow(seek, to, d) {
+    let b = seek.querySelector('.tv-scrub');
+    if (to == null) { if (b) b.remove(); seek.classList.remove('scrubbing'); return; }
+    if (!b) { b = document.createElement('div'); b.className = 'tv-scrub'; b.innerHTML = '<i></i><b></b>'; seek.appendChild(b); }
+    const pct = d ? Math.max(0, Math.min(100, to / d * 100)) : 0, s = Math.floor(to);
+    const t = s >= 3600 ? `${Math.floor(s / 3600)}:${String(Math.floor(s / 60) % 60).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}` : `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+    b.style.left = pct + '%'; b.querySelector('b').textContent = t;
+    seek.classList.add('scrubbing');
+  }
+  const PANELS = '.sheet, .qp, .pop-bg, .lift-bg, .trailer-full, .welcome, .docbox';
+  // the Lightning page has the remote; while a film plays, only while its Lightning controls show
+  const fastOn = () => { const F = window.LumioFast; return !!F && (F.playing ? F.ctl && !document.querySelector(PANELS) : F.active && !document.querySelector('.player, ' + PANELS)); };
+  const fastFront = () => fastOn() && !window.LumioFast.menu;
   addEventListener('keydown', e => {
     if (e.lumioTv) return;                       // our own copy of a key, for the page
-    if (fastFront()) return;                     // the fast home (Lightning) has the keys
+    if (fastFront()) return;                     // the Lightning page has the keys
+    if (fastOn() && window.LumioFast.menu && (e.keyCode === 40 || keyOf(e) === 'Back')) {
+      // on the menu bar over a Lightning page: Down (or Back) goes back down to the page
+      e.preventDefault(); e.stopPropagation(); window.LumioFast.fromMenu(); return;
+    }
     const k = keyOf(e), p = player(), act = document.activeElement;
     const typing = act && act.matches && act.matches('input:not([type=checkbox]):not([type=radio]):not([type=range]), textarea');
 
@@ -199,12 +217,46 @@
       // In the player: with the controls hidden ←/→ skip 10 s and ↑/↓/OK show the controls; with them showing,
       // the arrows move between the buttons
       const ui = p.querySelector('.p-ui'), showing = ui && !ui.classList.contains('off'), onButton = act && p.contains(act) && act !== document.body;
+      // a Skip Intro / Next Episode prompt with the remote on it: OK presses it, ←/→ move between its buttons (as on Android TV)
+      const prompt = act && act.closest && act.closest('.skip-pill, .upnext, .notyet');
+      if (prompt && p.contains(prompt) && !showing) {
+        if (k === 'Enter') { e.preventDefault(); e.stopPropagation(); act.click(); return; }
+        const bs = [...prompt.querySelectorAll('button')];
+        if ((k === 'ArrowLeft' || k === 'ArrowRight') && bs.length > 1) {
+          e.preventDefault(); e.stopPropagation();
+          const i = bs.indexOf(act); focus(bs[Math.max(0, Math.min(bs.length - 1, i + (k === 'ArrowRight' ? 1 : -1)))]);
+          return;
+        }
+      }
+      // the seek bar, as on Android TV: ←/→ go back / forward (10 s, then 30 s and a minute as you hold), from the
+      // hidden controls too; OK on it plays / pauses
+      const seek = p.querySelector('#seek');
+      if (seek && !seek.hasAttribute('tabindex')) seek.tabIndex = 0;
+      // the controls are drawn with Lightning: ←/→ move along the film there, the other keys show them
+      if (window.LumioFast && window.LumioFast.playing && (arrow || k === 'Enter') && !prompt) {
+        e.preventDefault(); e.stopPropagation(); window.LumioFast.playerKey(k); return;
+      }
+      if (seek && (k === 'ArrowLeft' || k === 'ArrowRight') && (!showing || act === seek) && !prompt && typeof PLAYER !== 'undefined' && PLAYER.v) {
+        e.preventDefault(); e.stopPropagation();
+        const now = Date.now(); SEEK.run = now - SEEK.at < 700 ? SEEK.run + 1 : 0; SEEK.at = now;
+        const v = PLAYER.v, step = SEEK.run > 20 ? 60 : SEEK.run > 8 ? 30 : 10, d = v.duration || 0;
+        // scrubbing: the knob and a time bubble move to where you're going; the film jumps there once you stop pressing
+        const from = SEEK.to != null ? SEEK.to : v.currentTime;
+        SEEK.to = Math.max(0, Math.min(d ? d - 2 : 1e9, from + (k === 'ArrowRight' ? step : -step)));
+        scrubShow(seek, SEEK.to, d);
+        clearTimeout(SEEK.go);
+        SEEK.go = setTimeout(() => { const to = SEEK.to; SEEK.to = null; scrubShow(seek, null); if (to != null && PLAYER.v === v) v.currentTime = to; }, 650);
+        p.dispatchEvent(new MouseEvent('mousemove', { bubbles: true }));
+        if (act !== seek) focus(seek);
+        return;
+      }
+      if (seek && act === seek && k === 'Enter') { e.preventDefault(); e.stopPropagation(); const pp = p.querySelector('#ppp'); if (pp) pp.click(); return; }
       if (arrow || k === 'Enter') {
         if (showing && onButton) {
           if (arrow) {
             e.preventDefault(); e.stopPropagation();
-            // ↓ from the middle buttons: the first of the bottom row (Sources), as on Android TV
-            const first = k === 'ArrowDown' && act.closest('.p-mid') && p.querySelector('.p-btns button');
+            // ↓ from the middle buttons: the seek bar (then the bottom row: Sources…), as on Android TV
+            const first = k === 'ArrowDown' && act.closest('.p-mid') && (seek || p.querySelector('.p-btns button'));
             if (first && visible(first)) focus(first); else move(k);
             p.dispatchEvent(new MouseEvent('mousemove', { bubbles: true }));
           }
@@ -277,7 +329,7 @@
       if (act && act !== document.body && root.contains(act) && visible(act)) return;
       if (regain(memo[location.hash])) return;
       const play = root.querySelector('#d-play, .tvset-row.on');   // a title page: Play / Resume; Settings: the open page
-      const first = (play && visible(play) && play) || candidates(root).find(el => { const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < screenH() && !el.closest('#nav'); }) || candidates(root)[0];
+      const first = (play && visible(play) && play) || candidates(root).find(el => { const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < screenH() && !el.closest('#nav, .tv-corner'); }) || candidates(root)[0];
       if (first) focus(first);
     }, 450);
   }
@@ -307,7 +359,7 @@
     if (added.some(n => n.matches('.tp') || (n.querySelector && n.querySelector('.tp')))) titlePage();
     const err = added.find(n => n.matches('.p-err'));   // a video that won't play: the highlight on its buttons (Sources first)
     if (err) setTimeout(() => { const b = err.querySelector('button'); if (b) focus(b); }, 50);
-    if (added.some(n => n.matches('.sheet, .pop-bg, .welcome, .player, .tp, #sheet-root > *') || (n.querySelector && n.querySelector('.tp')))) settle();
+    if (added.some(n => n.matches('.sheet, .pop-bg, .lift-bg, .welcome, .player, .tp, #sheet-root > *') || (n.querySelector && n.querySelector('.tp')))) settle();
   }).observe(document.body, { childList: true, subtree: true });
 
   /**
@@ -543,6 +595,9 @@
       this._vis = () => { try { if (document.hidden) { if (this._state !== 'NONE') avplay.suspend(); } else if (this._state !== 'NONE') avplay.restore(); } catch (e) { /* ignore */ } };
       document.addEventListener('visibilitychange', this._vis);
       document.documentElement.classList.add('tv-playing');
+      // the controls are drawn with Lightning over the film (or, without it, Lightning steps aside)
+      if (window.LumioFast && window.LumioFast.playerOn) setTimeout(() => window.LumioFast.playerOn(), 0);
+      else if (window.LumioFast && window.LumioFast.sleep) window.LumioFast.sleep(true);
       // added subtitles are checked ten times a second against the smooth clock below, so each line comes and goes on time
       this._tick = setInterval(() => { if (this.host.isConnected) this._drawExt(); else clearInterval(this._tick); }, 100);
     }
@@ -565,7 +620,14 @@
       const ms = Math.max(0, Math.round(s * 1000));
       this._t = ms; this.seeking = true; this._emit('seeking');
       if (this._state === 'NONE' || this._state === 'IDLE') { this._startAt = ms; return; }
-      try { avplay.seekTo(ms, () => { this.seeking = false; this._mark(this._t); this._emit('seeked'); this._emit('timeupdate'); }, () => { this.seeking = false; this._emit('seeked'); }); } catch (e) { this.seeking = false; }
+      if (this._seekBusy) { this._seekNext = ms; return; }   // one seek at a time: quick presses go to the last place asked for
+      this._seekBusy = true;
+      const done = () => {
+        this._seekBusy = false;
+        if (this._seekNext != null) { const n = this._seekNext; this._seekNext = null; this.currentTime = n / 1000; return; }
+        this.seeking = false; this._mark(this._t); this._emit('seeked'); this._emit('timeupdate');
+      };
+      try { avplay.seekTo(ms, done, done); } catch (e) { this._seekBusy = false; this.seeking = false; }
     }
     /** Subtitle timing in ms: more than 0 shows them later, less than 0 sooner (for the film's own ones too). */
     get subDelay() { return this._delay; }
@@ -698,7 +760,11 @@
       this._state = 'NONE'; this._paused = true; this.readyState = 0; this._t = 0; this._tAt = 0; this._buf = false; this._dur = NaN; this._audio = []; this._textOn = -2;
       this._tracks = this._tracks.filter(t => t._av == null);
       this.sub.innerHTML = '';
-      if (!reopening) { clearInterval(this._tick); document.removeEventListener('visibilitychange', this._vis); document.documentElement.classList.remove('tv-playing'); }
+      if (!reopening) {
+        clearInterval(this._tick); document.removeEventListener('visibilitychange', this._vis); document.documentElement.classList.remove('tv-playing');
+        if (window.LumioFast && window.LumioFast.playerOff) window.LumioFast.playerOff();
+        else if (window.LumioFast && window.LumioFast.sleep) window.LumioFast.sleep(false);
+      }
     }
   }
 
@@ -713,7 +779,7 @@
   function fastHome() {
     if (!fastWanted() || FAST.failed) return false;
     const act = document.activeElement, fromMenu = !!(act && act.closest && act.closest('#nav'));
-    if (act && act.blur) act.blur();
+    if (!fromMenu && act && act.blur) act.blur();   // came along the menu bar: it keeps the remote
     return fastLoad(() => { if (atTop()) window.LumioFast.show(fromMenu); });
   }
   /** Loads the Lightning pages once, then [then]; if they can't load, the regular pages are shown instead. */
@@ -731,12 +797,24 @@
     return fastLoad(() => { if (location.hash === at) window.LumioFast.showCatalog(kind, key); });
   }
   /** Live TV, drawn with Lightning too. */
-  function fastLive() {
+  function fastLive() { return fastTab(/^#\/livetv/, (m) => window.LumioFast.showLive(m)); }
+  /** Soccer, drawn with Lightning too. */
+  function fastSoccer() { return fastTab(/^#\/soccer/, (m) => window.LumioFast.showSoccer(m)); }
+  /** Settings' hub (and its Language, Playback and About pages), drawn with Lightning too. */
+  /** A title's page, drawn with Lightning. */
+  function fastTitle(type, id) { return fastTab(/^#\/details\//, () => window.LumioFast.showTitle(type, id)); }
+  function fastSettings() { return fastTab(/^#\/settings\/?$/, (m) => window.LumioFast.showSettings(m)); }
+  /** Search and Library, drawn with Lightning too. */
+  function fastSearch() { return fastTab(/^#\/search/, (m) => window.LumioFast.showSearch(m)); }
+  function fastLibrary(tab) { return fastTab(/^#\/library/, (m) => window.LumioFast.showLibrary(tab, m)); }
+  /** A tab drawn with Lightning: shown once loaded, if you're still on it; the menu bar keeps the remote if you came along it. */
+  function fastTab(at, show) {
     if (!fastWanted() || FAST.failed) return false;
-    const act = document.activeElement; if (act && act.blur) act.blur();
-    return fastLoad(() => { if (/^#\/livetv/.test(location.hash)) window.LumioFast.showLive(); });
+    const act = document.activeElement, fromMenu = !!(act && act.closest && act.closest('#nav'));
+    if (!fromMenu && act && act.blur) act.blur();
+    return fastLoad(() => { if (at.test(location.hash)) show(fromMenu); });
   }
-  const fastPage = () => atTop() || /^#\/(catalog\/|livetv)/.test(location.hash);
+  const fastPage = () => atTop() || /^#\/(catalog\/|details\/|livetv|soccer|search|library|settings\/?$)/.test(location.hash);
   addEventListener('hashchange', () => { if (window.LumioFast && window.LumioFast.active && !fastPage()) window.LumioFast.hide(); });
   /** Back in the regular app on a menu tab (from the fast home's menu): its tab highlighted, as if you'd moved there. */
   function focusTab(k) { const it = document.querySelector('#nav .nav-item[data-k="' + k + '"]'); if (it) focus(it, true); }
@@ -775,6 +853,11 @@
     fastHome,
     fastCatalog,
     fastLive,
+    fastSoccer,
+    fastSettings,
+    fastTitle,
+    fastSearch,
+    fastLibrary,
     focusTab,
     exit: exitApp,
     /** A YouTube trailer, shown through Lumio's page on the website (YouTube won't play inside the app's own pages). */

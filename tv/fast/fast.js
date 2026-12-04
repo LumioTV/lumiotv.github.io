@@ -707,22 +707,22 @@ function te(e, t) {
 		h: e.h
 	};
 }
-function R(e, t) {
+function ne(e, t) {
 	return e === t ? !0 : e === null || t === null || e.x !== t.x || e.y !== t.y || e.w !== t.w || e.h !== t.h ? !1 : (e.clipRadius ?? 0) === (t.clipRadius ?? 0);
 }
-function z(e, t) {
+function R(e, t) {
 	return e.x1 <= t.x2 && e.y1 <= t.y2 && e.x2 >= t.x1 && e.y2 >= t.y1;
 }
-function ne(e, t) {
+function re(e, t) {
 	return e.x1 < t.x1 && e.x2 > t.x2 && e.y1 < t.y1 && e.y2 > t.y2;
 }
-function re(e, t, n) {
+function ie(e, t, n) {
 	return !(e < n.x1 || e > n.x2 || t < n.y1 || t > n.y2);
 }
-function ie(e, t) {
+function ae(e, t) {
 	return L(e.x1 - t[3], e.y1 - t[0], e.x2 + t[1], e.y2 + t[2]);
 }
-function ae(e, t, n) {
+function oe(e, t, n) {
 	let r = [
 		e[0],
 		e[1],
@@ -732,12 +732,12 @@ function ae(e, t, n) {
 	return r[0] *= i, r[1] *= i, r[2] *= i, r[3] *= i, r;
 }
 // node_modules/@lightningjs/renderer/dist/src/core/lib/Matrix3d.js
-var B = class e {
+var z = class e {
 	constructor() {
 		k(this, "ta", void 0), k(this, "tb", void 0), k(this, "tx", void 0), k(this, "tc", void 0), k(this, "td", void 0), k(this, "ty", void 0), k(this, "_floatArr", null), k(this, "mutation", void 0), this.ta = 0, this.tb = 0, this.tx = 0, this.tc = 0, this.td = 0, this.ty = 0, this.mutation = !0;
 	}
 	static get temp() {
-		return oe;
+		return se;
 	}
 	static multiply(t, n, r) {
 		let i = t.ta * n.ta + t.tb * n.tc, a = t.ta * n.tb + t.tb * n.td, o = t.ta * n.tx + t.tb * n.ty + t.tx, s = t.tc * n.ta + t.td * n.tc, c = t.tc * n.tb + t.td * n.td, l = t.tc * n.tx + t.td * n.ty + t.ty;
@@ -783,33 +783,33 @@ var B = class e {
 	getFloatArr() {
 		return this._floatArr ||= /* @__PURE__ */ new Float32Array(9), this.mutation &&= (this._floatArr[0] = this.ta, this._floatArr[1] = this.tc, this._floatArr[2] = 0, this._floatArr[3] = this.tb, this._floatArr[4] = this.td, this._floatArr[5] = 0, this._floatArr[6] = this.tx, this._floatArr[7] = this.ty, this._floatArr[8] = 1, !1), this._floatArr;
 	}
-}, oe = new B(), se = class e {
+}, se = new z(), ce = class e {
 	constructor(e, t, n, r, i, a, o, s) {
 		k(this, "x1", void 0), k(this, "y1", void 0), k(this, "x2", void 0), k(this, "y2", void 0), k(this, "x3", void 0), k(this, "y3", void 0), k(this, "x4", void 0), k(this, "y4", void 0), this.x1 = e, this.y1 = t, this.x2 = n, this.y2 = r, this.x3 = i, this.y3 = a, this.x4 = o, this.y4 = s;
 	}
 	static translate(t, n, r, i, a, o, s, c, l) {
 		return l === void 0 ? new e(t, n, r, i, a, o, s, c) : (l.x1 = t, l.y1 = n, l.x2 = r, l.y2 = i, l.x3 = a, l.y3 = o, l.x4 = s, l.y4 = c, l);
 	}
-}, ce;
+}, le;
 (function(e) {
 	e[e.Children = 0] = "Children", e[e.Texture = 1] = "Texture";
-})(ce ||= {});
-var V;
+})(le ||= {});
+var B;
 (function(e) {
 	e[e.None = 0] = "None", e[e.Filtered = 1] = "Filtered", e[e.All = 2] = "All";
-})(V ||= {});
-var le = (e, t, n) => {
+})(B ||= {});
+var V = (e, t, n) => {
 	e.props.w = t, e.props.h = n, e.setUpdateType(W.Local | W.RecalcUniforms);
-}, ue = (e, t) => {
+}, H = (e, t) => {
 	let n = [];
 	for (; e.length > 0;) {
 		let r = e.pop(), i = t.get(r);
 		n.push(i);
 	}
 	return n;
-}, de = 0, H = class {
+}, ue = 0, de = class {
 	constructor(e) {
-		k(this, "node", void 0), k(this, "id", de++), k(this, "mode", ce.Children), k(this, "updateType", V.All), k(this, "lastWidth", 0), k(this, "lastHeight", 0), k(this, "lastHasChanged", !1), k(this, "flaggedChildren", []), k(this, "childMap", /* @__PURE__ */ new Map()), k(this, "minX", 1e400), k(this, "minY", 1e400), k(this, "maxX", -1e400), k(this, "maxY", -1e400), k(this, "corners", [
+		k(this, "node", void 0), k(this, "id", ue++), k(this, "mode", le.Children), k(this, "updateType", B.All), k(this, "lastWidth", 0), k(this, "lastHeight", 0), k(this, "lastHasChanged", !1), k(this, "flaggedChildren", []), k(this, "childMap", /* @__PURE__ */ new Map()), k(this, "minX", 1e400), k(this, "minY", 1e400), k(this, "maxX", -1e400), k(this, "maxY", -1e400), k(this, "corners", [
 			{
 				x: 0,
 				y: 0
@@ -826,7 +826,7 @@ var le = (e, t, n) => {
 				x: 0,
 				y: 0
 			}
-		]), this.node = e, e.texture !== null && (this.mode = ce.Texture);
+		]), this.node = e, e.texture !== null && (this.mode = le.Texture);
 	}
 	attach(e) {
 		if (this.childMap.set(e.id, e), e.parentAutosizer = this, e.children.length > 0 && e.autosizer === null) {
@@ -840,26 +840,26 @@ var le = (e, t, n) => {
 				let t = e.children;
 				for (let e = 0; e < t.length; e++) this.detach(t[e]);
 			}
-			this.setUpdateType(V.All);
+			this.setUpdateType(B.All);
 		}
 	}
 	patch(e) {
-		this.childMap.get(e) !== void 0 && (this.flaggedChildren.push(e), this.setUpdateType(V.Filtered));
+		this.childMap.get(e) !== void 0 && (this.flaggedChildren.push(e), this.setUpdateType(B.Filtered));
 	}
 	setUpdateType(e) {
 		this.updateType |= e, this.node.setUpdateType(W.Autosize);
 	}
 	setMode(e) {
-		this.mode = e, this.setUpdateType(V.All);
+		this.mode = e, this.setUpdateType(B.All);
 	}
 	update() {
 		let e = this.node;
-		if (this.mode === ce.Texture && e.texture !== null && e.texture.dimensions !== null) {
+		if (this.mode === le.Texture && e.texture !== null && e.texture.dimensions !== null) {
 			let { w: t, h: n } = e.texture.dimensions;
-			(t !== e.w || n !== e.h) && le(e, t, n), this.lastWidth = t, this.lastHeight = n, this.updateType = V.None;
+			(t !== e.w || n !== e.h) && V(e, t, n), this.lastWidth = t, this.lastHeight = n, this.updateType = B.None;
 			return;
 		}
-		let t = this.updateType === V.Filtered ? ue(this.flaggedChildren, this.childMap) : Array.from(this.childMap.values());
+		let t = this.updateType === B.Filtered ? H(this.flaggedChildren, this.childMap) : Array.from(this.childMap.values());
 		if (t.length === 0) return;
 		let n = this.corners, r = this.minX, i = this.minY, a = this.maxX, o = this.maxY;
 		for (let e = 0; e < t.length; e++) {
@@ -872,9 +872,9 @@ var le = (e, t, n) => {
 				t.x < r && (r = t.x), t.y < i && (i = t.y), t.x > a && (a = t.x), t.y > o && (o = t.y);
 			}
 		}
-		this.updateType = V.None;
+		this.updateType = B.None;
 		let s = a > 0 ? a : 0, c = o > 0 ? o : 0;
-		le(e, s, c), this.lastWidth = s, this.lastHeight = c;
+		V(e, s, c), this.lastWidth = s, this.lastHeight = c;
 	}
 	destroy() {
 		if (this.childMap.size > 0) for (let e of this.childMap.values()) e.parentAutosizer = null;
@@ -945,7 +945,7 @@ var _e = W.Local | W.Translate | W.Global | W.Clipping | W.SortZIndexChildren | 
 			this.emit("freed", { type: "texture" });
 		}), this.stage = e, this.renderOpTextures = [];
 		let n = W.Local | W.RenderBounds | W.RenderState, r = this.props = {};
-		r.x = t.x, r.y = t.y, r.w = t.w, r.h = t.h, r.alpha = t.alpha, r.autosize = t.autosize, r.clipping = t.clipping, r.clipRadius = t.clipRadius, r.color = t.color, r.colorTop = t.colorTop, r.colorBottom = t.colorBottom, r.colorLeft = t.colorLeft, r.colorRight = t.colorRight, r.colorTl = t.colorTl, r.colorTr = t.colorTr, r.colorBl = t.colorBl, r.colorBr = t.colorBr, (t.color > 0 || t.colorTop > 0 || t.colorBottom > 0 || t.colorLeft > 0 || t.colorRight > 0 || t.colorTl > 0 || t.colorTr > 0 || t.colorBl > 0 || t.colorBr > 0) && (this.hasColorProps = !0, n |= W.PremultipliedColors), r.scaleX = t.scaleX, r.scaleY = t.scaleY, r.rotation = t.rotation, r.pivotX = t.pivotX, r.pivotY = t.pivotY, r.mountX = t.mountX, r.mountY = t.mountY, r.mount = t.mount, r.pivot = t.pivot, r.zIndex = t.zIndex, r.textureOptions = t.textureOptions, r.data = t.data, r.imageType = t.imageType, r.srcX = t.srcX, r.srcY = t.srcY, r.srcWidth = t.srcWidth, r.srcHeight = t.srcHeight, r.parent = t.parent, r.texture = null, r.shader = null, r.src = null, r.rtt = !1, r.boundsMargin = null, t.zIndex !== 0 && (this.zIndex = t.zIndex), t.parent !== null && t.parent.addChild(this), t.texture !== null && (this.texture = t.texture), t.shader === null || t.shader === this.stage.defShaderNode ? r.shader = this.stage.defShaderNode : this.shader = t.shader, t.src !== null && (this.src = t.src), t.rtt !== !1 && (this.rtt = t.rtt), t.boundsMargin !== null && (this.boundsMargin = t.boundsMargin), t.interactive !== !1 && (this.interactive = t.interactive), r.autosize === !0 && (this.autosizer = new H(this)), this.setUpdateType(n);
+		r.x = t.x, r.y = t.y, r.w = t.w, r.h = t.h, r.alpha = t.alpha, r.autosize = t.autosize, r.clipping = t.clipping, r.clipRadius = t.clipRadius, r.color = t.color, r.colorTop = t.colorTop, r.colorBottom = t.colorBottom, r.colorLeft = t.colorLeft, r.colorRight = t.colorRight, r.colorTl = t.colorTl, r.colorTr = t.colorTr, r.colorBl = t.colorBl, r.colorBr = t.colorBr, (t.color > 0 || t.colorTop > 0 || t.colorBottom > 0 || t.colorLeft > 0 || t.colorRight > 0 || t.colorTl > 0 || t.colorTr > 0 || t.colorBl > 0 || t.colorBr > 0) && (this.hasColorProps = !0, n |= W.PremultipliedColors), r.scaleX = t.scaleX, r.scaleY = t.scaleY, r.rotation = t.rotation, r.pivotX = t.pivotX, r.pivotY = t.pivotY, r.mountX = t.mountX, r.mountY = t.mountY, r.mount = t.mount, r.pivot = t.pivot, r.zIndex = t.zIndex, r.textureOptions = t.textureOptions, r.data = t.data, r.imageType = t.imageType, r.srcX = t.srcX, r.srcY = t.srcY, r.srcWidth = t.srcWidth, r.srcHeight = t.srcHeight, r.parent = t.parent, r.texture = null, r.shader = null, r.src = null, r.rtt = !1, r.boundsMargin = null, t.zIndex !== 0 && (this.zIndex = t.zIndex), t.parent !== null && t.parent.addChild(this), t.texture !== null && (this.texture = t.texture), t.shader === null || t.shader === this.stage.defShaderNode ? r.shader = this.stage.defShaderNode : this.shader = t.shader, t.src !== null && (this.src = t.src), t.rtt !== !1 && (this.rtt = t.rtt), t.boundsMargin !== null && (this.boundsMargin = t.boundsMargin), t.interactive !== !1 && (this.interactive = t.interactive), r.autosize === !0 && (this.autosizer = new de(this)), this.setUpdateType(n);
 		let i = e.defaultTexture;
 		i !== null && i.state !== "loaded" && i.once("loaded", () => this.setUpdateType(W.IsRenderable)), this.updateIsSimple();
 	}
@@ -977,17 +977,17 @@ var _e = W.Local | W.Translate | W.Global | W.Clipping | W.SortZIndexChildren | 
 				this.localTransform.setTranslate(t, n);
 				return;
 			}
-			this.localTransform = B.translate(t, n, this.localTransform), this._localIsTranslate = !0;
+			this.localTransform = z.translate(t, n, this.localTransform), this._localIsTranslate = !0;
 			return;
 		}
 		let { w: r, h: i } = e, a = e.mountX * r, o = e.mountY * i, s = e.rotation, c = e.scaleX, l = e.scaleY;
 		if (s !== 0) {
-			let u = B.rotate(s, B.temp).scale(c, l), d = e.pivotX * r, f = e.pivotY * i;
-			this.localTransform = B.translate(t - a + d, n - o + f, this.localTransform).multiply(u).translate(-d, -f);
+			let u = z.rotate(s, z.temp).scale(c, l), d = e.pivotX * r, f = e.pivotY * i;
+			this.localTransform = z.translate(t - a + d, n - o + f, this.localTransform).multiply(u).translate(-d, -f);
 		} else if (c !== 1 || l !== 1) {
 			let s = e.pivotX * r, u = e.pivotY * i;
-			this.localTransform = B.translate(t - a + s, n - o + u, this.localTransform).scale(c, l).translate(-s, -u);
-		} else this.localTransform = B.translate(t - a, n - o, this.localTransform);
+			this.localTransform = z.translate(t - a + s, n - o + u, this.localTransform).scale(c, l).translate(-s, -u);
+		} else this.localTransform = z.translate(t - a, n - o, this.localTransform);
 		let u = e.texture;
 		if (this._hasContainResize === !0 && u !== null && u.dimensions !== null) {
 			let e = 1, t = 1, n = 0, a = 0, { w: o, h: s } = u.dimensions;
@@ -1008,18 +1008,18 @@ var _e = W.Local | W.Translate | W.Global | W.Clipping | W.SortZIndexChildren | 
 			this.updateLocalTransform();
 			return;
 		}
-		let t = this.localTransform ??= new B();
+		let t = this.localTransform ??= new z();
 		this._localIsTranslate === !1 && (t.ta = 1, t.tb = 0, t.tc = 0, t.td = 1), t.setTranslate(e.x - e.mountX * e.w, e.y - e.mountY * e.h), this._localIsTranslate = !0;
 	}
 	update(e, t) {
 		let n = this.props, r = n.parent, i = this.parentHasRenderTexture, a = n.parent !== null, o = null, s = this.updateType, c = this.childUpdateType, l = !1;
 		if (s & W.Autosize && this.autosizer !== null && this.autosizer.update(), this.updateType = 0, this.childUpdateType = 0, s & W.Local ? (this.updateLocalTransform(), s |= W.Global, l = a) : s & W.Translate && (this.updateLocalTranslation(), s |= W.Global, l = a), s & W.RenderTexture && this.rtt === !0 && (this.hasRTTupdates = !0), s & W.Global) {
-			let e = this.localTransform, t = this.globalTransform ??= new B(), n = !1;
-			if (this.parentHasRenderTexture === !0 && r?.rtt === !0) B.identity(t), this.sceneGlobalTransform = B.copy(r.sceneGlobalTransform || r.globalTransform || B.identity(B.temp), this.sceneGlobalTransform).translateOrMultiply(e), this._globalIsTranslate = this.isSimple;
-			else if (this.parentHasRenderTexture === !0 && r?.rtt === !1) this.sceneGlobalTransform = B.copy(r.sceneGlobalTransform || e, this.sceneGlobalTransform).translateOrMultiply(e), B.copy(r.globalTransform || e, t), this._globalIsTranslate = !1;
+			let e = this.localTransform, t = this.globalTransform ??= new z(), n = !1;
+			if (this.parentHasRenderTexture === !0 && r?.rtt === !0) z.identity(t), this.sceneGlobalTransform = z.copy(r.sceneGlobalTransform || r.globalTransform || z.identity(z.temp), this.sceneGlobalTransform).translateOrMultiply(e), this._globalIsTranslate = this.isSimple;
+			else if (this.parentHasRenderTexture === !0 && r?.rtt === !1) this.sceneGlobalTransform = z.copy(r.sceneGlobalTransform || e, this.sceneGlobalTransform).translateOrMultiply(e), z.copy(r.globalTransform || e, t), this._globalIsTranslate = !1;
 			else {
 				let i = r?.globalTransform;
-				this._localIsTranslate === !0 && r !== null && r._globalIsTranslate === !0 && i !== void 0 ? (this._globalIsTranslate === !1 && (t.ta = 1, t.tb = 0, t.tc = 0, t.td = 1), t.setTranslate(i.tx + e.tx, i.ty + e.ty), this._globalIsTranslate = !0, n = !0) : (B.copy(i || e, t), this._globalIsTranslate = this._localIsTranslate === !0 && r !== null && r._globalIsTranslate === !0);
+				this._localIsTranslate === !0 && r !== null && r._globalIsTranslate === !0 && i !== void 0 ? (this._globalIsTranslate === !1 && (t.ta = 1, t.tb = 0, t.tc = 0, t.td = 1), t.setTranslate(i.tx + e.tx, i.ty + e.ty), this._globalIsTranslate = !0, n = !0) : (z.copy(i || e, t), this._globalIsTranslate = this._localIsTranslate === !0 && r !== null && r._globalIsTranslate === !0);
 			}
 			n === !1 && r !== null && (this._localIsTranslate === !0 ? t.translate(e.tx, e.ty) : t.translateOrMultiply(e)), this.calculateRenderCoords(), this.updateBoundingRect(), s |= W.RenderState, l = a, (s & W.Autosize) === 0 && (s |= W.Children, c |= W.Global), this.clipping === !0 && (s |= W.Clipping | W.RenderBounds, l = a, c |= W.RenderBounds);
 		}
@@ -1058,7 +1058,7 @@ var _e = W.Local | W.Translate | W.Global | W.Clipping | W.SortZIndexChildren | 
 		e && (e.hasRTTupdates = !0, e.setUpdateType(W.RenderTexture), e.parentHasRenderTexture === !0 && e.notifyParentRTTOfUpdate());
 	}
 	checkRenderBounds() {
-		return z(this.renderBound, this.strictBound) ? U.InViewport : z(this.renderBound, this.preloadBound) ? U.InBounds : ne(this.renderBound, this.strictBound) ? U.InViewport : this.parent !== null && (this.props.w === 0 || this.props.h === 0) ? this.parent.renderState : U.OutOfBounds;
+		return R(this.renderBound, this.strictBound) ? U.InViewport : R(this.renderBound, this.preloadBound) ? U.InBounds : re(this.renderBound, this.strictBound) ? U.InViewport : this.parent !== null && (this.props.w === 0 || this.props.h === 0) ? this.parent.renderState : U.OutOfBounds;
 	}
 	updateBoundingRect() {
 		let e = this.sceneGlobalTransform || this.globalTransform, t = this.sceneRenderCoords || this.renderCoords;
@@ -1071,11 +1071,11 @@ var _e = W.Local | W.Translate | W.Global | W.Clipping | W.SortZIndexChildren | 
 	createRenderBounds() {
 		if (this.parent !== null && this.parent.strictBound !== void 0) {
 			let e = this.parent.strictBound;
-			this.strictBound = L(e.x1, e.y1, e.x2, e.y2), this.preloadBound = ie(this.strictBound, this.boundsMargin);
+			this.strictBound = L(e.x1, e.y1, e.x2, e.y2), this.preloadBound = ae(this.strictBound, this.boundsMargin);
 		} else this.strictBound = this.stage.strictBound, this.preloadBound = this.stage.preloadBound;
-		if (this.props.clipping === !1 || this.renderBound === void 0 || z(this.renderBound, this.preloadBound) === !1) return;
+		if (this.props.clipping === !1 || this.renderBound === void 0 || R(this.renderBound, this.preloadBound) === !1) return;
 		let { x: e, y: t, w: n, h: r } = this.props, { tx: i, ty: a } = this.sceneGlobalTransform || this.globalTransform || {}, o = i ?? e, s = a ?? t;
-		this.strictBound = L(o, s, o + n, s + r, this.strictBound), this.preloadBound = ie(this.strictBound, this.boundsMargin);
+		this.strictBound = L(o, s, o + n, s + r, this.strictBound), this.preloadBound = ae(this.strictBound, this.boundsMargin);
 	}
 	updateRenderState(e) {
 		if (e === this.renderState) return;
@@ -1124,14 +1124,14 @@ var _e = W.Local | W.Translate | W.Global | W.Clipping | W.SortZIndexChildren | 
 		let { w: e, h: t } = this.props, n = this.globalTransform, r = n.tx, i = n.ty, a = n.ta, o = n.tb, s = n.tc, c = n.td;
 		if (o === 0 && s === 0) {
 			let n = r, o = r + e * a, s = i, l = i + t * c;
-			this.renderCoords = se.translate(n, s, o, s, o, l, n, l, this.renderCoords);
-		} else this.renderCoords = se.translate(r, i, r + e * a, i + e * s, r + e * a + t * o, i + e * s + t * c, r + t * o, i + t * c, this.renderCoords);
+			this.renderCoords = ce.translate(n, s, o, s, o, l, n, l, this.renderCoords);
+		} else this.renderCoords = ce.translate(r, i, r + e * a, i + e * s, r + e * a + t * o, i + e * s + t * c, r + t * o, i + t * c, this.renderCoords);
 		if (this.sceneGlobalTransform === void 0) return;
 		let { tx: l, ty: u, ta: d, tb: f, tc: p, td: m } = this.sceneGlobalTransform;
 		if (f === 0 && p === 0) {
 			let n = l, r = l + e * d, i = u, a = u + t * m;
-			this.sceneRenderCoords = se.translate(n, i, r, i, r, a, n, a, this.sceneRenderCoords);
-		} else this.sceneRenderCoords = se.translate(l, u, l + e * d, u + e * p, l + e * d + t * f, u + e * p + t * m, l + t * f, u + t * m, this.sceneRenderCoords);
+			this.sceneRenderCoords = ce.translate(n, i, r, i, r, a, n, a, this.sceneRenderCoords);
+		} else this.sceneRenderCoords = ce.translate(l, u, l + e * d, u + e * p, l + e * d + t * f, u + e * p + t * m, l + t * f, u + t * m, this.sceneRenderCoords);
 	}
 	calculateClippingRect(e) {
 		let { props: t, globalTransform: n } = this, { clipping: r } = t, i = n.tb !== 0 || n.tc !== 0, a = r === !0 && i === !1 || e.valid === !0, o = this.clippingRect;
@@ -1329,7 +1329,7 @@ var _e = W.Local | W.Translate | W.Global | W.Clipping | W.SortZIndexChildren | 
 		return this.props.autosize;
 	}
 	set autosize(e) {
-		this.props.autosize !== e && (this.props.autosize = e, this.autosizer = e === !0 && this.autosizer === null ? new H(this) : null);
+		this.props.autosize !== e && (this.props.autosize = e, this.autosizer = e === !0 && this.autosizer === null ? new de(this) : null);
 	}
 	get boundsMargin() {
 		let e = this.props;
@@ -1538,7 +1538,7 @@ var _e = W.Local | W.Translate | W.Global | W.Clipping | W.SortZIndexChildren | 
 		return this.props.texture;
 	}
 	set texture(e) {
-		this.props.texture !== e && (this.props.texture && (this.unloadTexture(), this.autosizer !== null && e === null && this.autosizer.setMode(ce.Children)), this.textureCoords = void 0, this.props.texture = e, e !== null && (this.autosizer !== null && this.autosizer.setMode(ce.Texture), e.setRenderableOwner(this._id, this.isRenderable), this.loadTexture()), this.setUpdateType(W.IsRenderable), this.stage.options.enableDirtyRepaints === !0 && (this.isQuadDirty = !0), this.updateIsSimple());
+		this.props.texture !== e && (this.props.texture && (this.unloadTexture(), this.autosizer !== null && e === null && this.autosizer.setMode(le.Children)), this.textureCoords = void 0, this.props.texture = e, e !== null && (this.autosizer !== null && this.autosizer.setMode(le.Texture), e.setRenderableOwner(this._id, this.isRenderable), this.loadTexture()), this.setUpdateType(W.IsRenderable), this.stage.options.enableDirtyRepaints === !0 && (this.isQuadDirty = !0), this.updateIsSimple());
 	}
 	set textureOptions(e) {
 		this.props.textureOptions = e, this.stage.calculateTextureCoord === !0 && (this.textureCoords = this.stage.renderer.getTextureCoords(this)), this.updateIsSimple();
@@ -2610,12 +2610,12 @@ var Qe = "sans-serif", $e = "normal", et = "left", tt = 1.2, nt = "break-word", 
 		let e = this.props, { x: t, y: n, w: r, h: i } = e, a = e.mountX, o = e.mountY, s = e.mountX * r, c = e.mountY * i, l = null, { textAlign: u, verticalAlign: d, maxWidth: f, maxHeight: p } = this.textProps, m = this._containType, h = f > 0;
 		if (m > 0 && (h || p > 0)) {
 			let e = 0, t = 0;
-			m & Ze.width && h === !0 && (u === "right" ? e = f - r : u === "center" && (e = (f - r) * .5), s = a * f), m & Ze.height && p > 0 && (d === "bottom" ? t = p - i : d === "middle" && (t = (p - i) * .5), c = o * p), l = B.translate(e, t);
+			m & Ze.width && h === !0 && (u === "right" ? e = f - r : u === "center" && (e = (f - r) * .5), s = a * f), m & Ze.height && p > 0 && (d === "bottom" ? t = p - i : d === "middle" && (t = (p - i) * .5), c = o * p), l = z.translate(e, t);
 		}
 		if (e.rotation !== 0 || e.scaleX !== 1 || e.scaleY !== 1) {
-			let a = B.rotate(e.rotation).scale(e.scaleX, e.scaleY), o = m & Ze.width && f > 0 ? f : r, l = m & Ze.height && p > 0 ? p : i, u = e.pivotX * o, d = e.pivotY * l;
-			this.localTransform = B.translate(t - s + u, n - c + d, this.localTransform).multiply(a).translate(-u, -d);
-		} else this.localTransform = B.translate(t - s, n - c, this.localTransform);
+			let a = z.rotate(e.rotation).scale(e.scaleX, e.scaleY), o = m & Ze.width && f > 0 ? f : r, l = m & Ze.height && p > 0 ? p : i, u = e.pivotX * o, d = e.pivotY * l;
+			this.localTransform = z.translate(t - s + u, n - c + d, this.localTransform).multiply(a).translate(-u, -d);
+		} else this.localTransform = z.translate(t - s, n - c, this.localTransform);
 		l !== null && (this.localTransform = this.localTransform.multiply(l));
 	}
 	renderText(e) {
@@ -2967,7 +2967,7 @@ var ft = class {
 			i,
 			i,
 			i
-		]), this.boundsMargin = f, this.strictBound = L(0, 0, n, r), this.preloadBound = ie(this.strictBound, f), this.clrColor = t, this.pixelRatio = e.devicePhysicalPixelRatio * e.deviceLogicalPixelRatio, this.renderer = new s(this), this.txManager.renderer = this.renderer, this.shManager = new Je(this), this.defShaderNode = this.renderer.getDefaultShaderNode(), this.calculateTextureCoord = this.renderer.getTextureCoords !== void 0;
+		]), this.boundsMargin = f, this.strictBound = L(0, 0, n, r), this.preloadBound = ae(this.strictBound, f), this.clrColor = t, this.pixelRatio = e.devicePhysicalPixelRatio * e.deviceLogicalPixelRatio, this.renderer = new s(this), this.txManager.renderer = this.renderer, this.shManager = new Je(this), this.defShaderNode = this.renderer.getDefaultShaderNode(), this.calculateTextureCoord = this.renderer.getTextureCoords !== void 0;
 		let p = this.renderer.mode || "webgl";
 		if (p === "canvas" && this.txMemManager.updateSettings({
 			...o,
@@ -3187,11 +3187,11 @@ var ft = class {
 	}
 	updateViewportBounds() {
 		let { appWidth: e, appHeight: t } = this.options;
-		this.strictBound = L(0, 0, e, t), this.preloadBound = ie(this.strictBound, this.boundsMargin), this.root.setUpdateType(W.RenderBounds | W.Children), this.root.childUpdateType |= W.RenderBounds;
+		this.strictBound = L(0, 0, e, t), this.preloadBound = ae(this.strictBound, this.boundsMargin), this.root.setUpdateType(W.RenderBounds | W.Children), this.root.childUpdateType |= W.RenderBounds;
 	}
 	findNodesAtPoint(e) {
 		let t = e.x / this.options.deviceLogicalPixelRatio, n = e.y / this.options.deviceLogicalPixelRatio, r = [];
-		for (let e of this.interactiveNodes) e.isRenderable !== !1 && re(t, n, e.renderBound) === !0 && r.push(e);
+		for (let e of this.interactiveNodes) e.isRenderable !== !1 && ie(t, n, e.renderBound) === !0 && r.push(e);
 		return r;
 	}
 	getNodeFromPosition(e) {
@@ -6405,7 +6405,7 @@ var xr = new Uint8Array([
 		let t = this.curRenderOp;
 		if (t === null || t instanceof Mr || t instanceof Er || t.stencilDepth !== this.stencilDepth) return !1;
 		let n = e.props.shader, r = t.shader;
-		if (r?.shaderKey !== n?.shaderKey || R(t.clippingRect, e.clippingRect) === !1) return !1;
+		if (r?.shaderKey !== n?.shaderKey || ne(t.clippingRect, e.clippingRect) === !1) return !1;
 		let i = t.rtt;
 		if (t.parentHasRenderTexture !== e.parentHasRenderTexture || i !== (e.props.rtt === !0)) return !1;
 		if (e.parentHasRenderTexture === !0 && e.parentFramebufferDimensions !== null) {
@@ -6426,8 +6426,8 @@ var xr = new Uint8Array([
 		for (let e = 0; e < n; e++) {
 			let e = t[I], n = t[I + 1], r = e + t[I + 2], i = n + t[I + 3], a = t[I + 4], o = t[I + 5], c = a + t[I + 6], l = o + t[I + 7], u = O, d = 0, f = 0, p = 0, m = 0, y = 0;
 			h && (m = t[I + 8], y = t[I + 9], u = jr(O, S[I + 10]), p = t[I + 11], d = jr(O, S[I + 12]), f = t[I + 13]), I += _;
-			let C = e + m, w = r + m, T = e + y, E = r + y, D = k * C + j * n + N, F = A * C + M * n + P, L = k * w + j * n + N, ee = A * w + M * n + P, te = k * T + j * i + N, R = A * T + M * i + P, z = k * E + j * i + N, ne = A * E + M * i + P;
-			b[v] = D, b[v + 1] = F, b[v + 2] = a, b[v + 3] = o, x[v + 4] = u, h ? (x[v + 5] = d, b[v + 6] = f, b[v + 7] = p, b[v + 8] = s) : b[v + 5] = s, v += g, b[v] = L, b[v + 1] = ee, b[v + 2] = c, b[v + 3] = o, x[v + 4] = u, h ? (x[v + 5] = d, b[v + 6] = f, b[v + 7] = p, b[v + 8] = s) : b[v + 5] = s, v += g, b[v] = te, b[v + 1] = R, b[v + 2] = a, b[v + 3] = l, x[v + 4] = u, h ? (x[v + 5] = d, b[v + 6] = f, b[v + 7] = p, b[v + 8] = s) : b[v + 5] = s, v += g, b[v] = z, b[v + 1] = ne, b[v + 2] = c, b[v + 3] = l, x[v + 4] = u, h ? (x[v + 5] = d, b[v + 6] = f, b[v + 7] = p, b[v + 8] = s) : b[v + 5] = s, v += g;
+			let C = e + m, w = r + m, T = e + y, E = r + y, D = k * C + j * n + N, F = A * C + M * n + P, L = k * w + j * n + N, ee = A * w + M * n + P, te = k * T + j * i + N, ne = A * T + M * i + P, R = k * E + j * i + N, re = A * E + M * i + P;
+			b[v] = D, b[v + 1] = F, b[v + 2] = a, b[v + 3] = o, x[v + 4] = u, h ? (x[v + 5] = d, b[v + 6] = f, b[v + 7] = p, b[v + 8] = s) : b[v + 5] = s, v += g, b[v] = L, b[v + 1] = ee, b[v + 2] = c, b[v + 3] = o, x[v + 4] = u, h ? (x[v + 5] = d, b[v + 6] = f, b[v + 7] = p, b[v + 8] = s) : b[v + 5] = s, v += g, b[v] = te, b[v + 1] = ne, b[v + 2] = a, b[v + 3] = l, x[v + 4] = u, h ? (x[v + 5] = d, b[v + 6] = f, b[v + 7] = p, b[v + 8] = s) : b[v + 5] = s, v += g, b[v] = R, b[v + 1] = re, b[v + 2] = c, b[v + 3] = l, x[v + 4] = u, h ? (x[v + 5] = d, b[v + 6] = f, b[v + 7] = p, b[v + 8] = s) : b[v + 5] = s, v += g;
 		}
 		e.idx = v, e.quadCount += n, this.finalizeSdfBatch(e, F, n, c, l, o, u, d, f, p, m);
 	}
@@ -6449,7 +6449,7 @@ var xr = new Uint8Array([
 	}
 	finalizeSdfBatch(e, t, n, r, i, a, o, s, c, l, u) {
 		let d = this.curSdfRenderOp, f = !1;
-		if (d !== null && d.sdfBuffer === e && d.renderOpTextures.length === 1 && d.renderOpTextures[0] === r && R(d.clippingRect, i) && d.parentHasRenderTexture === c && d.rtt === !1 && (f = !0), f && d !== null && (this.renderOps[this.renderOps.length - 1] === d ? d.numQuads += n : f = !1), f === !1) {
+		if (d !== null && d.sdfBuffer === e && d.renderOpTextures.length === 1 && d.renderOpTextures[0] === r && ne(d.clippingRect, i) && d.parentHasRenderTexture === c && d.rtt === !1 && (f = !0), f && d !== null && (this.renderOps[this.renderOps.length - 1] === d ? d.numQuads += n : f = !1), f === !1) {
 			let d = new Er(this, u, e, a, i, o, s, !1, c, l);
 			d.startQuad = t, d.numQuads = n, d.addTexture(r), this.renderOps.push(d), this.curSdfRenderOp = d, this.curRenderOp = null;
 		}
@@ -7052,81 +7052,81 @@ var si = (e) => e >= 48 && e <= 57 ? e - 48 : e >= 97 && e <= 102 ? e - 87 : e >
 			hasRemainingText: S
 		};
 	}
-	let I = 0, L = 0, ee = 0, te = 0, R = 0, z = 0;
+	let I = 0, L = 0, ee = 0, te = 0, ne = 0, R = 0;
 	for (let e = 0; e < F; e++) {
 		let t = b[e][0];
-		R = b[e][5];
+		ne = b[e][5];
 		for (let e of t) {
 			let t = e.length;
 			if (bn(e) === !0) {
-				R += t;
+				ne += t;
 				continue;
 			}
 			let n = e.codePointAt(0);
 			if (n === void 0 || ar(r, n) === null) {
-				R += t;
+				ne += t;
 				continue;
 			}
-			for (I++; z < Ii.spanCount - 1 && R >= Ii.spans[z].end;) z++;
-			let i = Ii.spans[z];
-			i.underline === !0 && L++, i.strikethrough === !0 && L++, i.shadowColor !== 0 && (ee++, i.underline === !0 && te++, i.strikethrough === !0 && te++), R += t;
+			for (I++; R < Ii.spanCount - 1 && ne >= Ii.spans[R].end;) R++;
+			let i = Ii.spans[R];
+			i.underline === !0 && L++, i.strikethrough === !0 && L++, i.shadowColor !== 0 && (ee++, i.underline === !0 && te++, i.strikethrough === !0 && te++), ne += t;
 		}
 	}
-	let ne = 0, re = 0, ie = 0, ae = 0;
+	let re = 0, ie = 0, ae = 0, oe = 0;
 	if (Ii.spanCount > 0) {
 		let e = Pi(Ii.spans, Ii.spanCount);
-		ne = Math.ceil(e.left), re = Math.ceil(e.top), ie = Math.ceil(e.right), ae = Math.ceil(e.bottom);
+		re = Math.ceil(e.left), ie = Math.ceil(e.top), ae = Math.ceil(e.right), oe = Math.ceil(e.bottom);
 	}
-	let B = ne / d, oe = re / d, se = ee + te, ce = I + L + se, V = new Float32Array(ce * 14), le = new Uint32Array(V.buffer), ue = 0, de = ee * 14, H = se * 14, fe = (se + I) * 14;
-	R = 0, z = 0;
+	let z = re / d, se = ie / d, ce = ee + te, le = I + L + ce, B = new Float32Array(le * 14), V = new Uint32Array(B.buffer), H = 0, ue = ee * 14, de = ce * 14, fe = (ce + I) * 14;
+	ne = 0, R = 0;
 	let pe = 0, me = 0;
 	for (let e = 0; e < F; e++) {
 		let t = b[e], n = t[0], i = 0, a = -1, o = 0;
-		pe = t[3] + B, R = t[5], me = t[4] / d + oe;
+		pe = t[3] + z, ne = t[5], me = t[4] / d + se;
 		let s = me + j;
 		for (let e of n) {
 			let t = e.length;
 			if (bn(e) === !0) {
-				R += t;
+				ne += t;
 				continue;
 			}
 			let n = e.codePointAt(0);
 			if (n === void 0) {
-				R += t;
+				ne += t;
 				continue;
 			}
 			let c = ar(r, n);
 			if (c === null) {
-				R += t;
+				ne += t;
 				continue;
 			}
 			let p = Fi, m = Fi, h = 0, g = 0, v = !1, y = !1, b = !1, x = !1, S = 0, C = 0, w = !1;
-			for (; z < Ii.spanCount - 1 && R >= Ii.spans[z].end;) z++;
-			let T = Ii.spans[z];
-			p = T.color === 0 ? Fi : Ki(T.color), T.strokeWidth > 0 && T.strokeColor !== 0 && (h = Ki(T.strokeColor), g = T.strokeWidth), v = T.underline, y = T.strikethrough, b = T.bold, x = T.italic, T.shadowColor !== 0 && (w = !0, m = Ki(T.shadowColor), S = T.shadowOffsetX / d, C = T.shadowOffsetY / d), i !== 0 && a === z && (pe += or(r, i, c.id)), o > 0 && x === !1 && (pe += o), o = 0;
+			for (; R < Ii.spanCount - 1 && ne >= Ii.spans[R].end;) R++;
+			let T = Ii.spans[R];
+			p = T.color === 0 ? Fi : Ki(T.color), T.strokeWidth > 0 && T.strokeColor !== 0 && (h = Ki(T.strokeColor), g = T.strokeWidth), v = T.underline, y = T.strikethrough, b = T.bold, x = T.italic, T.shadowColor !== 0 && (w = !0, m = Ki(T.shadowColor), S = T.shadowOffsetX / d, C = T.shadowOffsetY / d), i !== 0 && a === R && (pe += or(r, i, c.id)), o > 0 && x === !1 && (pe += o), o = 0;
 			let E = b === !0 ? _ : 0, D = g > 0 ? Ti(g, d) : 0, O = pe + c.xoffset + E * .5 + D * .5, k = me + c.yoffset, A = k + c.height, j = c.x / l, F = c.y / u, I = pe, L = c.xadvance + f + E + D;
 			x === !0 && (o = Di(s, k));
-			let ee = x ? (s - k) * Ci : 0, te = x ? (s - A) * Ci : 0, ne = +!!b;
-			if (w === !0 && (V[ue] = O + S, V[ue + 1] = k + C, V[ue + 2] = c.width, V[ue + 3] = c.height, V[ue + 4] = j, V[ue + 5] = F, V[ue + 6] = c.width / l, V[ue + 7] = c.height / u, V[ue + 8] = ee, V[ue + 9] = te, le[ue + 10] = m, V[ue + 11] = ne, le[ue + 12] = g > 0 ? m : 0, V[ue + 13] = g, ue += 14), V[H] = O, V[H + 1] = k, V[H + 2] = c.width, V[H + 3] = c.height, V[H + 4] = j, V[H + 5] = F, V[H + 6] = c.width / l, V[H + 7] = c.height / u, V[H + 8] = ee, V[H + 9] = te, le[H + 10] = p, V[H + 11] = ne, le[H + 12] = h, V[H + 13] = g, H += 14, pe += L, i = c.id, a = z, v === !0) {
+			let ee = x ? (s - k) * Ci : 0, te = x ? (s - A) * Ci : 0, re = +!!b;
+			if (w === !0 && (B[H] = O + S, B[H + 1] = k + C, B[H + 2] = c.width, B[H + 3] = c.height, B[H + 4] = j, B[H + 5] = F, B[H + 6] = c.width / l, B[H + 7] = c.height / u, B[H + 8] = ee, B[H + 9] = te, V[H + 10] = m, B[H + 11] = re, V[H + 12] = g > 0 ? m : 0, B[H + 13] = g, H += 14), B[de] = O, B[de + 1] = k, B[de + 2] = c.width, B[de + 3] = c.height, B[de + 4] = j, B[de + 5] = F, B[de + 6] = c.width / l, B[de + 7] = c.height / u, B[de + 8] = ee, B[de + 9] = te, V[de + 10] = p, B[de + 11] = re, V[de + 12] = h, B[de + 13] = g, de += 14, pe += L, i = c.id, a = R, v === !0) {
 				let e = me + N, t = e + M, n = x ? (s - e) * Ci : 0, r = x ? (s - t) * Ci : 0;
-				w === !0 && (de = Yi(V, le, de, I + S, I + L + S, e + C, t + C, m, n, r)), fe = Yi(V, le, fe, I, I + L, e, t, p, n, r);
+				w === !0 && (ue = Yi(B, V, ue, I + S, I + L + S, e + C, t + C, m, n, r)), fe = Yi(B, V, fe, I, I + L, e, t, p, n, r);
 			}
 			if (y === !0) {
 				let e = me + P, t = e + M, n = x ? (s - e) * Ci : 0, r = x ? (s - t) * Ci : 0;
-				w === !0 && (de = Yi(V, le, de, I + S, I + L + S, e + C, t + C, m, n, r)), fe = Yi(V, le, fe, I, I + L, e, t, p, n, r);
+				w === !0 && (ue = Yi(B, V, ue, I + S, I + L + S, e + C, t + C, m, n, r)), fe = Yi(B, V, fe, I, I + L, e, t, p, n, r);
 			}
-			R += t;
+			ne += t;
 		}
 	}
 	let U = O > 0 ? O * 2 + 1 : 0;
 	return {
-		glyphs: V,
-		glyphCount: ce,
-		totalQuadCount: ce,
+		glyphs: B,
+		glyphCount: le,
+		totalQuadCount: le,
 		richText: !0,
 		distanceRange: d * o.distanceField.distanceRange,
-		width: D * d + ne + ie + U,
-		height: E + re + ae + U,
+		width: D * d + re + ae + U,
+		height: E + ie + oe + U,
 		fontScale: d,
 		lineHeight: w,
 		fontFamily: r,
@@ -7146,14 +7146,14 @@ var si = (e) => e >= 48 && e <= 57 ? e - 48 : e >= 97 && e <= 102 ? e - 87 : e >
 }, ea = {
 	props: Xt.props,
 	update(e) {
-		this.uniform4fa("u_radius", ae(this.props.radius, e.w, e.h));
+		this.uniform4fa("u_radius", oe(this.props.radius, e.w, e.h));
 	},
 	vertex: "\n  # ifdef GL_FRAGMENT_PRECISION_HIGH\n  precision highp float;\n  # else\n  precision mediump float;\n  # endif\n\n  attribute vec2 a_position;\n  attribute vec2 a_textureCoords;\n  attribute vec4 a_color;\n  attribute vec2 a_nodeCoords;\n\n  uniform vec2 u_resolution;\n  uniform float u_pixelRatio;\n  uniform vec2 u_dimensions;\n\n  varying vec4 v_color;\n  varying vec2 v_textureCoords;\n  varying vec2 v_nodeCoords;\n\n  void main() {\n    vec2 normalized = a_position * u_pixelRatio;\n    vec2 screenSpace = vec2(2.0 / u_resolution.x, -2.0 / u_resolution.y);\n\n    v_color = a_color;\n    v_nodeCoords = a_nodeCoords;\n    v_textureCoords = a_textureCoords;\n\n    gl_Position = vec4(normalized.x * screenSpace.x - 1.0, normalized.y * -abs(screenSpace.y) + 1.0, 0.0, 1.0);\n    gl_Position.y = -sign(screenSpace.y) * gl_Position.y;\n  }\n",
 	fragment: "\n    # ifdef GL_FRAGMENT_PRECISION_HIGH\n    precision highp float;\n    # else\n    precision mediump float;\n    # endif\n\n    //renderer applies these uniforms automatically\n    uniform vec2 u_resolution;\n    uniform vec2 u_dimensions;\n    uniform float u_alpha;\n    uniform float u_pixelRatio;\n    uniform sampler2D u_texture;\n\n    //custom uniforms\n    uniform vec4 u_radius;\n\n    varying vec4 v_color;\n    varying vec2 v_textureCoords;\n    varying vec2 v_nodeCoords;\n\n    float roundedBox(vec2 p, vec2 s, vec4 r) {\n      float sx = step(0.0, p.x);\n      float sy = step(0.0, p.y);\n      r.xy = mix(r.xw, r.yz, sx);\n      r.x = mix(r.x, r.y, sy);\n      vec2 q = abs(p) - s + r.x;\n      return (min(max(q.x, q.y), 0.0) + length(max(q, 0.0))) - r.x;\n    }\n\n    void main() {\n      vec4 color = texture2D(u_texture, v_textureCoords) * v_color;\n      vec2 halfDimensions = (u_dimensions * 0.5);\n\n      vec2 boxUv = v_nodeCoords.xy * u_dimensions - halfDimensions;\n      float boxDist = roundedBox(boxUv, halfDimensions, u_radius);\n\n      float edgeWidth = 1.0 / u_pixelRatio;\n      float roundedAlpha = 1.0 - smoothstep(-0.5 * edgeWidth, 0.5 * edgeWidth, boxDist);\n\n      vec4 resColor = vec4(0.0);\n      resColor = mix(resColor, color, roundedAlpha);\n      gl_FragColor = resColor * u_alpha;\n    }\n  "
 }, ta = {
 	props: { props: Object.assign({}, Xt.props, qt("border")) }.props,
 	update(e) {
-		this.uniformRGBA("u_borderColor", this.props["border-color"]), this.uniform4fa("u_borderWidth", this.props["border-w"]), this.uniform1f("u_borderGap", this.props["border-gap"]), this.uniform1f("u_borderAlign", this.props["border-align"]), this.uniform4fa("u_radius", ae(this.props.radius, e.w, e.h));
+		this.uniformRGBA("u_borderColor", this.props["border-color"]), this.uniform4fa("u_borderWidth", this.props["border-w"]), this.uniform1f("u_borderGap", this.props["border-gap"]), this.uniform1f("u_borderAlign", this.props["border-align"]), this.uniform4fa("u_radius", oe(this.props.radius, e.w, e.h));
 	},
 	vertex: "\n    # ifdef GL_FRAGMENT_PRECISION_HIGH\n    precision highp float;\n    # else\n    precision mediump float;\n    # endif\n\n    attribute vec2 a_position;\n    attribute vec2 a_textureCoords;\n    attribute vec4 a_color;\n    attribute vec2 a_nodeCoords;\n\n    uniform vec2 u_resolution;\n    uniform float u_pixelRatio;\n    uniform vec2 u_dimensions;\n\n    uniform vec4 u_radius;\n    uniform vec4 u_borderWidth;\n    uniform float u_borderGap;\n    uniform float u_borderAlign;\n\n    varying vec4 v_color;\n    varying vec2 v_textureCoords;\n    varying vec2 v_nodeCoords;\n\n    varying vec2 v_innerSize;\n    varying vec2 v_outerSize;\n    varying vec2 v_outerBorderUv;\n    varying vec2 v_innerBorderUv;\n    varying vec4 v_innerBorderRadius;\n    varying vec4 v_outerBorderRadius;\n    varying vec2 v_halfDimensions;\n\n    void main() {\n      vec2 vertexPos = a_position * u_pixelRatio;\n      vec2 screenSpace = vec2(2.0 / u_resolution.x, -2.0 / u_resolution.y);\n      vec2 edge = clamp(a_nodeCoords * 2.0 - vec2(1.0), -1.0, 1.0);\n      vec2 edgeOffset = vec2(0.0);\n      float borderZero = 1.0 - step(0.001, dot(abs(u_borderWidth), vec4(1.0)));\n\n      v_innerSize = vec2(0.0);\n      v_outerSize = vec2(0.0);\n\n      // Compute all border values unconditionally — edgeOffset is masked by\n      // (1.0 - borderZero) so geometry is unaffected when no border is present.\n      vec4 adjustedBorderWidth = u_borderWidth - 1.0 + clamp(u_borderWidth, -1.0, 1.0);\n\n      float borderTop = adjustedBorderWidth.x;\n      float borderRight = adjustedBorderWidth.y;\n      float borderBottom = adjustedBorderWidth.z;\n      float borderLeft = adjustedBorderWidth.w;\n\n      v_outerBorderUv = vec2(0.0);\n      v_innerBorderUv = vec2(0.0);\n\n      vec2 borderSize = vec2(borderRight + borderLeft, borderTop + borderBottom);\n      vec2 extraSize = borderSize * u_borderAlign;\n      float gapLeft = step(0.001, borderLeft) * u_borderGap;\n      float gapRight = step(0.001, borderRight) * u_borderGap;\n      float gapTop = step(0.001, borderTop) * u_borderGap;\n      float gapBottom = step(0.001, borderBottom) * u_borderGap;\n      vec2 gapSize = vec2(gapLeft + gapRight, gapTop + gapBottom);\n\n      v_outerSize = (u_dimensions + gapSize + extraSize) * 0.5;\n      v_innerSize = v_outerSize - borderSize * 0.5;\n\n      // Use sign() to avoid branching\n      vec2 borderDiff = vec2(borderRight - borderLeft, borderBottom - borderTop);\n      vec2 signDiff = sign(borderDiff);\n      borderDiff = abs(borderDiff);\n\n      vec2 gapDiff = vec2(gapRight - gapLeft, gapBottom - gapTop);\n      vec2 signGapDiff = sign(gapDiff);\n      gapDiff = abs(gapDiff);\n\n      v_outerBorderUv = -signDiff * borderDiff * u_borderAlign * 0.5 - signGapDiff * gapDiff * 0.5;\n      v_innerBorderUv = v_outerBorderUv + signDiff * borderDiff * 0.5;\n\n      v_outerBorderRadius = vec4(\n        max(0.0, u_radius.x + max(borderTop * u_borderAlign + u_borderGap, borderLeft * u_borderAlign + u_borderGap)),\n        max(0.0, u_radius.y + max(borderTop * u_borderAlign + u_borderGap, borderRight * u_borderAlign + u_borderGap)),\n        max(0.0, u_radius.z + max(borderBottom * u_borderAlign + u_borderGap, borderRight * u_borderAlign + u_borderGap)),\n        max(0.0, u_radius.w + max(borderBottom * u_borderAlign + u_borderGap, borderLeft * u_borderAlign + u_borderGap))\n      );\n\n      v_innerBorderRadius = vec4(\n        max(0.0, v_outerBorderRadius.x - max(borderTop, borderLeft)),\n        max(0.0, v_outerBorderRadius.y - max(borderTop, borderRight)),\n        max(0.0, v_outerBorderRadius.z - max(borderBottom, borderRight)),\n        max(0.0, v_outerBorderRadius.w - max(borderBottom, borderLeft))\n      );\n\n      vec2 edgeOffsetExtra = step(u_dimensions * 0.5, v_outerSize) * edge * (extraSize + u_borderGap);\n      // Mask edgeOffset to zero when no border — replaces the if(borderZero == 0.0) block.\n      edgeOffset = edgeOffsetExtra * (1.0 - borderZero);\n\n      vertexPos = (a_position + edge + edgeOffset) * u_pixelRatio;\n\n      gl_Position = vec4(vertexPos.x * screenSpace.x - 1.0, -sign(screenSpace.y) * (vertexPos.y * -abs(screenSpace.y)) + 1.0, 0.0, 1.0);\n\n      v_color = a_color;\n      v_nodeCoords = a_nodeCoords + (screenSpace + edgeOffset) / (u_dimensions);\n      v_textureCoords = a_textureCoords + (screenSpace + edgeOffset) / (u_dimensions);\n\n      v_halfDimensions = u_dimensions * 0.5;\n    }\n  ",
 	fragment: "\n    # ifdef GL_FRAGMENT_PRECISION_HIGH\n    precision highp float;\n    # else\n    precision mediump float;\n    # endif\n\n    uniform vec2 u_resolution;\n    uniform float u_pixelRatio;\n    uniform float u_alpha;\n    uniform vec2 u_dimensions;\n    uniform sampler2D u_texture;\n\n    uniform vec4 u_radius;\n    uniform vec4 u_borderWidth;\n    uniform vec4 u_borderColor;\n    uniform float u_borderGap;\n    uniform float u_borderAlign;\n\n    varying vec4 v_color;\n    varying vec2 v_textureCoords;\n    varying vec2 v_nodeCoords;\n\n    varying vec2 v_innerSize;\n    varying vec2 v_outerSize;\n    varying vec2 v_outerBorderUv;\n    varying vec2 v_innerBorderUv;\n    varying vec4 v_innerBorderRadius;\n    varying vec4 v_outerBorderRadius;\n    varying vec2 v_halfDimensions;\n\n    float roundedBox(vec2 p, vec2 s, vec4 r) {\n      float sx = step(0.0, p.x);\n      float sy = step(0.0, p.y);\n      r.xy = mix(r.xw, r.yz, sx);\n      r.x = mix(r.x, r.y, sy);\n      vec2 q = abs(p) - s + r.x;\n      return (min(max(q.x, q.y), 0.0) + length(max(q, 0.0))) - r.x;\n    }\n\n    void main() {\n      vec4 color = texture2D(u_texture, v_textureCoords) * v_color;\n      vec4 resultColor = vec4(0.0);\n      vec2 boxUv = v_nodeCoords.xy * u_dimensions - v_halfDimensions;\n      float borderZero = 1.0 - step(0.001, dot(abs(u_borderWidth), vec4(1.0)));\n      float edgeWidth = 1.0 / u_pixelRatio;\n\n      float nodeDist = roundedBox(boxUv, v_halfDimensions - edgeWidth, u_radius);\n      float nodeAlpha = 1.0 - smoothstep(-0.5 * edgeWidth, 0.5 * edgeWidth, nodeDist);\n      resultColor = mix(resultColor, color, nodeAlpha);\n\n      float outerDist = roundedBox(boxUv + v_outerBorderUv, v_outerSize - edgeWidth, v_outerBorderRadius);\n      float innerDist = roundedBox(boxUv + v_innerBorderUv, v_innerSize - edgeWidth, v_innerBorderRadius);\n\n      float borderDist = max(-innerDist, outerDist);\n      // Multiply by (1.0 - borderZero) to zero out border contribution when no border\n      // is present — replaces the if(borderZero == 1.0) early return.\n      float borderAlpha = (1.0 - smoothstep(-0.5 * edgeWidth, 0.5 * edgeWidth, borderDist)) * u_borderColor.a * (1.0 - borderZero);\n\n      resultColor = mix(resultColor, vec4(u_borderColor.rgb, 1.0), borderAlpha);\n      gl_FragColor = resultColor * u_alpha;\n    }\n  "
@@ -7161,7 +7161,7 @@ var si = (e) => e >= 48 && e <= 57 ? e - 48 : e >= 97 && e <= 102 ? e - 87 : e >
 	props: { props: Object.assign({}, Xt.props, qt("border"), Zt("shadow")) }.props,
 	update(e) {
 		let t = this.props;
-		this.uniformRGBA("u_borderColor", t["border-color"]), this.uniform4fa("u_borderWidth", t["border-w"]), this.uniform1f("u_borderGap", this.props["border-gap"]), this.uniform1f("u_borderAlign", this.props["border-align"]), this.uniformRGBA("u_shadowColor", t["shadow-color"]), this.uniform4fa("u_shadow", t["shadow-projection"]), this.uniform4fa("u_radius", ae(t.radius, e.w, e.h));
+		this.uniformRGBA("u_borderColor", t["border-color"]), this.uniform4fa("u_borderWidth", t["border-w"]), this.uniform1f("u_borderGap", this.props["border-gap"]), this.uniform1f("u_borderAlign", this.props["border-align"]), this.uniformRGBA("u_shadowColor", t["shadow-color"]), this.uniform4fa("u_shadow", t["shadow-projection"]), this.uniform4fa("u_radius", oe(t.radius, e.w, e.h));
 	},
 	vertex: "\n    # ifdef GL_FRAGMENT_PRECISION_HIGH\n    precision highp float;\n    # else\n    precision mediump float;\n    # endif\n\n    attribute vec2 a_position;\n    attribute vec2 a_textureCoords;\n    attribute vec4 a_color;\n    attribute vec2 a_nodeCoords;\n\n    uniform vec2 u_resolution;\n    uniform float u_pixelRatio;\n    uniform float u_rtt;\n    uniform vec2 u_dimensions;\n\n    uniform vec4 u_shadow;\n    uniform vec4 u_radius;\n    uniform vec4 u_borderWidth;\n    uniform float u_borderGap;\n    uniform float u_borderAlign;\n\n    varying vec4 v_color;\n    varying vec2 v_textureCoords;\n    varying vec2 v_nodeCoords;\n\n    varying vec2 v_innerSize;\n    varying vec2 v_outerSize;\n    varying vec2 v_outerBorderUv;\n    varying vec2 v_innerBorderUv;\n    varying vec4 v_innerBorderRadius;\n    varying vec4 v_outerBorderRadius;\n    varying vec2 v_halfDimensions;\n\n    void main() {\n      vec2 screenSpace = vec2(2.0 / u_resolution.x,  -2.0 / u_resolution.y);\n      vec2 edge = clamp(a_nodeCoords * 2.0 - vec2(1.0), -1.0, 1.0);\n      float borderZero = 1.0 - step(0.001, dot(abs(u_borderWidth), vec4(1.0)));\n\n      vec2 edgeOffset = edge * ((u_shadow.w * 2.0)+ u_shadow.z) + u_shadow.xy;\n      vec2 vertexPos = (a_position + edge + edgeOffset) * u_pixelRatio;\n\n      v_innerSize = vec2(0.0);\n      v_outerSize = vec2(0.0);\n\n      // Compute all border values unconditionally — edgeOffset extra is masked by\n      // (1.0 - borderZero) so geometry is unaffected when no border is present.\n      vec4 adjustedBorderWidth = u_borderWidth - 1.0 + clamp(u_borderWidth, -1.0, 1.0);\n\n      float borderTop = adjustedBorderWidth.x;\n      float borderRight = adjustedBorderWidth.y;\n      float borderBottom = adjustedBorderWidth.z;\n      float borderLeft = adjustedBorderWidth.w;\n\n      v_outerBorderUv = vec2(0.0);\n      v_innerBorderUv = vec2(0.0);\n\n      vec2 borderSize = vec2(borderRight + borderLeft, borderTop + borderBottom);\n      vec2 extraSize = borderSize * u_borderAlign;\n      float gapLeft = step(0.001, borderLeft) * u_borderGap;\n      float gapRight = step(0.001, borderRight) * u_borderGap;\n      float gapTop = step(0.001, borderTop) * u_borderGap;\n      float gapBottom = step(0.001, borderBottom) * u_borderGap;\n      vec2 gapSize = vec2(gapLeft + gapRight, gapTop + gapBottom);\n\n      v_outerSize = (u_dimensions + gapSize + extraSize) * 0.5;\n      v_innerSize = v_outerSize - borderSize * 0.5;\n\n      // Use sign() to avoid branching\n      vec2 borderDiff = vec2(borderRight - borderLeft, borderBottom - borderTop);\n      vec2 signDiff = sign(borderDiff);\n      borderDiff = abs(borderDiff);\n\n      vec2 gapDiff = vec2(gapRight - gapLeft, gapBottom - gapTop);\n      vec2 signGapDiff = sign(gapDiff);\n      gapDiff = abs(gapDiff);\n\n      v_outerBorderUv = -signDiff * borderDiff * u_borderAlign * 0.5 - signGapDiff * gapDiff * 0.5;\n      v_innerBorderUv = v_outerBorderUv + signDiff * borderDiff * 0.5;\n\n      v_outerBorderRadius = vec4(\n        max(0.0, u_radius.x + max(borderTop * u_borderAlign + u_borderGap, borderLeft * u_borderAlign + u_borderGap)),\n        max(0.0, u_radius.y + max(borderTop * u_borderAlign + u_borderGap, borderRight * u_borderAlign + u_borderGap)),\n        max(0.0, u_radius.z + max(borderBottom * u_borderAlign + u_borderGap, borderRight * u_borderAlign + u_borderGap)),\n        max(0.0, u_radius.w + max(borderBottom * u_borderAlign + u_borderGap, borderLeft * u_borderAlign + u_borderGap))\n      );\n\n      v_innerBorderRadius = vec4(\n        max(0.0, v_outerBorderRadius.x - max(borderTop, borderLeft)),\n        max(0.0, v_outerBorderRadius.y - max(borderTop, borderRight)),\n        max(0.0, v_outerBorderRadius.z - max(borderBottom, borderRight)),\n        max(0.0, v_outerBorderRadius.w - max(borderBottom, borderLeft))\n      );\n\n      vec2 edgeOffsetExtra = step(u_dimensions * 0.5, v_outerSize) * edge * (extraSize + u_borderGap);\n      // Mask extra border offset to zero when no border — replaces if(borderZero == 0.0).\n      edgeOffset += edgeOffsetExtra * (1.0 - borderZero);\n\n      vertexPos = (a_position + edge + edgeOffset) * u_pixelRatio;\n\n      gl_Position = vec4(vertexPos.x * screenSpace.x - 1.0, -sign(screenSpace.y) * (vertexPos.y * -abs(screenSpace.y)) + 1.0, 0.0, 1.0);\n\n      v_halfDimensions = u_dimensions * 0.5;\n      v_color = a_color;\n      v_nodeCoords = a_nodeCoords + (screenSpace + edgeOffset) / (u_dimensions);\n      v_textureCoords = a_textureCoords + (screenSpace + edgeOffset) / (u_dimensions);\n    }\n  ",
 	fragment: "\n    # ifdef GL_FRAGMENT_PRECISION_HIGH\n    precision highp float;\n    # else\n    precision mediump float;\n    # endif\n\n    uniform vec2 u_resolution;\n    uniform float u_pixelRatio;\n    uniform float u_alpha;\n    uniform vec2 u_dimensions;\n    uniform sampler2D u_texture;\n    uniform float u_rtt;\n\n    uniform vec4 u_radius;\n    uniform vec4 u_borderWidth;\n    uniform vec4 u_borderColor;\n    uniform vec4 u_shadowColor;\n    uniform vec4 u_shadow;\n\n    varying vec4 v_color;\n    varying vec2 v_textureCoords;\n    varying vec2 v_nodeCoords;\n\n    varying vec2 v_innerSize;\n    varying vec2 v_outerSize;\n    varying vec2 v_outerBorderUv;\n    varying vec2 v_innerBorderUv;\n    varying vec4 v_innerBorderRadius;\n    varying vec4 v_outerBorderRadius;\n    varying vec2 v_halfDimensions;\n\n    float roundedBox(vec2 p, vec2 s, vec4 r) {\n      float sx = step(0.0, p.x);\n      float sy = step(0.0, p.y);\n      r.xy = mix(r.xw, r.yz, sx);\n      r.x = mix(r.x, r.y, sy);\n      vec2 q = abs(p) - s + r.x;\n      return (min(max(q.x, q.y), 0.0) + length(max(q, 0.0))) - r.x;\n    }\n\n    float shadowBox(vec2 p, vec2 s, vec4 r) {\n      float sx = step(0.0, p.x);\n      float sy = step(0.0, p.y);\n      r.xy = mix(r.xw, r.yz, sx);\n      r.x = mix(r.x, r.y, sy);\n      vec2 q = abs(p) - s + r.x;\n      float dist = min(max(q.x, q.y), 0.0) + length(max(q, 0.0)) - r.x;\n      return 1.0 - smoothstep(-u_shadow.w, u_shadow.w + u_shadow.z, dist);\n    }\n\n    void main() {\n      vec4 color = texture2D(u_texture, v_textureCoords) * v_color;\n      vec4 resultColor = vec4(0.0);\n      vec2 boxUv = v_nodeCoords.xy * u_dimensions - v_halfDimensions;\n      float borderZero = 1.0 - step(0.001, dot(abs(u_borderWidth), vec4(1.0)));\n      float edgeWidth = 1.0 / u_pixelRatio;\n      float nodeDist = roundedBox(boxUv, v_halfDimensions - edgeWidth, u_radius);\n      float nodeAlpha = 1.0 - smoothstep(-0.5 * edgeWidth, 0.5 * edgeWidth, nodeDist);\n\n      // Compute both shadow paths unconditionally and mix on the condition —\n      // replaces the if(borderZero == 1.0) early-return and the varying-driven\n      // if/else that caused warp divergence on Mali 400.\n      float shadowAlphaInner = shadowBox(boxUv - u_shadow.xy, v_halfDimensions + u_shadow.w - edgeWidth, u_radius + u_shadow.z);\n      float shadowAlphaOuter = shadowBox(boxUv + v_outerBorderUv - u_shadow.xy, v_outerSize + u_shadow.w - edgeWidth, v_outerBorderRadius + u_shadow.z);\n      // useOuter: 1.0 when outer border exceeds node half-dimensions AND border exists.\n      float useOuter = step(0.0, max(v_outerSize.x - v_halfDimensions.x, v_outerSize.y - v_halfDimensions.y)) * (1.0 - borderZero);\n      float shadowAlpha = mix(shadowAlphaInner, shadowAlphaOuter, useOuter);\n\n      float outerDist = roundedBox(boxUv + v_outerBorderUv, v_outerSize - edgeWidth, v_outerBorderRadius);\n      float innerDist = roundedBox(boxUv + v_innerBorderUv, v_innerSize - edgeWidth, v_innerBorderRadius);\n      float borderDist = max(-innerDist, outerDist);\n      // Multiply by (1.0 - borderZero) to zero out border contribution when no border\n      // is present — replaces the if(borderZero == 1.0) early return.\n      float borderAlpha = (1.0 - smoothstep(-0.5 * edgeWidth, 0.5 * edgeWidth, borderDist)) * u_borderColor.a * (1.0 - borderZero);\n\n      resultColor = mix(resultColor, u_shadowColor, shadowAlpha);\n      resultColor = mix(resultColor, color, nodeAlpha);\n      resultColor = mix(resultColor, vec4(u_borderColor.rgb, 1.0), borderAlpha);\n      gl_FragColor = resultColor * u_alpha;\n    }\n  "
@@ -7175,7 +7175,7 @@ var si = (e) => e >= 48 && e <= 57 ? e - 48 : e >= 97 && e <= 102 ? e - 87 : e >
 }, aa = {
 	props: ra.props,
 	update(e) {
-		this.uniformRGBA("u_shadow_color", this.props["shadow-color"]), this.uniform4fa("u_shadow", this.props["shadow-projection"]), this.uniform4fa("u_radius", ae(this.props.radius, e.w, e.h));
+		this.uniformRGBA("u_shadow_color", this.props["shadow-color"]), this.uniform4fa("u_shadow", this.props["shadow-projection"]), this.uniform4fa("u_radius", oe(this.props.radius, e.w, e.h));
 	},
 	vertex: ia.vertex,
 	fragment: "\n    # ifdef GL_FRAGMENT_PRECISION_HIGH\n    precision highp float;\n    # else\n    precision mediump float;\n    # endif\n\n    uniform vec2 u_resolution;\n    uniform float u_pixelRatio;\n    uniform float u_alpha;\n    uniform vec2 u_dimensions;\n    uniform sampler2D u_texture;\n\n    uniform vec4 u_shadow_color;\n    uniform vec4 u_shadow;\n    uniform vec4 u_radius;\n\n    uniform int u_asymWidth;\n\n    varying vec4 v_color;\n    varying vec2 v_textureCoords;\n    varying vec2 v_nodeCoords;\n\n    varying float v_edgeWidth;\n\n    float roundedBox(vec2 p, vec2 s, vec4 r) {\n      float sx = step(0.0, p.x);\n      float sy = step(0.0, p.y);\n      r.xy = mix(r.xw, r.yz, sx);\n      r.x = mix(r.x, r.y, sy);\n      vec2 q = abs(p) - s + r.x;\n      return (min(max(q.x, q.y), 0.0) + length(max(q, 0.0))) - r.x;\n    }\n\n    float shadowBox(vec2 p, vec2 s, vec4 r) {\n      float sx = step(0.0, p.x);\n      float sy = step(0.0, p.y);\n      r.xy = mix(r.xw, r.yz, sx);\n      r.x = mix(r.x, r.y, sy);\n      vec2 q = abs(p) - s + r.x;\n      float dist = min(max(q.x, q.y), 0.0) + length(max(q, 0.0)) - r.x;\n      return 1.0 - smoothstep(-(u_shadow.w), (u_shadow.w + u_shadow.z), dist);\n    }\n\n    void main() {\n      vec4 color = texture2D(u_texture, v_textureCoords) * v_color;\n      vec2 halfDimensions = (u_dimensions * 0.5);\n\n      vec2 boxUv = v_nodeCoords.xy * u_dimensions - halfDimensions;\n      float boxDist = roundedBox(boxUv, halfDimensions - v_edgeWidth, u_radius);\n\n      float roundedAlpha = 1.0 - smoothstep(-0.5 * v_edgeWidth, 0.5 * v_edgeWidth, boxDist);\n\n      float shadowAlpha = shadowBox(boxUv - u_shadow.xy, halfDimensions + u_shadow.w - v_edgeWidth, u_radius + u_shadow.z);\n\n      vec4 resColor = vec4(0.0);\n      resColor = mix(resColor, u_shadow_color, shadowAlpha);\n      resColor = mix(resColor, color, min(color.a, roundedAlpha));\n      gl_FragColor = resColor * u_alpha;\n    }\n  "
@@ -7190,7 +7190,7 @@ var si = (e) => e >= 48 && e <= 57 ? e - 48 : e >= 97 && e <= 102 ? e - 87 : e >
 	props: Yt.props,
 	update() {
 		let e = this.props;
-		this.uniform2f("u_pos", e.x, e.y), this.uniform2f("u_size", e.w * .5, e.h * .5), this.uniform4fa("u_radius", ae(e.radius, e.w, e.h));
+		this.uniform2f("u_pos", e.x, e.y), this.uniform2f("u_size", e.w * .5, e.h * .5), this.uniform4fa("u_radius", oe(e.radius, e.w, e.h));
 	},
 	getCacheMarkers(e) {
 		return `radiusArray:${Array.isArray(e.radius)}`;
@@ -7591,7 +7591,7 @@ var Va = "canvas", Ha = da, Ua = null, Wa = null, K = null, Ga = !1, Ka = null, 
 	Sdf: $i,
 	Canvas: $a
 }, ro = { webgl: ua }, io = () => eo, ao = () => {
-	let e = J.stage, t = io(r.get("renderMode", "webgl")), n = r.get("fonts", []);
+	let e = To.stage, t = io(r.get("renderMode", "webgl")), n = r.get("fonts", []);
 	for (let r = 0; r < n.length; r++) {
 		let i = n[r];
 		if (_n(i.type) === "sdf") {
@@ -7615,7 +7615,7 @@ function oo(e, t, n, r, i, a, o, s, c, l) {
 	e.registerShaderType("rounded", t), e.registerShaderType("border", n), e.registerShaderType("shadow", r), e.registerShaderType("roundedWithBorder", i), e.registerShaderType("roundedWithShadow", a), e.registerShaderType("roundedWithBorderAndShadow", o), e.registerShaderType("holePunch", s), e.registerShaderType("radialGradient", c), e.registerShaderType("linearGradient", l);
 }
 var so = () => {
-	let e = J.stage, { Rounded: t, Border: n, Shadow: i, RoundedWithBorder: a, RoundedWithShadow: o, RoundedWithBorderAndShadow: s, HolePunch: c, RadialGradient: l, LinearGradient: u } = ro[io(r.get("renderMode", "webgl"))];
+	let e = To.stage, { Rounded: t, Border: n, Shadow: i, RoundedWithBorder: a, RoundedWithShadow: o, RoundedWithBorderAndShadow: s, HolePunch: c, RadialGradient: l, LinearGradient: u } = ro[io(r.get("renderMode", "webgl"))];
 	oo(e.shManager, t, n, i, a, o, s, c, l, u);
 	let d = r.get("shaders", []), f = d.length;
 	for (let t = 0; t < f; t++) e.shManager.registerShaderType(d[t].name, d[t].type);
@@ -7749,13 +7749,13 @@ var so = () => {
 		...t,
 		...n
 	}, q.KeyboardEvent = q.KeyboardEvent || t.KeyboardEvent, q.isKeyboardEvent = n.isKeyboardEvent || (q.KeyboardEvent === void 0 ? t.isKeyboardEvent : (e) => e instanceof q.KeyboardEvent), q.createKeyboardEvent = n.createKeyboardEvent || So(q.KeyboardEvent) || t.createKeyboardEvent, q.getCookie = q.getCookie || t.getCookie, q.setCookie = q.setCookie || t.setCookie, q.historyBack = q.historyBack || t.historyBack, q.announcer = q.announcer || t.announcer, q.now = q.now || t.now, q;
-}, J = {}, To = (e, t = eo) => {
+}, To = {}, Eo = (e, t = eo) => {
 	t !== null && "renderMode" in e && e.renderMode !== t && c.warn(`renderMode "${e.renderMode}" passed to Blits.Launch is ignored: this build was compiled with renderMode "${t}" locked in via the Blits Vite plugin (blits.renderMode in vite.config.js), and the "${e.renderMode}" backend is not included in this bundle.`);
-}, Eo = (e) => to[io("renderMode" in e ? e.renderMode : "webgl")], Do = (e) => {
+}, Do = (e) => to[io("renderMode" in e ? e.renderMode : "webgl")], Oo = (e) => {
 	if (io("renderMode" in e ? e.renderMode : "webgl") === "canvas") return [no.Canvas];
 	let { hasSdfFont: t, hasCanvasFont: n } = vn(e.fonts);
 	return t === !0 && n === !0 ? [no.Sdf, no.Canvas] : t === !0 ? [no.Sdf] : [no.Canvas];
-}, Oo = (e) => {
+}, ko = (e) => {
 	let t = {
 		max: 200,
 		target: .8,
@@ -7771,10 +7771,10 @@ var so = () => {
 		baselineMemoryAllocation: t.baseline * 1024 * 1024,
 		doNotExceedCriticalThreshold: t.strict
 	};
-}, ko = (e, t = {}) => {
-	To(t);
+}, Ao = (e, t = {}) => {
+	Eo(t);
 	let n = t.platform ? t.platform.screenHeight : q.screenHeight, r = t.platform ? t.platform.hardwareConcurrency : q.hardwareConcurrency;
-	return J = new Gt({
+	return To = new Gt({
 		appWidth: t.w || 1920,
 		appHeight: t.h || 1080,
 		fpsUpdateInterval: t.fpsInterval || 1e3,
@@ -7784,55 +7784,55 @@ var so = () => {
 		clearColor: t.canvasColor && g.normalize(t.canvasColor) || 0,
 		inspector: t.inspector === !0 ? fn : void 0,
 		boundsMargin: t.viewportMargin || 0,
-		renderEngine: Eo(t),
-		fontEngines: Do(t),
+		renderEngine: Do(t),
+		fontEngines: Oo(t),
 		canvas: t.canvas,
 		textureProcessingTimeLimit: t.textureProcessingTimeLimit,
-		textureMemory: Oo(t),
+		textureMemory: ko(t),
 		createImageBitmapSupport: "auto",
 		targetFPS: "maxFPS" in t ? t.maxFPS : 0,
 		platform: t.rendererPlatform || null,
 		...t.advanced || {}
-	}, e), so(), ao(), J;
-}, Ao = (e) => typeof e == "object" && !!e && "transition" in e, jo = (e) => e.transition.duration === 0, Mo = (e) => typeof e == "string" && e.startsWith("{") && e.endsWith("}"), No = (e) => typeof e == "string" && e.startsWith("[") && e.endsWith("]"), Po = (e) => JSON.parse(e.replace(/'/g, "\"").replace(/([\w-_]+)\s*:/g, "\"$1\":")), Fo = (e, t = {}, n = !1) => {
+	}, e), so(), ao(), To;
+}, jo = (e) => typeof e == "object" && !!e && "transition" in e, Mo = (e) => e.transition.duration === 0, No = (e) => typeof e == "string" && e.startsWith("{") && e.endsWith("}"), Po = (e) => typeof e == "string" && e.startsWith("[") && e.endsWith("]"), Fo = (e) => JSON.parse(e.replace(/'/g, "\"").replace(/([\w-_]+)\s*:/g, "\"$1\":")), Io = (e, t = {}, n = !1) => {
 	let r = n === !0 ? "border-" : "";
 	if (isNaN(e) === !1) t[r + "w"] = e;
 	else if (Array.isArray(e) === !0) t[r + "w"] = e;
-	else if (No(e) === !0) t[r + "w"] = JSON.parse(e);
-	else if (typeof e == "object" || Mo(e) === !0) {
-		e = typeof e == "string" ? Po(e) : e;
+	else if (Po(e) === !0) t[r + "w"] = JSON.parse(e);
+	else if (typeof e == "object" || No(e) === !0) {
+		e = typeof e == "string" ? Fo(e) : e;
 		for (let n in e) t[r + n] = e[n];
 	}
-}, Io = (e, t = {}, n = !1) => {
+}, Lo = (e, t = {}, n = !1) => {
 	let r = n === !0 ? "shadow-" : "";
 	if (Array.isArray(e) === !0) t[r + "projection"] = e;
-	else if (No(e) === !0) t[r + "projection"] = JSON.parse(e);
-	else if (typeof e == "object" || Mo(e) === !0) {
-		e = typeof e == "string" ? Po(e) : e;
+	else if (Po(e) === !0) t[r + "projection"] = JSON.parse(e);
+	else if (typeof e == "object" || No(e) === !0) {
+		e = typeof e == "string" ? Fo(e) : e;
 		for (let n in e) t[r + n] = e[n];
 	}
-}, Lo = (e, t = {}) => {
+}, Ro = (e, t = {}) => {
 	if (isNaN(e) === !1) t.radius = e;
 	else if (Array.isArray(e) === !0) t.radius = e;
-	else if (No(e) === !0) t.radius = JSON.parse(e);
-	else if (typeof e == "object" || Mo(e) === !0) {
-		e = typeof e == "string" ? Po(e) : e;
+	else if (Po(e) === !0) t.radius = JSON.parse(e);
+	else if (typeof e == "object" || No(e) === !0) {
+		e = typeof e == "string" ? Fo(e) : e;
 		for (let n in e) t[n] = e[n];
 	}
-}, Ro = {
+}, zo = {
 	createElementProps(e) {
 		let { border: t, shadow: n, rounded: r } = e, i = {}, a = r !== void 0, o = t !== void 0;
-		return t !== void 0 && Fo(t, i, a || n !== void 0), n !== void 0 && Io(n, i, a || o), a === !0 && Lo(r, i), i;
+		return t !== void 0 && Io(t, i, a || n !== void 0), n !== void 0 && Lo(n, i, a || o), a === !0 && Ro(r, i), i;
 	},
 	createElementShader(e) {
 		let { border: t, shadow: n, rounded: r } = e, i = this.createElementProps(e), a = n !== void 0, o = t !== void 0, s = r !== void 0;
-		return o === !0 && a === !0 ? J.createShader("roundedWithBorderAndShadow", i) : s === !0 ? o === !0 ? J.createShader("roundedWithBorder", i) : a === !0 ? J.createShader("roundedWithShadow", i) : J.createShader("rounded", i) : s === !1 && o === !0 ? J.createShader("border", i) : J.createShader("shadow", i);
+		return o === !0 && a === !0 ? To.createShader("roundedWithBorderAndShadow", i) : s === !0 ? o === !0 ? To.createShader("roundedWithBorder", i) : a === !0 ? To.createShader("roundedWithShadow", i) : To.createShader("rounded", i) : s === !1 && o === !0 ? To.createShader("border", i) : To.createShader("shadow", i);
 	},
 	parseProp(e) {
 		return typeof e == "number" ? e : typeof e == "string" ? g.normalize(e, e) : Array.isArray(e) === !0 ? e.map((e) => this.parseProp(e)) : e;
 	},
 	parseProps(e) {
-		typeof e == "string" && (e = Po(e));
+		typeof e == "string" && (e = Fo(e));
 		let t = Object.keys(e), n = t.length;
 		for (let r = 0; r < n; r++) {
 			let n = t[r];
@@ -7842,7 +7842,7 @@ var so = () => {
 	}
 };
 // node_modules/@lightningjs/blits/src/engines/L3/spriteTexture.js
-function zo(e, t, n) {
+function Bo(e, t, n) {
 	let r = e.props.raw.image;
 	if (r == null || t == null || t.createTexture === void 0) return null;
 	(n.spriteTexture === void 0 || n.spriteTexture === null || n.currentSrc !== r) && (n.spriteTexture = t.createTexture("ImageTexture", { src: r }), n.currentSrc = r, n.subTextures = null, n.currentMap = null);
@@ -7866,31 +7866,31 @@ function zo(e, t, n) {
 	return n.spriteTexture;
 }
 // node_modules/@lightningjs/blits/src/engines/L3/element.js
-var Bo = /* @__PURE__ */ new WeakMap(), Vo = /* @__PURE__ */ new WeakMap(), Ho = /* @__PURE__ */ new WeakMap(), Uo = /* @__PURE__ */ new WeakSet(), Wo = (e) => {
-	Uo.has(e) !== !0 && (Uo.add(e), Promise.resolve().then(() => {
-		Uo.delete(e), e.eol !== !0 && e.triggerLayout(e.props);
+var Vo = /* @__PURE__ */ new WeakMap(), Ho = /* @__PURE__ */ new WeakMap(), Uo = /* @__PURE__ */ new WeakMap(), Wo = /* @__PURE__ */ new WeakSet(), Go = (e) => {
+	Wo.has(e) !== !0 && (Wo.add(e), Promise.resolve().then(() => {
+		Wo.delete(e), e.eol !== !0 && e.triggerLayout(e.props);
 	}));
-}, Go = (e, t, n = !1) => {
-	let r = Ho.get(e), i = r === void 0 ? void 0 : r.layout, a = Vo.get(t);
+}, Ko = (e, t, n = !1) => {
+	let r = Uo.get(e), i = r === void 0 ? void 0 : r.layout, a = Ho.get(t);
 	if (i !== a) {
 		if (i !== void 0) {
 			let t = i.layoutChildren, n = t.lastIndexOf(e);
-			n !== -1 && t.splice(n, 1), e.node.off(r.event, r.onLoaded), Ho.delete(e);
+			n !== -1 && t.splice(n, 1), e.node.off(r.event, r.onLoaded), Uo.delete(e);
 		}
 		if (a !== void 0) {
 			a.layoutChildren.push(e);
 			let t = () => {
 				e.eol !== !0 && a.eol !== !0 && a.triggerLayout(a.props);
 			}, n = e.props.raw.__textnode === !0 ? "textCalculated" : "loaded";
-			Ho.set(e, {
+			Uo.set(e, {
 				layout: a,
 				event: n,
 				onLoaded: t
 			}), e.node.on(n, t);
 		}
-		i !== void 0 && i.eol !== !0 && (n === !0 ? Wo(i) : i.triggerLayout(i.props));
+		i !== void 0 && i.eol !== !0 && (n === !0 ? Go(i) : i.triggerLayout(i.props));
 	}
-}, Ko = (e) => typeof e == "object" && e ? JSON.stringify(e) : e, qo = (e, t) => {
+}, qo = (e) => typeof e == "object" && e ? JSON.stringify(e) : e, Jo = (e, t) => {
 	if (e === void 0) return {
 		start: 0,
 		end: 0,
@@ -7903,7 +7903,7 @@ var Bo = /* @__PURE__ */ new WeakMap(), Vo = /* @__PURE__ */ new WeakMap(), Ho =
 		oppositeStart: e,
 		oppositeEnd: e
 	};
-	if (Mo(e) === !0 && (e = Po(e)), typeof e == "object") {
+	if (No(e) === !0 && (e = Fo(e)), typeof e == "object") {
 		let { top: n = void 0, right: r = void 0, bottom: i = void 0, left: a = void 0, x: o = 0, y: s = 0 } = e;
 		return t === "vertical" ? {
 			start: n === void 0 ? s : n,
@@ -7923,8 +7923,8 @@ var Bo = /* @__PURE__ */ new WeakMap(), Vo = /* @__PURE__ */ new WeakMap(), Ho =
 		oppositeStart: 0,
 		oppositeEnd: 0
 	};
-}, Jo = function(e) {
-	let t = this.node.w, n = this.node.h, r = e.direction === "vertical" ? "y" : "x", i = e.direction === "vertical" ? "x" : "y", a = e.direction === "vertical" ? "mountX" : "mountY", o = e.direction === "vertical" ? "h" : "w", s = e.direction === "vertical" ? "w" : "h", c = qo(e.padding, e.direction), l = c.start, u = this.layoutChildren, d = u.length, f = 0, p = e.gap || 0;
+}, Yo = function(e) {
+	let t = this.node.w, n = this.node.h, r = e.direction === "vertical" ? "y" : "x", i = e.direction === "vertical" ? "x" : "y", a = e.direction === "vertical" ? "mountX" : "mountY", o = e.direction === "vertical" ? "h" : "w", s = e.direction === "vertical" ? "w" : "h", c = Jo(e.padding, e.direction), l = c.start, u = this.layoutChildren, d = u.length, f = 0, p = e.gap || 0;
 	for (let e = 0; e < d; e++) {
 		let t = u[e];
 		if (t === void 0 || t.props.raw.show === !1) continue;
@@ -7947,28 +7947,28 @@ var Bo = /* @__PURE__ */ new WeakMap(), Vo = /* @__PURE__ */ new WeakMap(), Ho =
 		w: this.node.w,
 		h: this.node.h
 	}, this);
-	let h = Ho.get(this), g = h === void 0 ? void 0 : h.layout;
+	let h = Uo.get(this), g = h === void 0 ? void 0 : h.layout;
 	g !== void 0 && g.eol !== !0 && g.triggerLayout(g.props);
-}, Yo = function(e, t) {
+}, Xo = function(e, t) {
 	return typeof e == "string" && e.indexOf("%") === e.length - 1 ? this.element.config.parent && (this.element.config.parent.node[t] || 0) * (parseFloat(e) / 100) || 0 : e;
-}, Xo = (e) => {
+}, Zo = (e) => {
 	if (typeof e != "object" || !e) return e;
 	if (e.constructor === Object) {
 		if ("value" in e) return e.value;
-		if ("transition" in e) return Xo(e.transition);
+		if ("transition" in e) return Zo(e.transition);
 	}
 	return e;
-}, Zo = {
+}, Qo = {
 	top: "colorTop",
 	bottom: "colorBottom",
 	left: "colorLeft",
 	right: "colorRight"
-}, Qo = (e, t, n) => {
+}, $o = (e, t, n) => {
 	let r = e.props.textureOptions || e.element.node && e.element.node.textureOptions || {};
 	r[t] = n, e.props.textureOptions = r;
-}, $o = null, es = null, ts = {
+}, es = null, ts = null, ns = {
 	set parent(e) {
-		this.props.parent = e === "root" ? J.root : e.node;
+		this.props.parent = e === "root" ? To.root : e.node;
 	},
 	set rotation(e) {
 		this.props.rotation = Math.PI / 180 * e;
@@ -7977,18 +7977,18 @@ var Bo = /* @__PURE__ */ new WeakMap(), Vo = /* @__PURE__ */ new WeakMap(), Ho =
 		this.props.richText = e;
 	},
 	set w(e) {
-		let t = Yo.call(this, e, "w");
+		let t = Xo.call(this, e, "w");
 		this.props.w = t, this.___wrapper === !0 && this.element.component.eol !== !0 && this.element.component[n.holder] !== void 0 && this.element.component[n.holder].set("w", t);
 	},
 	set h(e) {
-		let t = Yo.call(this, e, "h");
+		let t = Xo.call(this, e, "h");
 		this.props.h = t, this.___wrapper === !0 && this.element.component.eol !== !0 && this.element.component[n.holder] !== void 0 && this.element.component[n.holder].set("h", t);
 	},
 	set x(e) {
-		this.props.x = Yo.call(this, e, "w");
+		this.props.x = Xo.call(this, e, "w");
 	},
 	set y(e) {
-		this.props.y = Yo.call(this, e, "h");
+		this.props.y = Xo.call(this, e, "h");
 	},
 	set z(e) {
 		this.props.zIndex = e;
@@ -7997,12 +7997,12 @@ var Bo = /* @__PURE__ */ new WeakMap(), Vo = /* @__PURE__ */ new WeakMap(), Ho =
 		this.props.zIndex = e;
 	},
 	set color(e) {
-		typeof e == "number" ? this.props.color = e : typeof e == "string" && e.startsWith("{") === !1 ? this.props.color = g.normalize(e) : (typeof e == "object" || Mo(e) === !0 && (e = Po(e))) && (this.props.color = 0, Object.entries(e).forEach((e) => {
-			this.props[Zo[e[0]]] = g.normalize(e[1]);
+		typeof e == "number" ? this.props.color = e : typeof e == "string" && e.startsWith("{") === !1 ? this.props.color = g.normalize(e) : (typeof e == "object" || No(e) === !0 && (e = Fo(e))) && (this.props.color = 0, Object.entries(e).forEach((e) => {
+			this.props[Qo[e[0]]] = g.normalize(e[1]);
 		}));
 	},
 	set src(e) {
-		typeof e == "object" || Mo(e) === !0 && (e = Po(e)) ? (this.props.src = e.src, this.props.imageType = e.type, "keepAlive" in e && Qo(this, "preventCleanup", e.keepAlive === !0)) : this.props.src = e, this.raw.color === void 0 && (this.props.color = this.props.src ? 0xffffffff : 0), !("w" in this.raw) && !("h" in this.raw) && (this.props.autosize = !0);
+		typeof e == "object" || No(e) === !0 && (e = Fo(e)) ? (this.props.src = e.src, this.props.imageType = e.type, "keepAlive" in e && $o(this, "preventCleanup", e.keepAlive === !0)) : this.props.src = e, this.raw.color === void 0 && (this.props.color = this.props.src ? 0xffffffff : 0), !("w" in this.raw) && !("h" in this.raw) && (this.props.autosize = !0);
 	},
 	set texture(e) {
 		this.props.texture = e, this.raw.color === void 0 && e == null ? this.props.color = 0 : this.raw.color === void 0 && (this.props.color = 0xffffffff);
@@ -8018,19 +8018,19 @@ var Bo = /* @__PURE__ */ new WeakMap(), Vo = /* @__PURE__ */ new WeakMap(), Ho =
 	},
 	set fit(e) {
 		let t = {};
-		e === "cover" || e === "contain" ? Qo(this, "resizeMode", { type: e }) : (typeof e == "object" || Mo(e) === !0 && (e = Po(e))) && (t.type = e.type || "cover", typeof e.position == "number" && (t.clipY = t.clipX = e.position), typeof e.position == "object" && (t.clipX = "x" in e.position ? e.position.x : null, t.clipY = "y" in e.position ? e.position.y : null), Qo(this, "resizeMode", t));
+		e === "cover" || e === "contain" ? $o(this, "resizeMode", { type: e }) : (typeof e == "object" || No(e) === !0 && (e = Fo(e))) && (t.type = e.type || "cover", typeof e.position == "number" && (t.clipY = t.clipX = e.position), typeof e.position == "object" && (t.clipX = "x" in e.position ? e.position.x : null, t.clipY = "y" in e.position ? e.position.y : null), $o(this, "resizeMode", t));
 	},
 	set rtt(e) {
 		this.props.rtt = e, this.raw.color === void 0 && (this.props.color = e === !0 ? 0xffffffff : 0);
 	},
 	set mount(e) {
-		typeof e == "object" || Mo(e) === !0 && (e = Po(e)) ? ("x" in e && (this.props.mountX = e.x), "y" in e && (this.props.mountY = e.y)) : (this.props.mountX = e, this.props.mountY = e);
+		typeof e == "object" || No(e) === !0 && (e = Fo(e)) ? ("x" in e && (this.props.mountX = e.x), "y" in e && (this.props.mountY = e.y)) : (this.props.mountX = e, this.props.mountY = e);
 	},
 	set pivot(e) {
-		typeof e == "object" || Mo(e) === !0 && (e = Po(e)) ? ("x" in e && (this.props.pivotX = e.x), "y" in e && (this.props.pivotY = e.y)) : (this.props.pivotX = e, this.props.pivotY = e);
+		typeof e == "object" || No(e) === !0 && (e = Fo(e)) ? ("x" in e && (this.props.pivotX = e.x), "y" in e && (this.props.pivotY = e.y)) : (this.props.pivotX = e, this.props.pivotY = e);
 	},
 	set scale(e) {
-		typeof e == "object" || Mo(e) === !0 && (e = Po(e)) ? ("x" in e && (this.props.scaleX = e.x), "y" in e && (this.props.scaleY = e.y)) : (this.props.scaleX = e, this.props.scaleY = e);
+		typeof e == "object" || No(e) === !0 && (e = Fo(e)) ? ("x" in e && (this.props.scaleX = e.x), "y" in e && (this.props.scaleY = e.y)) : (this.props.scaleX = e, this.props.scaleY = e);
 	},
 	set show(e) {
 		e ? this.props.alpha = this.raw.alpha === void 0 ? 1 : this.raw.alpha : this.props.alpha = 0;
@@ -8039,34 +8039,34 @@ var Bo = /* @__PURE__ */ new WeakMap(), Vo = /* @__PURE__ */ new WeakMap(), Ho =
 		(this.raw.show === void 0 || this.raw.show == 1) && (this.props.alpha = e);
 	},
 	set rounded(e) {
-		this.props.rounded = e, this.element.node !== void 0 && this.elementShader === !0 && (Array.isArray(e) === !1 && (typeof e == "object" || Mo(e) === !0 && (e = Po(e))) ? this.element.node.props.shader.props = e : (No(e) === !0 && (e = JSON.parse(e)), this.element.node.props.shader.props.radius = e));
+		this.props.rounded = e, this.element.node !== void 0 && this.elementShader === !0 && (Array.isArray(e) === !1 && (typeof e == "object" || No(e) === !0 && (e = Fo(e))) ? this.element.node.props.shader.props = e : (Po(e) === !0 && (e = JSON.parse(e)), this.element.node.props.shader.props.radius = e));
 	},
 	set border(e) {
-		if (this.props.border = e, this.element.node !== void 0 && this.elementShader === !0 && (typeof e == "object" || Mo(e) === !0)) {
-			e = Ro.parseProps(e);
+		if (this.props.border = e, this.element.node !== void 0 && this.elementShader === !0 && (typeof e == "object" || No(e) === !0)) {
+			e = zo.parseProps(e);
 			let t = this.element.node.props.shader.shaderKey.startsWith("rounded") ? "border-" : "";
 			for (let n in e) this.element.node.props.shader.props[t + n] = e[n];
 		}
 	},
 	set shadow(e) {
-		if (this.props.shadow = e, this.element.node !== void 0 && this.elementShader === !0 && (typeof e == "object" || Mo(e) === !0)) {
-			e = Ro.parseProps(e);
+		if (this.props.shadow = e, this.element.node !== void 0 && this.elementShader === !0 && (typeof e == "object" || No(e) === !0)) {
+			e = zo.parseProps(e);
 			let t = this.element.node.props.shader.shaderKey.startsWith("rounded") ? "shadow-" : "";
 			for (let n in e) this.element.node.props.shader.props[t + n] = e[n];
 		}
 	},
 	set shader(e) {
 		let t = e;
-		(typeof e == "object" || Mo(e) === !0 && (e = Po(e))) && (t = e.type, e = Ro.parseProps(e));
+		(typeof e == "object" || No(e) === !0 && (e = Fo(e))) && (t = e.type, e = zo.parseProps(e));
 		let n = this.element.node === void 0 ? this.props : this.element.node;
-		if (typeof e == "string") n.shader = J.createShader(t);
+		if (typeof e == "string") n.shader = To.createShader(t);
 		else if (typeof e == "object") {
 			if (n.shader !== void 0 && t === n.shader.shaderKey) {
 				n.shader.props = e;
 				return;
 			}
-			n.shader = J.createShader(t, e);
-		} else n.shader = J.createShader("DefaultShader");
+			n.shader = To.createShader(t, e);
+		} else n.shader = To.createShader("DefaultShader");
 	},
 	set clipping(e) {
 		this.props.clipping = e;
@@ -8112,15 +8112,15 @@ var Bo = /* @__PURE__ */ new WeakMap(), Vo = /* @__PURE__ */ new WeakMap(), Ho =
 	},
 	set placement(e) {
 		let t, n;
-		typeof e == "object" || Mo(e) === !0 && (e = Po(e)) ? ("x" in e && (t = e.x), "y" in e && (n = e.y)) : e === "center" || e === "right" ? t = e : n = e, t === "center" ? (this.x = "50%", this.props.mountX = .5) : t === "right" && (this.x = "100%", this.props.mountX = 1), n === "middle" ? (this.y = "50%", this.props.mountY = .5) : n === "bottom" && (this.y = "100%", this.props.mountY = 1);
+		typeof e == "object" || No(e) === !0 && (e = Fo(e)) ? ("x" in e && (t = e.x), "y" in e && (n = e.y)) : e === "center" || e === "right" ? t = e : n = e, t === "center" ? (this.x = "50%", this.props.mountX = .5) : t === "right" && (this.x = "100%", this.props.mountX = 1), n === "middle" ? (this.y = "50%", this.props.mountY = .5) : n === "bottom" && (this.y = "100%", this.props.mountY = 1);
 	},
 	set "inspector-data"(e) {
-		es !== !1 && (typeof e == "object" || Mo(e) === !0 && (e = Po(e))) && (this.props.data = e);
+		ts !== !1 && (typeof e == "object" || No(e) === !0 && (e = Fo(e))) && (this.props.data = e);
 	},
 	set interactive(e) {
 		this.props.interactive = e;
 	}
-}, ns = Object.keys(ts), rs = {
+}, rs = Object.keys(ns), is = {
 	populate(e) {
 		e.node = this.config.node, e[n.isSlot] === !0 && (this[n.isSlot] = !0), e[n.isSprite] === !0 && (this[n.isSprite] = !0, this._spriteState = {
 			spriteTexture: null,
@@ -8134,17 +8134,17 @@ var Bo = /* @__PURE__ */ new WeakMap(), Vo = /* @__PURE__ */ new WeakMap(), Ho =
 			lastFrameKey: void 0
 		}), this.props.element = this, this.props.parent = e.parent || this.config.parent, delete e.parent, this.props.raw = e, this.props.elementShader = !1;
 		let t = Object.keys(e), r = t.length;
-		e.shader === void 0 && (e.rounded !== void 0 || e.border !== void 0 || e.shadow !== void 0) && (this.props.elementShader = !0, this.props.props.shader = Ro.createElementShader(e));
+		e.shader === void 0 && (e.rounded !== void 0 || e.border !== void 0 || e.shadow !== void 0) && (this.props.elementShader = !0, this.props.props.shader = zo.createElementShader(e));
 		for (let n = 0; n < r; n++) {
 			let r = t[n], i = e[r];
-			i !== void 0 && (this.props[r] = Xo(i));
+			i !== void 0 && (this.props[r] = Zo(i));
 		}
 		this.props.props.color === void 0 && !("__textnode" in e) && (this.props.props.color = 0);
 		let i = e.__textnode;
-		this.node = i === !0 ? J.createTextNode({
-			...$o,
+		this.node = i === !0 ? To.createTextNode({
+			...es,
 			...this.props.props
-		}) : J.createNode(this.props.props), this.props.holder === !0 && Bo.set(this.node, this.component), this[n.isSprite] === !0 ? this._syncNativeSprite() : (e["@loaded"] !== void 0 && typeof e["@loaded"] == "function" && this.node.on("loaded", (t, { type: n, dimensions: r }) => {
+		}) : To.createNode(this.props.props), this.props.holder === !0 && Vo.set(this.node, this.component), this[n.isSprite] === !0 ? this._syncNativeSprite() : (e["@loaded"] !== void 0 && typeof e["@loaded"] == "function" && this.node.on("loaded", (t, { type: n, dimensions: r }) => {
 			e["@loaded"]({
 				w: r.w,
 				h: r.h,
@@ -8152,12 +8152,12 @@ var Bo = /* @__PURE__ */ new WeakMap(), Vo = /* @__PURE__ */ new WeakMap(), Ho =
 			}, this);
 		}), e["@error"] !== void 0 && typeof e["@error"] == "function" && this.node.on("failed", (t, n) => {
 			e["@error"](n, this);
-		})), e.__layout === !0 && (this.layoutChildren = [], Vo.set(this.node, this), this.triggerLayout = Jo.bind(this)), Go(this, this.props.props.parent);
-		let a = Ho.get(this), o = a === void 0 ? void 0 : a.layout;
+		})), e.__layout === !0 && (this.layoutChildren = [], Ho.set(this.node, this), this.triggerLayout = Yo.bind(this)), Ko(this, this.props.props.parent);
+		let a = Uo.get(this), o = a === void 0 ? void 0 : a.layout;
 		o !== void 0 && o.triggerLayout(o.props);
 	},
 	setInspectorMetadata(e) {
-		this.eol !== !0 && es === !0 && this.props.props !== void 0 && this.props.props !== null && (this.props.data === void 0 && (this.props.data = {}), this.props.props.data === void 0 && (this.props.props.data = {}), Object.assign(this.props.data, e), Object.assign(this.props.props.data, e), this.node !== void 0 && this.node !== null && (this.node.data = { ...this.props.props.data }));
+		this.eol !== !0 && ts === !0 && this.props.props !== void 0 && this.props.props !== null && (this.props.data === void 0 && (this.props.data = {}), this.props.props.data === void 0 && (this.props.props.data = {}), Object.assign(this.props.data, e), Object.assign(this.props.props.data, e), this.node !== void 0 && this.node !== null && (this.node.data = { ...this.props.props.data }));
 	},
 	_scheduleNativeSpriteSync() {
 		if (this[n.isSprite] !== !0 || !this.node || this.eol === !0) return;
@@ -8170,11 +8170,11 @@ var Bo = /* @__PURE__ */ new WeakMap(), Vo = /* @__PURE__ */ new WeakMap(), Ho =
 		if (this[n.isSprite] !== !0 || !this.node) return;
 		let e = this._spriteState;
 		if (e === void 0) return;
-		let t = this.props.raw, r = t.image, i = t.map, a = Ko(t.frame);
+		let t = this.props.raw, r = t.image, i = t.map, a = qo(t.frame);
 		if (e.lastTexture != null && r === e.lastImage && i === e.lastMap && a === e.lastFrameKey) return;
 		let o = r !== e.lastImage;
 		e.lastImage = r, e.lastMap = i, e.lastFrameKey = a;
-		let s = zo(this, J, e);
+		let s = Bo(this, To, e);
 		if (s === e.lastTexture || (e.lastTexture = s, this.set("texture", s), o !== !0)) return;
 		let c = e._loadedCb, l = e._failedCb;
 		e._loadedCb = t["@loaded"] && typeof t["@loaded"] == "function" ? (e) => {
@@ -8191,14 +8191,14 @@ var Bo = /* @__PURE__ */ new WeakMap(), Vo = /* @__PURE__ */ new WeakMap(), Ho =
 			this.node.color === t && (this.node.colorTop = t, this.node.colorBottom = t, this.node.colorLeft = t, this.node.colorRight = t), this.node.color = t;
 			return;
 		}
-		this.props.props = {}, this.props[e] = Xo(t);
+		this.props.props = {}, this.props[e] = Zo(t);
 		let n = Object.keys(this.props.props);
 		if (n.length === 1) {
-			if (Ao(t) === !0 && jo(t) === !1) return this.animate(n[0], this.props.props[n[0]], t.transition);
+			if (jo(t) === !0 && Mo(t) === !1) return this.animate(n[0], this.props.props[n[0]], t.transition);
 			this.node[n[0]] = this.props.props[n[0]];
-		} else for (let e = 0; e < n.length; e++) Ao(t) === !0 && jo(t) === !1 ? this.animate(n[e], this.props.props[n[e]], t.transition) : this.node[n[e]] = this.props.props[n[e]];
-		e === "parent" && Go(this, this.props.props.parent);
-		let r = Ho.get(this), i = r === void 0 ? void 0 : r.layout;
+		} else for (let e = 0; e < n.length; e++) jo(t) === !0 && Mo(t) === !1 ? this.animate(n[e], this.props.props[n[e]], t.transition) : this.node[n[e]] = this.props.props[n[e]];
+		e === "parent" && Ko(this, this.props.props.parent);
+		let r = Uo.get(this), i = r === void 0 ? void 0 : r.layout;
 		i !== void 0 && i.eol !== !0 && i.triggerLayout(i.props);
 	},
 	animate(e, t, n) {
@@ -8219,11 +8219,11 @@ var Bo = /* @__PURE__ */ new WeakMap(), Vo = /* @__PURE__ */ new WeakMap(), Ho =
 		if (this.scheduledTransitions[e] = {
 			v: i[e],
 			f: a
-		}, es === !0 && this.setInspectorMetadata({ "blits-isTransitioning": !0 }), n.start !== void 0 && typeof n.start == "function" && a.once("animating", () => {
+		}, ts === !0 && this.setInspectorMetadata({ "blits-isTransitioning": !0 }), n.start !== void 0 && typeof n.start == "function" && a.once("animating", () => {
 			this.eol !== !0 && n.start.call(this.component, this, e, o);
-		}), Ho.has(this) && a.on("tick", () => {
+		}), Uo.has(this) && a.on("tick", () => {
 			if (this.eol === !0 || !this.config) return;
-			let e = Ho.get(this), t = e === void 0 ? void 0 : e.layout;
+			let e = Uo.get(this), t = e === void 0 ? void 0 : e.layout;
 			t !== void 0 && t.eol !== !0 && t.triggerLayout(t.props);
 		}), n.progress !== void 0 && typeof n.progress == "function") {
 			let t = 0;
@@ -8232,12 +8232,12 @@ var Bo = /* @__PURE__ */ new WeakMap(), Vo = /* @__PURE__ */ new WeakMap(), Ho =
 			});
 		}
 		a.once("stopped", () => {
-			this.eol !== !0 && (this.scheduledTransitions[e] === void 0 || this.scheduledTransitions[e].canceled !== !0) && (n.end && typeof n.end == "function" && n.end.call(this.component, this, e, this.node[e]), delete this.scheduledTransitions[e], es === !0 && this.setInspectorMetadata({ "blits-isTransitioning": Object.keys(this.scheduledTransitions).length > 0 }));
+			this.eol !== !0 && (this.scheduledTransitions[e] === void 0 || this.scheduledTransitions[e].canceled !== !0) && (n.end && typeof n.end == "function" && n.end.call(this.component, this, e, this.node[e]), delete this.scheduledTransitions[e], ts === !0 && this.setInspectorMetadata({ "blits-isTransitioning": Object.keys(this.scheduledTransitions).length > 0 }));
 		}), a.start();
 	},
 	destroy() {
 		if (this.eol === !0 || (this.eol = !0, this.node === null)) return;
-		if (Go(this, void 0, !0), Vo.delete(this.node), this.layoutChildren !== void 0 && (this.layoutChildren.length = 0), c.debug("Deleting Node", this.nodeId), this[n.isSprite] === !0 && this._spriteState) {
+		if (Ko(this, void 0, !0), Ho.delete(this.node), this.layoutChildren !== void 0 && (this.layoutChildren.length = 0), c.debug("Deleting Node", this.nodeId), this[n.isSprite] === !0 && this._spriteState) {
 			let e = this._spriteState;
 			e.spriteTexture && (e._loadedCb && e.spriteTexture.off("loaded", e._loadedCb), e._failedCb && e.spriteTexture.off("failed", e._failedCb)), e.subTextures && e.subTextures.clear(), this._spriteState = null;
 		}
@@ -8268,22 +8268,22 @@ var Bo = /* @__PURE__ */ new WeakMap(), Vo = /* @__PURE__ */ new WeakMap(), Ho =
 		}
 		return t;
 	}
-}, is = (e, t) => ($o === null && ($o = {
+}, as = (e, t) => (es === null && (es = {
 	fontSize: 32,
 	fontFamily: r.get("defaultFont", "sans-serif")
-}), es === null && (es = r.get("inspector", !1)), Object.assign(Object.create(rs), {
+}), ts === null && (ts = r.get("inspector", !1)), Object.assign(Object.create(is), {
 	eol: !1,
-	props: Object.assign(Object.create(ts), { props: {} }),
+	props: Object.assign(Object.create(ns), { props: {} }),
 	scheduledTransitions: {},
 	debounceTimeouts: {},
 	config: e,
 	component: t
-})), Y, as;
-function os(e = { children: [] }, t = !1) {
+})), J, os;
+function ss(e = { children: [] }, t = !1) {
 	let n = {
 		renderCode: [
 			"const elms = []",
-			`const validAttributes = ${JSON.stringify(ns)}`,
+			`const validAttributes = ${JSON.stringify(rs)}`,
 			"const elementConfigs = []",
 			"const forloops = []",
 			"const props = []",
@@ -8310,7 +8310,7 @@ function os(e = { children: [] }, t = !1) {
 			components: this.components
 		}
 	};
-	Y = -1, as = t, as === !0 && n.renderCode.push("\n      function propInComponent(prop, kind=\"dynamic\") {\n        const property = prop.includes('.') ? prop.split('.')[0] : prop\n        if (kind === 'reactive' || prop.includes('.') === false) {\n          if (property in component === false) {\n            Log.warn('Property ' +  property + ' was accessed during render but is not defined on instance')\n          }\n        } else {\n          const nestedKeys = prop.split('.')\n          let base = component\n          for(let i =0; i<nestedKeys.length;i++){\n            if (base[nestedKeys[i]] === undefined) {\n              Log.warn('Property ' +  nestedKeys.slice(0,i+1).join('.') + ' was accessed during render but is not defined on instance')\n            }\n            base = base[nestedKeys[i]]\n          }\n        }\n      }\n    "), fs.call(n, e), n.renderCode.push(`
+	J = -1, os = t, os === !0 && n.renderCode.push("\n      function propInComponent(prop, kind=\"dynamic\") {\n        const property = prop.includes('.') ? prop.split('.')[0] : prop\n        if (kind === 'reactive' || prop.includes('.') === false) {\n          if (property in component === false) {\n            Log.warn('Property ' +  property + ' was accessed during render but is not defined on instance')\n          }\n        } else {\n          const nestedKeys = prop.split('.')\n          let base = component\n          for(let i =0; i<nestedKeys.length;i++){\n            if (base[nestedKeys[i]] === undefined) {\n              Log.warn('Property ' +  nestedKeys.slice(0,i+1).join('.') + ' was accessed during render but is not defined on instance')\n            }\n            base = base[nestedKeys[i]]\n          }\n        }\n      }\n    "), ps.call(n, e), n.renderCode.push(`
     return { elms, cleanup: () => {
       ${n.cleanupCode.join("\n")}
       component = null
@@ -8331,7 +8331,7 @@ function os(e = { children: [] }, t = !1) {
 		usesHoverState: r.includes(".$isHovered")
 	};
 }
-var ss = function(e, t = !1) {
+var cs = function(e, t = !1) {
 	if (t) {
 		let t = e.replace(/'[^']*'|"[^"]*"/g, ""), n = /^\s*\$\$?\w+/.test(t), r = /\+/.test(t);
 		if (!n && !r) return !1;
@@ -8343,66 +8343,66 @@ var ss = function(e, t = !1) {
 		return n.filter((t) => !e.test(t));
 	}
 	return !1;
-}, cs = function(e, t, n = !1, r = "dynamic") {
-	let i = ss(e, n);
+}, ls = function(e, t, n = !1, r = "dynamic") {
+	let i = cs(e, n);
 	if (i !== !1) for (let e = 0; e < i.length; e++) {
 		let n = i[e];
 		r === "reactive" && n.includes(".") && (n = n.split(".")[0]), t.push(`propInComponent('${n.replace("$", "")}', '${r}')`);
 	}
-}, ls = function(e, t = !1, n = {
+}, us = function(e, t = !1, n = {
 	key: !1,
 	component: "component.",
 	forceEffect: !1,
 	forloop: !1
 }) {
 	let r = n.forceEffect ? this.effectsCode : this.renderCode;
-	t && r.push(`parent = ${t}`), "key" in e && (n.key = ps(e.key, n.component));
-	let i = n.key ? `elms[${Y}][${n.key}]` : `elms[${Y}]`;
+	t && r.push(`parent = ${t}`), "key" in e && (n.key = ms(e.key, n.component));
+	let i = n.key ? `elms[${J}][${n.key}]` : `elms[${J}]`;
 	n.key && r.push(`
-      if(elms[${Y}] === undefined) {
-        elms[${Y}] = {}
+      if(elms[${J}] === undefined) {
+        elms[${J}] = {}
       }
-    `), r.push(`elementConfigs[${Y}] = {}`), Y === 0 && r.push(`elementConfigs[${Y}]['___wrapper'] = true `), n.forloop && r.push(`if(${i} === undefined) {`), r.push(`
+    `), r.push(`elementConfigs[${J}] = {}`), J === 0 && r.push(`elementConfigs[${J}]['___wrapper'] = true `), n.forloop && r.push(`if(${i} === undefined) {`), r.push(`
     ${i} = this.element({parent: parent || 'root'}, inSlot === true ? slotComponent : component)
   `), n.forloop && r.push("}");
 	let a = e.children;
-	if (delete e.children, e[Symbol.for("componentType")] === "Slot" && r.push(`elementConfigs[${Y}][Symbol.for('isSlot')] = true`), e[Symbol.for("componentType")] === "Sprite" && r.push(`elementConfigs[${Y}][Symbol.for('isSprite')] = true`), n.holder && (r.push(`elementConfigs[${Y}]['holder'] = true`), r.push(`elementConfigs[${Y}]['interactive'] = cmps[${Y}].needsInteractive`)), Object.keys(e).forEach((t) => {
+	if (delete e.children, e[Symbol.for("componentType")] === "Slot" && r.push(`elementConfigs[${J}][Symbol.for('isSlot')] = true`), e[Symbol.for("componentType")] === "Sprite" && r.push(`elementConfigs[${J}][Symbol.for('isSprite')] = true`), n.holder && (r.push(`elementConfigs[${J}]['holder'] = true`), r.push(`elementConfigs[${J}]['interactive'] = cmps[${J}].needsInteractive`)), Object.keys(e).forEach((t) => {
 		if (t === "slot" && r.push(`
-        elementConfigs[${Y}]['parent'] = slotComponent[Symbol.for('slots')] !== undefined && Array.isArray(slotComponent[Symbol.for('slots')]) === true && slotComponent[Symbol.for('slots')].filter(slot => slot.ref === '${e.slot}').shift() || parent
-      `), t === "key" || n.holder === !0 && (t === "ref" || t === ":ref") || t === "inspector-data" && !as) return;
+        elementConfigs[${J}]['parent'] = slotComponent[Symbol.for('slots')] !== undefined && Array.isArray(slotComponent[Symbol.for('slots')]) === true && slotComponent[Symbol.for('slots')].filter(slot => slot.ref === '${e.slot}').shift() || parent
+      `), t === "key" || n.holder === !0 && (t === "ref" || t === ":ref") || t === "inspector-data" && !os) return;
 		let a = e[t];
-		_s(t) ? (n.holder ? this.effectsCode.push(`
-        if(typeof skips === 'undefined' || (typeof skips[${Y}] === 'undefined' ||
-          skips[${Y}].indexOf('${t.substring(1)}') === -1))
-          ${i}.set('${t.substring(1)}', ${ps(e[t], n.component)})
+		vs(t) ? (n.holder ? this.effectsCode.push(`
+        if(typeof skips === 'undefined' || (typeof skips[${J}] === 'undefined' ||
+          skips[${J}].indexOf('${t.substring(1)}') === -1))
+          ${i}.set('${t.substring(1)}', ${ms(e[t], n.component)})
         `) : this.effectsCode.push(`
-            ${i}.set('${t.substring(1)}', ${ps(e[t], n.component)})
-          `), as === !0 && n.component !== "scope." && a.includes("$") && cs(a, r, t === ":content", "reactive"), r.push(`elementConfigs[${Y}]['${t.substring(1)}'] = ${ps(a, n.component)}`)) : (as === !0 && n.component !== "scope." && a.includes("$") && cs(a, r, t === "content"), r.push(`elementConfigs[${Y}]['${t}'] = ${ms(a, t, n.component)}`));
+            ${i}.set('${t.substring(1)}', ${ms(e[t], n.component)})
+          `), os === !0 && n.component !== "scope." && a.includes("$") && ls(a, r, t === ":content", "reactive"), r.push(`elementConfigs[${J}]['${t.substring(1)}'] = ${ms(a, n.component)}`)) : (os === !0 && n.component !== "scope." && a.includes("$") && ls(a, r, t === "content"), r.push(`elementConfigs[${J}]['${t}'] = ${hs(a, t, n.component)}`));
 	}), e[Symbol.for("tagContent")] !== void 0) {
 		let t = e[Symbol.for("tagContent")];
-		if (/\{\{\s*.+?\s*\}\}/.test(t) === !1) r.push(`elementConfigs[${Y}]['content'] = '${t}'`);
+		if (/\{\{\s*.+?\s*\}\}/.test(t) === !1) r.push(`elementConfigs[${J}]['content'] = '${t}'`);
 		else {
-			let e = gs(t, n.component);
-			r.push(`elementConfigs[${Y}]['content'] = ${e}`), /\{\{\s*(?=[^}]*\$).+?\s*\}\}/.test(t) === !0 && this.effectsCode.push(`
+			let e = _s(t, n.component);
+			r.push(`elementConfigs[${J}]['content'] = ${e}`), /\{\{\s*(?=[^}]*\$).+?\s*\}\}/.test(t) === !0 && this.effectsCode.push(`
           ${i}.set('content', ${e})
         `);
 		}
 	}
 	n.holder === !0 && r.push(`
-    skips[${Y}] = []
-    if(typeof cmps[${Y}] !== 'undefined' && cmps[${Y}][Symbol.for('config')].props !== undefined) {
+    skips[${J}] = []
+    if(typeof cmps[${J}] !== 'undefined' && cmps[${J}][Symbol.for('config')].props !== undefined) {
       // attributes that are a prop should be removed from element config (even if it's a know element prop)
-      let props = cmps[${Y}][Symbol.for('config')].props
-      if(Array.isArray(props) === false) props = Object.keys(cmps[${Y}][Symbol.for('config')].props)
+      let props = cmps[${J}][Symbol.for('config')].props
+      if(Array.isArray(props) === false) props = Object.keys(cmps[${J}][Symbol.for('config')].props)
       for(let k = 0; k < props.length; k++) {
         const key = props[k]
         if(validAttributes.indexOf(key) !== -1) continue
-        delete elementConfigs[${Y}][key]
-        skips[${Y}].push(key)
+        delete elementConfigs[${J}][key]
+        skips[${J}].push(key)
       }
     }
-    `), n.forloop && r.push(`if(${i}.nodeId === undefined) {`), r.push(`${i}.populate(elementConfigs[${Y}])`), r.push("\n    if(inSlot === true) {\n      slotChildCounter -= 1\n    }\n  "), n.forloop && r.push("}"), a && fs.call(this, { children: a }, `${i}`, n);
-}, us = function(e, t = !1, n = {
+    `), n.forloop && r.push(`if(${i}.nodeId === undefined) {`), r.push(`${i}.populate(elementConfigs[${J}])`), r.push("\n    if(inSlot === true) {\n      slotChildCounter -= 1\n    }\n  "), n.forloop && r.push("}"), a && ps.call(this, { children: a }, `${i}`, n);
+}, ds = function(e, t = !1, n = {
 	key: !1,
 	component: "component.",
 	forceEffect: !1,
@@ -8411,57 +8411,57 @@ var ss = function(e, t = !1) {
 }) {
 	let r = n.forceEffect ? this.effectsCode : this.renderCode;
 	if ("is" in e || ":is" in e) {
-		let t = ":is" in e ? ps(e[":is"], n.component) : ms(e.is, "is", n.component);
+		let t = ":is" in e ? ms(e[":is"], n.component) : hs(e.is, "is", n.component);
 		r.push(`
       componentType = ${t} || '${e[Symbol.for("componentType")]}'
-      cmps[${Y}] = typeof componentType === 'function'
+      cmps[${J}] = typeof componentType === 'function'
         ? componentType
         : (context.components && context.components[componentType]) || components[componentType]
-      if (!cmps[${Y}]) {
+      if (!cmps[${J}]) {
         throw new Error('Component "${e[Symbol.for("componentType")]}" not found')
       }
     `);
 	} else r.push(`
-    cmps[${Y}] =
+    cmps[${J}] =
       (context.components && context.components['${e[Symbol.for("componentType")]}']) || components['${e[Symbol.for("componentType")]}']
   `);
-	r.push(`if (cmps[${Y}].prepare !== undefined) cmps[${Y}].prepare()`), this.cleanupCode.push(`
-    cmps[${Y}] = null
-  `), "key" in e && (n.key = ps(e.key, n.component));
+	r.push(`if (cmps[${J}].prepare !== undefined) cmps[${J}].prepare()`), this.cleanupCode.push(`
+    cmps[${J}] = null
+  `), "key" in e && (n.key = ms(e.key, n.component));
 	let i = e.children;
 	delete e.children;
-	let a = Y;
-	ls.call(this, e, t, {
+	let a = J;
+	us.call(this, e, t, {
 		...n,
 		holder: !0
-	}), t = n.key ? `elms[${a}][${n.key}]` : `elms[${a}]`, Y++;
-	let o = n.key ? `elms[${Y}][${n.key}]` : `elms[${Y}]`;
+	}), t = n.key ? `elms[${a}][${n.key}]` : `elms[${a}]`, J++;
+	let o = n.key ? `elms[${J}][${n.key}]` : `elms[${J}]`;
 	if (n.key && r.push(`
-      if(elms[${Y}] === undefined) {
-        elms[${Y}] = {}
+      if(elms[${J}] === undefined) {
+        elms[${J}] = {}
       }
-    `), t && r.push(`parent = ${t};`), r.push(`props[${Y}] = {}`), this.cleanupCode.push(`props[${Y}] = null`), n.forloop && r.push(`if(${o} === undefined) {`), Object.keys(e).forEach((t) => {
-		_s(t) ? (this.effectsCode.push(`
-        ${o}[Symbol.for('props')]['${t.substring(1)}'] = ${ps(e[t], n.component)}`), r.push(`
-        propData = ${ps(e[t], n.component)}
+    `), t && r.push(`parent = ${t};`), r.push(`props[${J}] = {}`), this.cleanupCode.push(`props[${J}] = null`), n.forloop && r.push(`if(${o} === undefined) {`), Object.keys(e).forEach((t) => {
+		vs(t) ? (this.effectsCode.push(`
+        ${o}[Symbol.for('props')]['${t.substring(1)}'] = ${ms(e[t], n.component)}`), r.push(`
+        propData = ${ms(e[t], n.component)}
         if (Array.isArray(propData) === true) {
           propData = getRaw(propData).slice(0)
         }
-        props[${Y}]['${t.substring(1)}'] = propData`)) : r.push(`props[${Y}]['${t}'] = ${ms(e[t], t, n.component)}`);
+        props[${J}]['${t.substring(1)}'] = propData`)) : r.push(`props[${J}]['${t}'] = ${hs(e[t], t, n.component)}`);
 	}), r.push(`
-    componentType = props[${Y}]['is'] || '${e[Symbol.for("componentType")]}'
+    componentType = props[${J}]['is'] || '${e[Symbol.for("componentType")]}'
 
-    components[${Y}]
+    components[${J}]
     if(typeof componentType === 'string') {
-      components[${Y}] = context.components && context.components[componentType] || components[componentType]
-      if(!components[${Y}]) {
+      components[${J}] = context.components && context.components[componentType] || components[componentType]
+      if(!components[${J}]) {
         throw new Error('Component "${e[Symbol.for("componentType")]}" not found')
       }
     } else if(typeof componentType === 'function' && componentType[Symbol.for('isComponent')] === true) {
-      components[${Y}] = componentType
+      components[${J}] = componentType
     }
 
-    ${o} = components[${Y}].call(null, {props: props[${Y}]}, ${t}, component)
+    ${o} = components[${J}].call(null, {props: props[${J}]}, ${t}, component)
 
     if (${o}[Symbol.for('slots')][0]) {
       parent = ${o}[Symbol.for('slots')][0]
@@ -8470,7 +8470,7 @@ var ss = function(e, t = !1) {
     } else {
       parent = ${o}[Symbol.for('children')][0]
     }
-  `), as === !0) {
+  `), os === !0) {
 		let t = e[Symbol.for("componentType")], i = n.key ? `elms[${a}][${n.key}]` : `elms[${a}]`, o = `typeof componentType === 'string'
       ? componentType
       : (componentType?.[Symbol.for('componentType')] || '${t}')`;
@@ -8480,17 +8480,17 @@ var ss = function(e, t = !1) {
       }
     `);
 	}
-	this.cleanupCode.push(`components[${Y}] = null`), n.forloop && r.push("}"), i && (n.forloop || r.push(`
+	this.cleanupCode.push(`components[${J}] = null`), n.forloop && r.push("}"), i && (n.forloop || r.push(`
         if(inSlot === true) {
           slotChildCounter = ${i.length}  + 1
         }
-      `), Y++, ls.call(this, { children: i }, !1, { ...n })), n.forloop || r.push("\n      if (inSlot === true && slotChildCounter === 0) {\n        inSlot = false\n      }\n    ");
-}, ds = function(e, t) {
+      `), J++, us.call(this, { children: i }, !1, { ...n })), n.forloop || r.push("\n      if (inSlot === true && slotChildCounter === 0) {\n        inSlot = false\n      }\n    ");
+}, fs = function(e, t) {
 	let n = e[":for"];
 	delete e[":for"];
 	let r = e.range || e[":range"] || "{}";
 	delete e.range, delete e[":range"];
-	let i = e.key, a = Y, o = ps(i, "scope."), s = !(e.$shallow && e.$shallow.toLowerCase() === "false");
+	let i = e.key, a = J, o = ms(i, "scope."), s = !(e.$shallow && e.$shallow.toLowerCase() === "false");
 	delete e.$shallow, delete e.key;
 	let c = /(.+)\s+in\s+(.+)/gi.exec(n), [l, u] = c[1].replace("(", "").replace(")", "").split(/\s*,\s*/), d = RegExp(`(scope\\.(?!${l}\\.|${u}|key)([\\w$]+))`, "gi"), f = {
 		renderCode: [],
@@ -8519,7 +8519,7 @@ var ss = function(e, t = !1) {
       const keys = new Set()
       let l = rawCollection.length
 
-      const range = ${ps(r, "component?.")} || {}
+      const range = ${ms(r, "component?.")} || {}
       from${a} = range['from'] || 0
       to${a} = 'to' in range ? range['to'] : rawCollection.length
 
@@ -8531,7 +8531,7 @@ var ss = function(e, t = !1) {
         const ${u} = l
     `), f.renderCode.push(`
         if(l < to${a} && l >= from${a}) {
-          keys.add('' +  ${ps(i, "") || "l"})
+          keys.add('' +  ${ms(i, "") || "l"})
         }
       }
 
@@ -8567,12 +8567,12 @@ var ss = function(e, t = !1) {
         scope['key'] = '' + ${o || "__index"}
   `), "ref" in e && e.ref.indexOf("$") === -1 && (f.renderCode.push(`
         scope['__ref'] = '${e.ref}' + __index
-    `), e.ref = "$__ref"), f.renderCode.push("\n        created.push(scope.key)\n  "), e[Symbol.for("componentType")] === "Element" || e[Symbol.for("componentType")] === "Slot" || e[Symbol.for("componentType")] === "Text" || e[Symbol.for("componentType")] === "Sprite" || e[Symbol.for("componentType")] === "Layout" ? (e[Symbol.for("componentType")] === "Text" && (e.__textnode = "true"), e[Symbol.for("componentType")] === "Layout" && (e.__layout = "true"), ls.call(f, e, t, {
+    `), e.ref = "$__ref"), f.renderCode.push("\n        created.push(scope.key)\n  "), e[Symbol.for("componentType")] === "Element" || e[Symbol.for("componentType")] === "Slot" || e[Symbol.for("componentType")] === "Text" || e[Symbol.for("componentType")] === "Sprite" || e[Symbol.for("componentType")] === "Layout" ? (e[Symbol.for("componentType")] === "Text" && (e.__textnode = "true"), e[Symbol.for("componentType")] === "Layout" && (e.__layout = "true"), us.call(f, e, t, {
 		key: "scope.key",
 		component: "scope.",
 		forceEffect: !1,
 		forloop: !0
-	})) : us.call(f, e, !1, {
+	})) : ds.call(f, e, !1, {
 		key: "scope.key",
 		component: "scope.",
 		forceEffect: !1,
@@ -8580,7 +8580,7 @@ var ss = function(e, t = !1) {
 	});
 	let h = f.effectsCode.filter((e) => [...e.matchAll(d)].length === 0), g = f.effectsCode.filter((e) => [...e.matchAll(d)].length !== 0);
 	s === !1 && f.renderCode.push("\n      scope = Object.assign(collection[__index], scope)\n  "), h.forEach((e, t) => {
-		let n = e.indexOf(`scope.${t}`) > -1 ? `'${ps(c[2], "")}'` : null;
+		let n = e.indexOf(`scope.${t}`) > -1 ? `'${ms(c[2], "")}'` : null;
 		e.indexOf("Symbol.for('props')") === -1 ? f.renderCode.push(`
         let eff${t} = () => {
           ${e}
@@ -8594,7 +8594,7 @@ var ss = function(e, t = !1) {
 	}), f.renderCode.push("\n    }\n    return effects\n  }");
 	let _ = [];
 	_.push("\n      let i = created.length\n\n      while (i--) {\n        if (keys.has(created[i]) === false) {\n          const key = created[i]\n  ");
-	let v = Y;
+	let v = J;
 	for (let e = a; e <= v; e++) e == a ? _.push(`
         elms[${e}][key] && elms[${e}][key].destroy()
         elms[${e}][key] = null
@@ -8607,12 +8607,12 @@ var ss = function(e, t = !1) {
         delete elms[${e}][key]
       `);
 	_.push("\n      }\n    }\n  "), f.renderCode.splice(m, 0, ..._);
-	let y = `${ps(c[2], "")}`;
+	let y = `${ms(c[2], "")}`;
 	y && y.includes(".") && (y = y.match(/[^.]+$/)[0]);
 	let b = [...r.matchAll(/\$([^,} ]+)/g)].map((e) => `'${e[1]}'`);
 	f.renderCode.push(`
     let eff${a} = () => {
-      forloops[${a}](${ms(c[2], ":for")}, elms, created[${a}])
+      forloops[${a}](${hs(c[2], ":for")}, elms, created[${a}])
     }
 
     component[Symbol.for('effects')].push(eff${a})
@@ -8632,11 +8632,11 @@ var ss = function(e, t = !1) {
 		f.renderCode.push(`
       let eff${a}_${t} = () => {
         void ${i.join(", ")}
-        for(let __index = 0; __index < ${ps(c[2])}.length; __index++) {
+        for(let __index = 0; __index < ${ms(c[2])}.length; __index++) {
           if(__index < from${a} || __index >= to${a}) continue
           const scope = {}
           scope['${u}'] = __index
-          scope['${l}'] = ${ps(c[2])}[__index]
+          scope['${l}'] = ${ms(c[2])}[__index]
           scope['key'] = ${o || "__index"}
     `), f.cleanupCode.push(`eff${a}_${t} = null`), f.renderCode.push(`
           ${e}
@@ -8646,11 +8646,11 @@ var ss = function(e, t = !1) {
       effect(eff${a}_${t})
     `);
 	}), this.renderCode.push(f.renderCode.join("\n")), this.cleanupCode.push(f.cleanupCode.join("\n"));
-}, fs = function(e, t = !1, n = {}) {
+}, ps = function(e, t = !1, n = {}) {
 	e.children && e.children.forEach((e) => {
-		Y++, Object.keys(e).indexOf(":for") > -1 ? ds.call(this, e, t) : e[Symbol.for("componentType")] === "Element" || e[Symbol.for("componentType")] === "Slot" || e[Symbol.for("componentType")] === "Text" || e[Symbol.for("componentType")] === "Layout" || e[Symbol.for("componentType")] === "Sprite" ? (e[Symbol.for("componentType")] === "Text" && (e.__textnode = "true"), e[Symbol.for("componentType")] === "Layout" && (e.__layout = "true"), ls.call(this, e, t, n)) : us.call(this, e, t, n);
+		J++, Object.keys(e).indexOf(":for") > -1 ? fs.call(this, e, t) : e[Symbol.for("componentType")] === "Element" || e[Symbol.for("componentType")] === "Slot" || e[Symbol.for("componentType")] === "Text" || e[Symbol.for("componentType")] === "Layout" || e[Symbol.for("componentType")] === "Sprite" ? (e[Symbol.for("componentType")] === "Text" && (e.__textnode = "true"), e[Symbol.for("componentType")] === "Layout" && (e.__layout = "true"), us.call(this, e, t, n)) : ds.call(this, e, t, n);
 	});
-}, ps = (e, t = "component.") => {
+}, ms = (e, t = "component.") => {
 	if (e === void 0) return e;
 	let n = /('.*?')+/gi, r = /\$(\$(?=\$)|\$?)/g, i = e.matchAll(n), a = [], o = 0;
 	for (let t of i) a.push(t[0]), e = e.replace(t[0], `[@@REPLACEMENT${o}@@]`), o++;
@@ -8660,9 +8660,9 @@ var ss = function(e, t = !1) {
 	}), a.forEach((t, n) => {
 		e = e.replace(`[@@REPLACEMENT${n}@@]`, t);
 	}), e;
-}, ms = (e = "", t = !1, n = "component.") => {
+}, hs = (e = "", t = !1, n = "component.") => {
 	let r = /\$\w+/gi, i;
-	if (t === "content") i = e.startsWith("$") ? `${n}${e.replace("$", "")}` : `'${vs(e.replace(/\\\\/g, "__DOUBLE_BACKSLASH__").replace(/(^|[^\\])'/g, "$1\\'").replace(/__DOUBLE_BACKSLASH__/g, "\\\\"), n)}'`;
+	if (t === "content") i = e.startsWith("$") ? `${n}${e.replace("$", "")}` : `'${ys(e.replace(/\\\\/g, "__DOUBLE_BACKSLASH__").replace(/(^|[^\\])'/g, "$1\\'").replace(/__DOUBLE_BACKSLASH__/g, "\\\\"), n)}'`;
 	else if (t !== "color" && /[^0-9%\s.eE]/.test(e) === !1 && !isNaN(parseFloat(e))) {
 		if (i = parseFloat(e), e.endsWith("%")) {
 			let e = {
@@ -8682,23 +8682,23 @@ var ss = function(e, t = !1) {
 		if (/^\$?\w+$/.test(t)) {
 			let e = n.slice(0, -1);
 			i = `${e}['${t.replace("$", "")}'] && ${e}['${t.replace("$", "")}'].bind(${e})`;
-		} else i = ps(t, n);
+		} else i = ms(t, n);
 	} else if (e.startsWith("$")) i = `${n}${e.replace("$", "")}`;
 	else if (r.exec(e)) {
 		let t = e.match(/\w+\s*:\s*(?:[^\s,}]+|".*?"|'.*?')/g);
 		if (i = {}, t) for (let e = 0; e < t.length; e++) {
 			let r = t[e].split(/\s*:\s*/);
-			r && ys(r[0], r[1], n, i);
+			r && bs(r[0], r[1], n, i);
 		}
-		return bs(i);
+		return xs(i);
 	} else i = `"${e}"`;
 	return i;
 };
-function hs(e) {
+function gs(e) {
 	return e.replace(/(\\*)'/g, (e, t) => t.length % 2 == 1 ? e : t + "\\'");
 }
-var gs = (e = "", t = "component.") => {
-	let n = hs(e), r = [...n.matchAll(/\{\{\s*.+?\s*\}\}/g)];
+var _s = (e = "", t = "component.") => {
+	let n = gs(e), r = [...n.matchAll(/\{\{\s*.+?\s*\}\}/g)];
 	if (r.length > 0) {
 		let i = n.startsWith("{{"), a = n.endsWith("}}");
 		for (let i of r) {
@@ -8711,49 +8711,49 @@ var gs = (e = "", t = "component.") => {
 		i === !1 && (n = "\"" + n), a === !1 && (n += "\"");
 	}
 	return n;
-}, _s = (e) => e.startsWith(":"), vs = (e, t) => {
+}, vs = (e) => e.startsWith(":"), ys = (e, t) => {
 	let n = [...e.matchAll(/\{\{\s*(\$\S+)\s*\}\}/g)];
 	if (n.length) for (let [r, i] of n) e = e.replace(r, `${i.replace("$", `'+${t}`)}+'`);
 	return e;
-}, ys = (e, t, n, r) => {
+}, bs = (e, t, n, r) => {
 	r[e] = t.startsWith("$") ? `${n}${t.replace("$", "")}` : t;
-}, bs = (e) => {
+}, xs = (e) => {
 	let t = [];
 	return Object.keys(e).forEach((n) => {
 		t.push(`${n}: ${e[n]}`);
 	}), ` { ${t.join(", ")} }`;
-}, xs = {}, Ss = 0, Cs = (e) => `BlitsComponent::${e}_${xs[e] = (xs[e] || 0) + 1}`, ws = () => ++Ss, Ts = {}, Es = (e, t, n, r = []) => {
-	Ts[t] && Ts[t][e] && Ts[t][e].apply(n, r);
-}, Ds = (e, t, r) => {
+}, Ss = {}, Cs = 0, ws = (e) => `BlitsComponent::${e}_${Ss[e] = (Ss[e] || 0) + 1}`, Ts = () => ++Cs, Es = {}, Ds = (e, t, n, r = []) => {
+	Es[t] && Es[t][e] && Es[t][e].apply(n, r);
+}, Os = (e, t, r) => {
 	let i = n[e];
-	Ts[t] && Ts[t][i] && Ts[t][i].apply(r);
-}, Os = (e = {}, t) => {
-	Ts[t] = {}, [...Object.keys(e), ...Object.getOwnPropertySymbols(e)].forEach((n) => {
-		typeof e[n] == "function" && (Ts[t][n] = e[n]);
+	Es[t] && Es[t][i] && Es[t][i].apply(r);
+}, ks = (e = {}, t) => {
+	Es[t] = {}, [...Object.keys(e), ...Object.getOwnPropertySymbols(e)].forEach((n) => {
+		typeof e[n] == "function" && (Es[t][n] = e[n]);
 	});
-}, ks = null, As = null, js = 0, Ms = 0, Ns = () => {
-	Ms++;
-}, Ps = () => {
-	Ms > 0 && Ms--;
-}, Fs = /* @__PURE__ */ new WeakMap(), Is = /* @__PURE__ */ new WeakMap(), Ls = /* @__PURE__ */ new WeakMap(), Rs = /* @__PURE__ */ new Map(), zs = null, Bs = (e) => {
+}, As = null, js = null, Ms = 0, Ns = 0, Ps = () => {
+	Ns++;
+}, Fs = () => {
+	Ns > 0 && Ns--;
+}, Is = /* @__PURE__ */ new WeakMap(), Ls = /* @__PURE__ */ new WeakMap(), Rs = /* @__PURE__ */ new WeakMap(), zs = /* @__PURE__ */ new Map(), Bs = null, Vs = (e) => {
 	for (let t of e.keys()) {
 		let n = e.get(t);
-		e.delete(t), Is.has(t) === !0 && t(n);
+		e.delete(t), Ls.has(t) === !0 && t(n);
 	}
-}, Vs = function(e) {
-	if (zs !== null) return e.call(this);
-	let t = Rs.size === 0 ? Rs : /* @__PURE__ */ new Map();
-	zs = t;
+}, Hs = function(e) {
+	if (Bs !== null) return e.call(this);
+	let t = zs.size === 0 ? zs : /* @__PURE__ */ new Map();
+	Bs = t;
 	let n, r, i = !1;
 	try {
 		n = e.call(this);
 	} catch (e) {
 		r = e, i = !0;
 	} finally {
-		zs = null;
+		Bs = null;
 	}
 	try {
-		Bs(t);
+		Vs(t);
 	} catch (e) {
 		if (i === !1) throw e;
 	} finally {
@@ -8761,32 +8761,32 @@ var gs = (e = "", t = "component.") => {
 	}
 	if (i === !0) throw r;
 	return n;
-}, Hs = (e, t) => {
+}, Us = (e, t) => {
 	if (e.computed === !0) return e;
-	let n = Ls.get(e);
-	return n === void 0 && (n = (n) => Js(e, t, n), Ls.set(e, n)), n;
-}, Us = (e, t, r) => {
+	let n = Rs.get(e);
+	return n === void 0 && (n = (n) => Ys(e, t, n), Rs.set(e, n)), n;
+}, Ws = (e, t, r) => {
 	let i, a = "dirty", o = !1, s = (e) => {
-		a !== "disposed" && (a !== "dirty" || o !== !0 && e === !0) && (a = "dirty", o = e, qs(t, r, e));
+		a !== "disposed" && (a !== "dirty" || o !== !0 && e === !0) && (a = "dirty", o = e, Js(t, r, e));
 	};
 	return s.computed = !0, s.dispose = () => {
 		i = void 0, a = "disposed";
 	}, t[n.effects] !== void 0 && t[n.effects].push(s), () => {
 		if (a === "disposed") return;
-		if (ks !== null && Ks(t, r, !0), a === "clean") return i;
-		let n = ks, o = As, c = Ms, l = js;
-		js = 0;
+		if (As !== null && qs(t, r, !0), a === "clean") return i;
+		let n = As, o = js, c = Ns, l = Ms;
+		Ms = 0;
 		try {
-			return Ws(s), ks = s, As = null, Ms = 0, i = e.call(t), a = "clean", i;
+			return Gs(s), As = s, js = null, Ns = 0, i = e.call(t), a = "clean", i;
 		} catch (e) {
 			throw a = "failed", e;
 		} finally {
-			let e = Is.get(s);
-			e !== void 0 && (e.length = js), js = l, ks = n, As = o, Ms = c;
+			let e = Ls.get(s);
+			e !== void 0 && (e.length = Ms), Ms = l, As = n, js = o, Ns = c;
 		}
 	};
-}, Ws = (e, t) => {
-	let n = Is.get(e);
+}, Gs = (e, t) => {
+	let n = Ls.get(e);
 	if (n !== void 0) {
 		for (let t = 0; t < n.length; t++) {
 			let r = n[t];
@@ -8794,119 +8794,119 @@ var gs = (e = "", t = "component.") => {
 		}
 		t === !0 && (n.length = 0);
 	}
-}, Gs = (e) => {
+}, Ks = (e) => {
 	for (let t = 0; t < e.length; t++) {
-		let n = e[t], r = Ls.get(n);
-		r !== void 0 && (Ws(r, !0), Is.delete(r), Ls.delete(n)), Ws(n, !0), Is.delete(n), n.computed === !0 && n.dispose();
+		let n = e[t], r = Rs.get(n);
+		r !== void 0 && (Gs(r, !0), Ls.delete(r), Rs.delete(n)), Gs(n, !0), Ls.delete(n), n.computed === !0 && n.dispose();
 	}
-}, Ks = (e, t, n) => {
-	if (ks !== null) {
-		if (Ms > 0) return;
-		if (Array.isArray(As) === !0) {
-			if (As.includes(t) === !1) return;
-		} else if (As !== null && t !== As) return;
-		let r = n === !0 ? Hs(ks, As) : ks, i = Fs.get(e);
-		i === void 0 && (i = /* @__PURE__ */ new Map(), Fs.set(e, i));
+}, qs = (e, t, n) => {
+	if (As !== null) {
+		if (Ns > 0) return;
+		if (Array.isArray(js) === !0) {
+			if (js.includes(t) === !1) return;
+		} else if (js !== null && t !== js) return;
+		let r = n === !0 ? Us(As, js) : As, i = Is.get(e);
+		i === void 0 && (i = /* @__PURE__ */ new Map(), Is.set(e, i));
 		let a = i.get(t);
 		if (a === void 0 && (a = /* @__PURE__ */ new Set(), i.set(t, a)), a.has(r) === !1) {
-			let e = Is.get(r);
-			e === void 0 && (e = [], Is.set(r, e)), a.add(r), r.computed === !0 ? (e[js++] = a, a.computedCount = a.computedCount === void 0 ? 1 : a.computedCount + 1) : e.push(a);
+			let e = Ls.get(r);
+			e === void 0 && (e = [], Ls.set(r, e)), a.add(r), r.computed === !0 ? (e[Ms++] = a, a.computedCount = a.computedCount === void 0 ? 1 : a.computedCount + 1) : e.push(a);
 		}
 	}
-}, qs = (e, t, n = !1) => {
-	if (Ms > 0) return;
-	let r = Fs.get(e);
+}, Js = (e, t, n = !1) => {
+	if (Ns > 0) return;
+	let r = Is.get(e);
 	if (r === void 0) return;
 	let i = r.get(t);
-	if (i !== void 0 && zs === null && (i.computedCount === void 0 || i.computedCount === 0)) for (let e of i) e.computed !== !0 && e(n);
+	if (i !== void 0 && Bs === null && (i.computedCount === void 0 || i.computedCount === 0)) for (let e of i) e.computed !== !0 && e(n);
 	else if (i !== void 0) {
-		let e = zs, t = e;
-		t === null && (t = Rs.size === 0 ? Rs : /* @__PURE__ */ new Map()), zs = t;
+		let e = Bs, t = e;
+		t === null && (t = zs.size === 0 ? zs : /* @__PURE__ */ new Map()), Bs = t;
 		try {
 			for (let e of i) if (e.computed === !0) e(n);
 			else {
-				let r = Ls.get(e), i = r === void 0 ? e : r;
+				let r = Rs.get(e), i = r === void 0 ? e : r;
 				(n === !0 || t.has(i) === !1) && t.set(i, n);
 			}
-			e === null && (zs = null, Bs(t));
+			e === null && (Bs = null, Vs(t));
 		} finally {
-			zs = e, e === null && t.clear();
+			Bs = e, e === null && t.clear();
 		}
 	}
-}, Js = (e, t = null, n) => {
-	let r = ks, i = As;
-	ks = e, As = t;
+}, Ys = (e, t = null, n) => {
+	let r = As, i = js;
+	As = e, js = t;
 	try {
 		e(n);
 	} finally {
-		ks = r, As = i;
+		As = r, js = i;
 	}
-}, Ys = (e, t) => {
+}, Xs = (e, t) => {
 	if (e === t) return !0;
 	if (e.length !== t.length) return !1;
 	let n = e.length;
 	for (; n--;) {
 		let r = e[n], i = t[n];
 		if (Array.isArray(r) && Array.isArray(i)) {
-			if (Ys(r, i) === !1) return !1;
+			if (Xs(r, i) === !1) return !1;
 		} else if (typeof r == "object" && r && typeof i == "object" && i) {
-			if (Ys(Object.entries(r), Object.entries(i)) === !1) return !1;
+			if (Xs(Object.entries(r), Object.entries(i)) === !1) return !1;
 		} else if (r !== i) return !1;
 	}
 	return !0;
-}, Xs = [
+}, Zs = [
 	"push",
 	"pop",
 	"shift",
 	"unshift",
 	"splice",
 	"sort"
-], Zs = /* @__PURE__ */ new WeakMap(), Qs = (e) => {
+], Qs = /* @__PURE__ */ new WeakMap(), $s = (e) => {
 	let t = e && e[n.raw];
-	return t ? Qs(t) : e;
-}, $s = (e, t = null, r) => {
+	return t ? $s(t) : e;
+}, ec = (e, t = null, r) => {
 	if (typeof e == "object" && Array.isArray(e) === !1 && Object.getPrototypeOf(e) !== Object.prototype) return e;
-	let i = Zs.get(e);
+	let i = Qs.get(e);
 	if (i !== void 0) return i;
 	let a = new Proxy(e, {
 		get(i, a, o) {
-			return a === n.isProxy ? !0 : a === n.raw ? e : Array.isArray(i) === !0 ? typeof i[a] == "object" && i[a] !== null ? (Array.isArray(i[a]) === !0 && Ks(i, a), $s(Qs(i[a]), i, a)) : Xs.indexOf(a) === -1 ? a === "length" ? (t === null && Ks(i, "length"), e.length) : Reflect.get(i, a, o) : function(...e) {
+			return a === n.isProxy ? !0 : a === n.raw ? e : Array.isArray(i) === !0 ? typeof i[a] == "object" && i[a] !== null ? (Array.isArray(i[a]) === !0 && qs(i, a), ec($s(i[a]), i, a)) : Zs.indexOf(a) === -1 ? a === "length" ? (t === null && qs(i, "length"), e.length) : Reflect.get(i, a, o) : function(...e) {
 				let n = i.length;
-				Ns();
+				Ps();
 				let o;
 				try {
 					o = i[a].apply(this, e);
 				} finally {
-					Ps();
+					Fs();
 				}
-				return t === null && i.length !== n && qs(i, "length"), qs(t, r), o;
-			} : typeof i[a] == "object" && i[a] !== null ? (Ks(i, a), $s(Qs(i[a]), i, a)) : (Ks(i, a), Reflect.get(i, a, o));
+				return t === null && i.length !== n && Js(i, "length"), Js(t, r), o;
+			} : typeof i[a] == "object" && i[a] !== null ? (qs(i, a), ec($s(i[a]), i, a)) : (qs(i, a), Reflect.get(i, a, o));
 		},
 		set(e, n, i, a) {
-			let o = Qs(e[n]), s = Qs(i), c = !0, l = !1;
-			return Array.isArray(s) === !0 && Array.isArray(o) === !0 ? l = Ys(o, s) : o === s && (l = !0), l === !1 && (typeof i == "object" && (Array.isArray(i) === !0 ? i = Qs(i).slice(0) : i !== null && e[n] !== null && e[n] !== void 0 && Array.isArray(e) === !1 && Object.getPrototypeOf(i) === Object.prototype && (i = Object.assign(a[n], i), l = !0)), c = Reflect.set(e, n, i, a)), c === !0 && l === !1 && (Array.isArray(e) === !0 && n in e && qs(t, r, !0), qs(e, n, !0)), c;
+			let o = $s(e[n]), s = $s(i), c = !0, l = !1;
+			return Array.isArray(s) === !0 && Array.isArray(o) === !0 ? l = Xs(o, s) : o === s && (l = !0), l === !1 && (typeof i == "object" && (Array.isArray(i) === !0 ? i = $s(i).slice(0) : i !== null && e[n] !== null && e[n] !== void 0 && Array.isArray(e) === !1 && Object.getPrototypeOf(i) === Object.prototype && (i = Object.assign(a[n], i), l = !0)), c = Reflect.set(e, n, i, a)), c === !0 && l === !1 && (Array.isArray(e) === !0 && n in e && Js(t, r, !0), Js(e, n, !0)), c;
 		}
 	});
-	return Zs.set(e, a), a;
-}, ec = (e) => (Object.keys(e).forEach((t) => {
+	return Qs.set(e, a), a;
+}, tc = (e) => (Object.keys(e).forEach((t) => {
 	let n = e[t];
 	if (e[t] !== null && typeof e[t] == "object") {
-		if (Object.getPrototypeOf(e[t]) === Object.prototype) ec(e[t]);
-		else if (Array.isArray(e[t]) === !0) for (let n = 0; n < Xs.length; n++) e[t][Xs[n]] = function(r) {
-			Array.prototype[Xs[n]].call(this, r), qs(e, t);
+		if (Object.getPrototypeOf(e[t]) === Object.prototype) tc(e[t]);
+		else if (Array.isArray(e[t]) === !0) for (let n = 0; n < Zs.length; n++) e[t][Zs[n]] = function(r) {
+			Array.prototype[Zs[n]].call(this, r), Js(e, t);
 		};
 	}
 	Object.defineProperty(e, t, {
 		enumerable: !0,
 		configurable: !0,
 		get() {
-			return Ks(e, t), n;
+			return qs(e, t), n;
 		},
 		set(r) {
-			n !== r && (typeof r == "object" && r && Object.getPrototypeOf(r) === Object.prototype && ec(r), n = r, qs(e, t));
+			n !== r && (typeof r == "object" && r && Object.getPrototypeOf(r) === Object.prototype && tc(r), n = r, Js(e, t));
 		}
 	});
-}), e), tc = typeof Proxy < "u", nc = (e, t = "Proxy") => (tc === !1 && (t = "defineProperty"), t === "defineProperty" ? ec(e) : $s(e)), rc = null, ic = [
+}), e), nc = typeof Proxy < "u", rc = (e, t = "Proxy") => (nc === !1 && (t = "defineProperty"), t === "defineProperty" ? tc(e) : ec(e)), ic = null, ac = [
 	"init",
 	"ready",
 	"focus",
@@ -8918,19 +8918,19 @@ var gs = (e = "", t = "component.") => {
 	"detach",
 	"enter",
 	"exit"
-], ac = {
+], oc = {
 	previous: null,
 	current: null,
 	get state() {
 		return this.current;
 	},
 	set state(e) {
-		if (ic.indexOf(e) > -1 && e !== this.current || e === "refocus") {
+		if (ac.indexOf(e) > -1 && e !== this.current || e === "refocus") {
 			if (c.debug(`Setting lifecycle state from ${this.current} to ${e} for ${this.component.$componentId}`), this.previous = this.current, this.current = e, e === "refocus") return;
-			Ds(e, this.component[n.identifier], this.component), Es(e, this.component[n.identifier], this.component), (e === "focus" || e === "unfocus") && rc === null && (rc = r.get("inspector", !1)), e === "hover" && (this.component[n.state].$isHovered = !0), e === "unhover" && (this.component[n.state].$isHovered = !1), e === "focus" && (this.component[n.state].$hasFocus = !0, rc === !0 && this.component[n.holder] && typeof this.component[n.holder].setInspectorMetadata == "function" && this.component[n.holder].setInspectorMetadata({ "blits-hasFocus": !0 })), e === "unfocus" && (this.component[n.state].$hasFocus = !1, rc === !0 && this.component[n.holder] && typeof this.component[n.holder].setInspectorMetadata == "function" && this.component[n.holder].setInspectorMetadata({ "blits-hasFocus": !1 }));
+			Os(e, this.component[n.identifier], this.component), Ds(e, this.component[n.identifier], this.component), (e === "focus" || e === "unfocus") && ic === null && (ic = r.get("inspector", !1)), e === "hover" && (this.component[n.state].$isHovered = !0), e === "unhover" && (this.component[n.state].$isHovered = !1), e === "focus" && (this.component[n.state].$hasFocus = !0, ic === !0 && this.component[n.holder] && typeof this.component[n.holder].setInspectorMetadata == "function" && this.component[n.holder].setInspectorMetadata({ "blits-hasFocus": !0 })), e === "unfocus" && (this.component[n.state].$hasFocus = !1, ic === !0 && this.component[n.holder] && typeof this.component[n.holder].setInspectorMetadata == "function" && this.component[n.holder].setInspectorMetadata({ "blits-hasFocus": !1 }));
 		}
 	}
-}, oc = {
+}, sc = {
 	w: (e) => ({ appWidth: e }),
 	h: (e) => ({ appHeight: e }),
 	screenResolution: (e) => ({ deviceLogicalPixelRatio: typeof e == "string" ? mn[e] ?? 1 : e }),
@@ -8940,24 +8940,24 @@ var gs = (e = "", t = "component.") => {
 	pixelRatio: (e) => ({ deviceLogicalPixelRatio: e }),
 	viewportMargin: (e) => ({ boundsMargin: e }),
 	maxFPS: (e) => ({ targetFPS: e })
-}, sc = {
-	Element: is,
-	Launch: ko,
+}, cc = {
+	Element: as,
+	Launch: Ao,
 	updateSetting: (e, t) => {
-		let n = J;
-		n && typeof n.setOptions == "function" && n.setOptions(oc[e](t));
+		let n = To;
+		n && typeof n.setOptions == "function" && n.setOptions(sc[e](t));
 	}
 };
 globalThis.performance;
 // node_modules/@lightningjs/blits/src/launch.js
-var cc = {}, lc = {}, uc = (e, t, n) => {
+var lc = {}, uc = {}, dc = (e, t, n) => {
 	let i = !1;
-	n !== void 0 && "platform" in n && (typeof n.platform == "function" ? n.platform = wo(n.platform) : ("rendererPlatform" in n || (n.rendererPlatform = n.platform), delete n.platform, i = !0)), r.set(n), l(), i === !0 && c.warn("Passing a renderer platform via settings.platform is deprecated. Use settings.rendererPlatform instead."), c.info("Blits version:", "2.17.1"), c.info("Renderer version:", "3.14.0"), lc.element = sc.Element, cc = sc.Launch(t, n);
+	n !== void 0 && "platform" in n && (typeof n.platform == "function" ? n.platform = wo(n.platform) : ("rendererPlatform" in n || (n.rendererPlatform = n.platform), delete n.platform, i = !0)), r.set(n), l(), i === !0 && c.warn("Passing a renderer platform via settings.platform is deprecated. Use settings.rendererPlatform instead."), c.info("Blits version:", "2.17.1"), c.info("Renderer version:", "3.14.0"), uc.element = cc.Element, lc = cc.Launch(t, n);
 	let a = e();
 	a.quit = () => {
-		c.info("Closing App"), a.destroy(), a = null, cc = null;
+		c.info("Closing App"), a.destroy(), a = null, lc = null;
 	};
-}, dc = {
+}, fc = {
 	before: {
 		prop: "alpha",
 		value: 0
@@ -8972,7 +8972,7 @@ var cc = {}, lc = {}, uc = (e, t, n) => {
 		value: 0,
 		duration: 100
 	}
-}, fc = (e, t = "") => {
+}, pc = (e, t = "") => {
 	e ||= "/";
 	let [n, ...r] = e.split("|");
 	if (t !== "") {
@@ -8985,7 +8985,7 @@ var cc = {}, lc = {}, uc = (e, t, n) => {
 		queryParams: new URLSearchParams(a),
 		hash: e
 	};
-}, pc = (e, t = "") => {
+}, mc = (e, t = "") => {
 	let n = (e || "").replace(/^#/, ""), r = (location.hash || "").replace(/^#/, ""), i = r ? r.split("|").filter(Boolean) : [], a = "/", o = {};
 	for (let e = 0; e < i.length; e++) {
 		let t = i[e];
@@ -9003,22 +9003,22 @@ var cc = {}, lc = {}, uc = (e, t, n) => {
 	let s = a || "/";
 	for (let [e, t] of Object.entries(o)) s += `|${e}=${t}`;
 	location.hash = s;
-}, mc = (e) => e.replace(/^\/+|\/+$/g, "").toLowerCase(), hc = (e) => typeof e == "object" && !!e, gc = (e) => typeof e == "string", _c = (e) => {
+}, hc = (e) => e.replace(/^\/+|\/+$/g, "").toLowerCase(), gc = (e) => typeof e == "object" && !!e, _c = (e) => typeof e == "string", vc = (e) => {
 	if (!e) return {};
 	let t = {}, n = [...e.entries()];
 	for (let e = 0; e < n.length; e++) t[n[e][0]] = n[e][1];
 	return t;
-}, vc = {
+}, yc = {
 	inHistory: !0,
 	keepAlive: !1,
 	passFocus: !0,
 	reuseComponent: !1
-}, yc = (e, t, n, r) => {
+}, bc = (e, t, n, r) => {
 	let i = {
-		...vc,
+		...yc,
 		...e.options
 	};
-	if (hc(n)) {
+	if (gc(n)) {
 		let e = Object.keys(n);
 		for (let t = 0; t < e.length; t++) {
 			let r = e[t];
@@ -9029,7 +9029,7 @@ var cc = {}, lc = {}, uc = (e, t, n) => {
 		hash: t.hash,
 		path: e.path,
 		component: e.component,
-		transition: "transition" in e ? e.transition : dc,
+		transition: "transition" in e ? e.transition : fc,
 		options: i,
 		announce: e.announce || !1,
 		hooks: e.hooks || {},
@@ -9041,30 +9041,30 @@ var cc = {}, lc = {}, uc = (e, t, n) => {
 		params: t.params || {},
 		meta: e.meta || {}
 	};
-}, bc = ({ hash: e, path: t, queryParams: n }, r = [], i = {}, a = {}) => {
-	let o = t.replace(/^\/+|\/+$/g, ""), s = mc(t), c = {
+}, xc = ({ hash: e, path: t, queryParams: n }, r = [], i = {}, a = {}) => {
+	let o = t.replace(/^\/+|\/+$/g, ""), s = hc(t), c = {
 		hash: e,
-		queryParams: _c(n),
+		queryParams: vc(n),
 		path: t
 	}, l = !1, u = 0;
 	for (; !l && u < r.length;) {
-		let e = r[u], t = mc(e.path);
-		if (mc(t) === s) l = yc(e, c, i, a);
+		let e = r[u], t = hc(e.path);
+		if (hc(t) === s) l = bc(e, c, i, a);
 		else if (t.indexOf(":") > -1) {
 			let n = [...t.matchAll(/:([^\s/]+)/gi)], r = t;
 			n.reverse().forEach((e) => {
 				r = r.substring(0, e.index) + "([^\\s/]+)" + r.substring(e.index + e[0].length);
 			}), r = "^" + r;
 			let s = o.match(RegExp(`${r}`, "i"));
-			s && (c.params = n.reverse().reduce((e, t, n) => (e[t[1]] = s[n + 1], e), {}), l = yc(e, c, i, a));
+			s && (c.params = n.reverse().reduce((e, t, n) => (e[t[1]] = s[n + 1], e), {}), l = bc(e, c, i, a));
 		} else if (t.endsWith("*")) {
 			let n = new RegExp(t.replace(/\/?\*/, "/?([^\\s]*)"), "i"), r = s.match(n);
-			r && (c.params = {}, r[1] && (c.params.path = r[1]), l = yc(e, c, i, a));
+			r && (c.params = {}, r[1] && (c.params.path = r[1]), l = bc(e, c, i, a));
 		}
 		u++;
 	}
 	return l;
-}, xc = (e, t) => e !== null && t !== null && e.hash === t.hash, Sc = (e) => e[0][n.parent] === void 0 ? e : (e.unshift(e[0][n.parent]), Sc(e)), Cc = (e, t) => {
+}, Sc = (e, t) => e !== null && t !== null && e.hash === t.hash, Cc = (e) => e[0][n.parent] === void 0 ? e : (e.unshift(e[0][n.parent]), Cc(e)), wc = (e, t) => {
 	let r = e;
 	for (; r != null;) {
 		if (r.eol === !0) return !1;
@@ -9072,144 +9072,144 @@ var cc = {}, lc = {}, uc = (e, t, n) => {
 		r = r[n.parent];
 	}
 	return t === void 0;
-}, wc = !1, Tc = 0, Ec = [], Dc = !1, Oc = null, kc = null, Ac = { enableUtteranceKeepAlive: !/android/i.test(q.userAgent || "") }, jc = () => {
+}, Tc = !1, Ec = 0, Dc = [], Oc = !1, kc = null, Ac = null, jc = { enableUtteranceKeepAlive: !/android/i.test(q.userAgent || "") }, Mc = () => {
 	let e = q.announcer;
 	if (e && typeof e.speak == "function") return e;
-}, Mc = () => {
-	let e = jc();
+}, Nc = () => {
+	let e = Mc();
 	e && typeof e.cancel == "function" && e.cancel();
-}, Nc = {
+}, Pc = {
 	then() {},
 	done() {},
 	cancel() {},
 	remove() {},
 	stop() {}
-}, Pc = () => {
-	wc = !0;
 }, Fc = () => {
-	wc = !1;
-}, Ic = (e) => {
-	wc = !!e;
-}, Lc = (e, t = "off", n = {}) => wc === !1 ? Nc : zc(e, t, !1, n), Rc = (e) => wc === !1 ? Nc : zc(void 0, void 0, e), zc = (e, t, n = !1, r = {}) => {
-	let i = Tc++, a, o = !1, s = new Promise((e) => {
+	Tc = !0;
+}, Ic = () => {
+	Tc = !1;
+}, Lc = (e) => {
+	Tc = !!e;
+}, Rc = (e, t = "off", n = {}) => Tc === !1 ? Pc : Bc(e, t, !1, n), zc = (e) => Tc === !1 ? Pc : Bc(void 0, void 0, e), Bc = (e, t, n = !1, r = {}) => {
+	let i = Ec++, a, o = !1, s = new Promise((e) => {
 		a = e;
 	}), l = (e) => {
 		o !== !0 && (o = !0, a(e));
 	};
 	return s.remove = s.cancel = () => {
-		let t = Ec.findIndex((e) => e.id === i);
-		t === -1 ? i === Oc && kc !== null && (Wc(), Oc = null, Bc = null, Dc = !1, Vc()) : Ec.splice(t, 1), c.debug(`Announcer - removed from queue: "${e}" (id: ${i})`), l("canceled");
+		let t = Dc.findIndex((e) => e.id === i);
+		t === -1 ? i === kc && Ac !== null && (Gc(), kc = null, Vc = null, Oc = !1, Hc()) : Dc.splice(t, 1), c.debug(`Announcer - removed from queue: "${e}" (id: ${i})`), l("canceled");
 	}, s.stop = () => {
-		i === Oc && (Mc(), Dc = !1, l("interrupted"));
-	}, n === !1 ? t === "assertive" ? Ec.unshift({
+		i === kc && (Nc(), Oc = !1, l("interrupted"));
+	}, n === !1 ? t === "assertive" ? Dc.unshift({
 		message: e,
 		resolveFn: l,
 		id: i,
 		options: r
-	}) : Ec.push({
+	}) : Dc.push({
 		message: e,
 		resolveFn: l,
 		id: i,
 		options: r
-	}) : Ec.push({
+	}) : Dc.push({
 		delay: n,
 		resolveFn: l,
 		id: i
 	}), c.debug(`Announcer - added to queue: "${e}" (id: ${i})`), setTimeout(() => {
-		Vc();
+		Hc();
 	}, 100), s;
-}, Bc = null, Vc = async () => {
-	if (Dc === !0 || Ec.length === 0) return;
-	Dc = !0;
-	let { message: e, resolveFn: t, delay: n, id: r, options: i = {} } = Ec.shift();
-	Oc = r, Bc = t, n ? setTimeout(() => {
-		Dc = !1, Oc = null, Bc = null, t("finished"), Vc();
-	}, n) : (kc !== null && clearTimeout(kc), kc = setTimeout(() => {
+}, Vc = null, Hc = async () => {
+	if (Oc === !0 || Dc.length === 0) return;
+	Oc = !0;
+	let { message: e, resolveFn: t, delay: n, id: r, options: i = {} } = Dc.shift();
+	kc = r, Vc = t, n ? setTimeout(() => {
+		Oc = !1, kc = null, Vc = null, t("finished"), Hc();
+	}, n) : (Ac !== null && clearTimeout(Ac), Ac = setTimeout(() => {
 		c.debug(`Announcer - speaking: "${e}" (id: ${r})`);
-		let n = jc();
-		n === void 0 ? (Oc = null, Bc = null, Dc = !1, t("unavailable"), Vc()) : (n.speak({
+		let n = Mc();
+		n === void 0 ? (kc = null, Vc = null, Oc = !1, t("unavailable"), Hc()) : (n.speak({
 			message: e,
 			id: r,
-			...Ac,
+			...jc,
 			...i
 		}).then(() => {
-			c.debug(`Announcer - finished speaking: "${e}" (id: ${r})`), Oc = null, Bc = null, Dc = !1, t("finished"), Vc();
+			c.debug(`Announcer - finished speaking: "${e}" (id: ${r})`), kc = null, Vc = null, Oc = !1, t("finished"), Hc();
 		}).catch((n) => {
-			r === Oc && (Oc = null, Bc = null, Dc = !1), c.debug(`Announcer - error ("${n.error}") while speaking: "${e}" (id: ${r})`), t(n.error), Vc();
-		}), kc = null);
+			r === kc && (kc = null, Vc = null, Oc = !1), c.debug(`Announcer - error ("${n.error}") while speaking: "${e}" (id: ${r})`), t(n.error), Hc();
+		}), Ac = null);
 	}, 300));
-}, Hc = (e, t = {}) => Lc(e, "polite", t), Uc = (e, t = {}) => Lc(e, "assertive", t), Wc = () => {
-	kc !== null && (clearTimeout(kc), kc = null);
-}, Gc = {
-	speak: Lc,
-	polite: Hc,
-	assertive: Uc,
+}, Uc = (e, t = {}) => Rc(e, "polite", t), Wc = (e, t = {}) => Rc(e, "assertive", t), Gc = () => {
+	Ac !== null && (clearTimeout(Ac), Ac = null);
+}, Kc = {
+	speak: Rc,
+	polite: Uc,
+	assertive: Wc,
 	stop: () => {
-		Wc(), Mc();
-		let e = Bc;
-		Oc = null, Bc = null, Dc = !1, e !== null && e("interrupted");
+		Gc(), Nc();
+		let e = Vc;
+		kc = null, Vc = null, Oc = !1, e !== null && e("interrupted");
 	},
-	enable: Pc,
-	disable: Fc,
-	toggle: Ic,
+	enable: Fc,
+	disable: Ic,
+	toggle: Lc,
 	clear: () => {
-		for (Wc(); Ec.length > 0;) {
-			let e = Ec.shift();
+		for (Gc(); Dc.length > 0;) {
+			let e = Dc.shift();
 			e.resolveFn && (c.debug(`Announcer - clearing queued item: "${e.message}" (id: ${e.id})`), e.resolveFn("cleared"));
 		}
-		Oc = null, Bc = null, Dc = !1;
+		kc = null, Vc = null, Oc = !1;
 	},
-	pause: Rc,
+	pause: zc,
 	configure: (e = {}) => {
-		Ac = {
-			...Ac,
+		jc = {
+			...jc,
 			...e
 		};
 	}
-}, Kc = {}, qc = nc({
+}, qc = {}, Jc = rc({
 	path: "",
 	navigating: !1,
 	data: null,
 	params: null,
 	hash: "",
 	backNavigation: !0
-}, r.get("reactivityMode"), !0), Jc = /* @__PURE__ */ new Set(), Yc = null, Xc = 0, Zc = () => {
-	Xc++ === 0 && (qc.navigating = !0);
-}, Qc = () => {
-	Xc--, Xc === 0 && (qc.navigating = !1);
-}, $c = /* @__PURE__ */ new Map(), el = (e = "") => ($c.has(e) || $c.set(e, {
+}, r.get("reactivityMode"), !0), Yc = /* @__PURE__ */ new Set(), Xc = null, Zc = 0, Qc = () => {
+	Zc++ === 0 && (Jc.navigating = !0);
+}, $c = () => {
+	Zc--, Zc === 0 && (Jc.navigating = !1);
+}, el = /* @__PURE__ */ new Map(), tl = (e = "") => (el.has(e) || el.set(e, {
 	overrideOptions: {},
 	navigationData: {},
 	navigatingBack: !1,
 	navigatingBackTo: void 0,
 	previousFocus: void 0,
 	preventHashChangeNavigation: !1
-}), $c.get(e)), tl = (e = "") => {
-	$c.delete(e);
-}, nl = async function() {
-	let e = el(this.name);
+}), el.get(e)), nl = (e = "") => {
+	el.delete(e);
+}, rl = async function() {
+	let e = tl(this.name);
 	if (e.preventHashChangeNavigation === !1 && this[n.parent][n.routes] && this[n.parent][n.routes].length !== 0) {
-		Zc();
+		Qc();
 		try {
-			await rl.call(this, e);
+			await il.call(this, e);
 		} finally {
-			Qc();
+			$c();
 		}
 	}
-}, rl = async function(e) {
-	this.history === void 0 && (this.history = []), Gc.stop(), Gc.clear();
-	let t = fc(location.hash, this.name), r = bc(t, this[n.parent][n.routes], e.overrideOptions, e.navigationData);
+}, il = async function(e) {
+	this.history === void 0 && (this.history = []), Kc.stop(), Kc.clear();
+	let t = pc(location.hash, this.name), r = xc(t, this[n.parent][n.routes], e.overrideOptions, e.navigationData);
 	if (r === !1) {
 		c.error(`Route ${t.hash} not found`);
 		let e = this[n.parent][n.routerHooks];
 		e && typeof e.error == "function" && e.error.call(this[n.parent], `Route ${t.hash} not found`);
 		return;
 	}
-	if (this.currentRoute !== void 0 && xc(r, this.currentRoute)) return;
+	if (this.currentRoute !== void 0 && Sc(r, this.currentRoute)) return;
 	let i = !1;
 	this.previousRoute = this.currentRoute, this.currentRoute = r;
 	let a = this.currentRoute.path;
-	if (await al.call(this, this[n.parent][n.routerHooks], "beforeEach", this[n.parent], r, this.previousRoute, a, e) === !1 || await al.call(this, r.hooks, "before", this[n.parent], r, this.previousRoute, a, e) === !1) {
+	if (await ol.call(this, this[n.parent][n.routerHooks], "beforeEach", this[n.parent], r, this.previousRoute, a, e) === !1 || await ol.call(this, r.hooks, "before", this[n.parent], r, this.previousRoute, a, e) === !1) {
 		e.preventHashChangeNavigation = !1;
 		return;
 	}
@@ -9225,13 +9225,13 @@ var cc = {}, lc = {}, uc = (e, t, n) => {
 		i = !0, s = this[n.children][this[n.children].length - 1];
 		for (let e in u) s[n.props][e] = u[e];
 	}
-	if (r.announce && (typeof r.announce == "string" ? Gc.speak(r.announce) : Gc.speak(r.announce.message, r.announce.politeness)), qc.path = r.path, qc.params = Object.keys(r.params).length === 0 ? null : r.params, qc.hash = r.hash, qc.data = null, qc.data = r.data || {}, s === void 0) {
+	if (r.announce && (typeof r.announce == "string" ? Kc.speak(r.announce) : Kc.speak(r.announce.message, r.announce.politeness)), Jc.path = r.path, Jc.params = Object.keys(r.params).length === 0 ? null : r.params, Jc.hash = r.hash, Jc.data = null, Jc.data = r.data || {}, s === void 0) {
 		r.component.prepare !== void 0 && r.component.prepare();
 		let e = r.component.needsInteractive ?? !0;
-		o = lc.element({ parent: this[n.children][0] }), o.populate({
+		o = uc.element({ parent: this[n.children][0] }), o.populate({
 			holder: !0,
 			interactive: e
-		}), o.set("w", "100%"), o.set("h", "100%"), s = await ol.call(this, r, o, u);
+		}), o.set("w", "100%"), o.set("h", "100%"), s = await sl.call(this, r, o, u);
 	} else {
 		o = s[n.holder];
 		let e = !1;
@@ -9245,15 +9245,15 @@ var cc = {}, lc = {}, uc = (e, t, n) => {
 		}
 		e === !1 && o.set("alpha", 1);
 	}
-	i === !1 && this[n.children].push(s), e.previousFocus = Sl.get();
+	i === !1 && this[n.children].push(s), e.previousFocus = Cl.get();
 	let d = this[n.children];
-	this.activeView = d[d.length - 1], r.options.passFocus !== !1 && (Cc(l, s) ? l.$focus() : s.$focus()), r.transition.before && await cl(r.transition.before, o, !1);
+	this.activeView = d[d.length - 1], r.options.passFocus !== !1 && (wc(l, s) ? l.$focus() : s.$focus()), r.transition.before && await ll(r.transition.before, o, !1);
 	let f = !1;
 	if (this.previousRoute && i === !1) {
 		f = !0;
 		let t = this[n.children].splice(1, 1).pop();
 		if (t) {
-			cl(this.previousRoute.transition.out, t[n.holder], !0);
+			ll(this.previousRoute.transition.out, t[n.holder], !0);
 			let r = e.overrideOptions && typeof e.overrideOptions == "object" && e.overrideOptions.keepAlive !== void 0 ? e.overrideOptions.keepAlive : this.previousRoute.options && this.previousRoute.options.keepAlive, i = !1;
 			if (e.navigatingBack === !1 && r === !0 && this.previousRoute && this.previousRoute.options && this.previousRoute.options.inHistory === !0) {
 				let n = this.history[this.history.length - 1];
@@ -9262,63 +9262,63 @@ var cc = {}, lc = {}, uc = (e, t, n) => {
 			(this.previousRoute.options && (r !== !0 || e.navigatingBack === !0) || !i) && (t.destroy(), t = null), e.previousFocus = null;
 		}
 	}
-	r.transition.in && await cl(r.transition.in, o, f), await sl(this[n.parent][n.routerHooks], "afterEach", this[n.parent], r, this.previousRoute), await sl(r.hooks, "after", this[n.parent], r, this.previousRoute), e.overrideOptions = {}, e.navigationData = {}, e.navigatingBack = !1, e.preventHashChangeNavigation = !1;
-}, il = (e, t, n = !0) => n === !0 ? new Promise((n) => {
+	r.transition.in && await ll(r.transition.in, o, f), await cl(this[n.parent][n.routerHooks], "afterEach", this[n.parent], r, this.previousRoute), await cl(r.hooks, "after", this[n.parent], r, this.previousRoute), e.overrideOptions = {}, e.navigationData = {}, e.navigatingBack = !1, e.preventHashChangeNavigation = !1;
+}, al = (e, t, n = !0) => n === !0 ? new Promise((n) => {
 	let r = t.end;
 	t.end = (...e) => {
 		r && r(e), r = null, n();
 	}, e === void 0 ? n() : e.set(t.prop, { transition: t });
-}) : (e !== void 0 && e.set(t.prop, t.value), !0), al = async function(e, t, n, r, i, a, o) {
+}) : (e !== void 0 && e.set(t.prop, t.value), !0), ol = async function(e, t, n, r, i, a, o) {
 	let s;
 	if (e && e[t]) {
 		try {
-			if (s = await e[t].call(n, r, i), gc(s)) return this.currentRoute = i, ll(s, {}, {}, this.name), !1;
+			if (s = await e[t].call(n, r, i), _c(s)) return this.currentRoute = i, ul(s, {}, {}, this.name), !1;
 		} catch (e) {
 			return c.error(`Error or Rejected Promise in "${t}" Hook`, e), this.currentRoute = i, this.history.length > 0 && (o.preventHashChangeNavigation = !0, q.historyBack(), o.navigatingBack = !1), !1;
 		}
-		if (hc(s) === !0 && s.path !== a) return this.currentRoute = i, ll(s.path, s.data, s.options, this.name), !1;
+		if (gc(s) === !0 && s.path !== a) return this.currentRoute = i, ul(s.path, s.data, s.options, this.name), !1;
 		if (s === !1) return this.currentRoute = i, this.history.length > 0 && (o.preventHashChangeNavigation = !0, q.historyBack(), o.navigatingBack = !1), !1;
 	}
-}, ol = async function(e, t, n) {
+}, sl = async function(e, t, n) {
 	let r = await e.component({ props: n }, t, this);
 	return r[Symbol.toStringTag] === "Module" && (r.default && typeof r.default == "function" ? r = r.default({ props: n }, t, this) : c.error("Dynamic import doesn't have a default export or default is not a function")), typeof r == "function" && (r = r({ props: n }, t, this)), r;
-}, sl = async function(e, t, n, r, i) {
+}, cl = async function(e, t, n, r, i) {
 	if (e && e[t]) try {
 		await e[t].call(n, r, i);
 	} catch (e) {
 		c.error(`Error or Rejected Promise in "${t}" Hook`, e);
 	}
-}, cl = async (e, t, n) => {
-	if (Array.isArray(e)) for (let r = 0; r < e.length; r++) r === e.length - 1 ? await il(t, e[r], n) : il(t, e[r], n);
-	else await il(t, e, n);
-}, ll = (e, t = {}, n = {}, r = "") => {
-	let i = el(r);
-	i.navigationData = t, i.overrideOptions = n, pc(e, r);
-}, ul = (e, t, n = {}, r = {}) => {
-	let i = el(e.name);
-	i.navigationData = n, i.overrideOptions = r, pc(t, e.name);
-}, dl = (e) => {
-	for (let t of Jc) if (t !== e && t.name === e.name) {
+}, ll = async (e, t, n) => {
+	if (Array.isArray(e)) for (let r = 0; r < e.length; r++) r === e.length - 1 ? await al(t, e[r], n) : al(t, e[r], n);
+	else await al(t, e, n);
+}, ul = (e, t = {}, n = {}, r = "") => {
+	let i = tl(r);
+	i.navigationData = t, i.overrideOptions = n, mc(e, r);
+}, dl = (e, t, n = {}, r = {}) => {
+	let i = tl(e.name);
+	i.navigationData = n, i.overrideOptions = r, mc(t, e.name);
+}, fl = (e) => {
+	for (let t of Yc) if (t !== e && t.name === e.name) {
 		let t = e.name === "" ? "the default name" : `"${e.name}"`;
 		c.warn(`Multiple RouterViews use ${t}. Each RouterView must have a unique and stable "name" prop to ensure correct routing behavior.`);
 		break;
 	}
-	Jc.add(e), Yc = Jc.size === 1 ? e : null;
-}, fl = (e) => {
-	Jc.delete(e), Yc = Jc.size === 1 ? Jc.values().next().value : null, tl(e.name);
+	Yc.add(e), Xc = Yc.size === 1 ? e : null;
 }, pl = (e) => {
-	for (let t of Jc) if (t.name === e) return t;
+	Yc.delete(e), Xc = Yc.size === 1 ? Yc.values().next().value : null, nl(e.name);
+}, ml = (e) => {
+	for (let t of Yc) if (t.name === e) return t;
 	return null;
-}, ml = () => Yc, hl = function(e = 1) {
+}, hl = () => Xc, gl = function(e = 1) {
 	if (this.history === void 0) return;
 	e < 1 && (e = 1), e > this.history.length && (e = this.history.length);
-	let t = el(this.name);
+	let t = tl(this.name);
 	for (let t = 1; t < e; t++) {
 		let e = this.history.pop();
 		e.view !== void 0 && e.view !== null && (e.view.destroy(), e.focus = null);
 	}
 	let r = this.history.pop();
-	if (r && this.currentRoute !== r) return t.navigatingBack = !0, t.navigatingBackTo = r, ul(this, r.hash, r.data, r.options), !0;
+	if (r && this.currentRoute !== r) return t.navigatingBack = !0, t.navigatingBackTo = r, dl(this, r.hash, r.data, r.options), !0;
 	let i = this.currentRoute && this.currentRoute.options.backtrack || !1;
 	if (i === !1) return !1;
 	let a = /(\/:?[\w%\s-]+)$/, o = this.currentRoute.path, s = o.split("/").length;
@@ -9326,17 +9326,17 @@ var cc = {}, lc = {}, uc = (e, t, n) => {
 	for (; s--;) {
 		if (!a.test(o)) return !1;
 		o = o.replace(a, "");
-		let e = bc(fc(o), this[n.parent][n.routes], t.overrideOptions, t.navigationData);
-		if (e && i) return ul(this, e.path, e.data, e.options), !0;
+		let e = xc(pc(o), this[n.parent][n.routes], t.overrideOptions, t.navigationData);
+		if (e && i) return dl(this, e.path, e.data, e.options), !0;
 	}
 	return !1;
-}, gl = {
-	navigate: nl,
-	to: ll,
-	back: hl
-}, _l = null, vl = [], yl, bl = /* @__PURE__ */ new Map(), xl = (e) => {
-	for (let [t, n] of bl) n.component === e && bl.delete(t);
-}, Sl = {
+}, _l = {
+	navigate: rl,
+	to: ul,
+	back: gl
+}, vl = null, yl = [], bl, xl = /* @__PURE__ */ new Map(), Sl = (e) => {
+	for (let [t, n] of xl) n.component === e && xl.delete(t);
+}, Cl = {
 	_hold: !1,
 	set hold(e) {
 		this._hold = e;
@@ -9345,80 +9345,80 @@ var cc = {}, lc = {}, uc = (e, t, n) => {
 		return this._hold;
 	},
 	get() {
-		return _l;
+		return vl;
 	},
 	set(e, t) {
-		if (e === void 0 || Cc(e) === !1 || (clearTimeout(yl), e === _l)) return;
-		if (_l === null && (vl = Sc([e])), _l !== null) {
-			if (vl[vl.length - 1] === e[n.parent]) vl.push(e);
+		if (e === void 0 || wc(e) === !1 || (clearTimeout(bl), e === vl)) return;
+		if (vl === null && (yl = Cc([e])), vl !== null) {
+			if (yl[yl.length - 1] === e[n.parent]) yl.push(e);
 			else {
-				let t = Sc([e]), r = vl.length;
-				for (; r-- && !(t.indexOf(vl[r]) > -1);) {
-					let e = vl[r][n.state];
-					(e === void 0 || e.$hasFocus !== !1) && (vl[r][n.lifecycle].state = "unfocus");
+				let t = Cc([e]), r = yl.length;
+				for (; r-- && !(t.indexOf(yl[r]) > -1);) {
+					let e = yl[r][n.state];
+					(e === void 0 || e.$hasFocus !== !1) && (yl[r][n.lifecycle].state = "unfocus");
 				}
-				vl = t;
+				yl = t;
 			}
 		}
 		let i = 0;
-		for (; i < vl.length - 1;) vl[i][n.lifecycle].state = "focus", i++;
-		yl = setTimeout(() => e.eol !== !0 && wl(e, t), this.hold === !0 ? r.get("holdTimeout", 50) : 0);
+		for (; i < yl.length - 1;) yl[i][n.lifecycle].state = "focus", i++;
+		bl = setTimeout(() => e.eol !== !0 && Tl(e, t), this.hold === !0 ? r.get("holdTimeout", 50) : 0);
 	},
 	input(e, t) {
-		if (qc.navigating === !0 || _l === null) return;
-		let r = Cl(_l, e);
+		if (Jc.navigating === !0 || vl === null) return;
+		let r = wl(vl, e);
 		if (r === null) return;
 		let i = r[n.inputEvents], a;
-		i[e] ? a = i[e].call(r, t) : i.any && (a = i.any.call(r, t)), a !== void 0 && bl.set(t.keyCode, {
+		i[e] ? a = i[e].call(r, t) : i.any && (a = i.any.call(r, t)), a !== void 0 && xl.set(t.keyCode, {
 			callback: a,
 			component: r
 		});
 	}
-}, Cl = (e, t) => e[n.inputEvents] && (typeof e[n.inputEvents][t] == "function" || typeof e[n.inputEvents].any == "function") ? e : e[n.parent] === void 0 ? null : Cl(e[n.parent], t), wl = (e, t) => {
-	if (c.info("\nFocus chain:\n", vl.map((e, t) => "	".repeat(t) + "↳ " + e.$componentId).join("\n")), _l = e, e[n.lifecycle].state = "focus", q.isKeyboardEvent && q.isKeyboardEvent(t) && q.dispatchEvent) {
+}, wl = (e, t) => e[n.inputEvents] && (typeof e[n.inputEvents][t] == "function" || typeof e[n.inputEvents].any == "function") ? e : e[n.parent] === void 0 ? null : wl(e[n.parent], t), Tl = (e, t) => {
+	if (c.info("\nFocus chain:\n", yl.map((e, t) => "	".repeat(t) + "↳ " + e.$componentId).join("\n")), vl = e, e[n.lifecycle].state = "focus", q.isKeyboardEvent && q.isKeyboardEvent(t) && q.dispatchEvent) {
 		let e = q.createKeyboardEvent ? q.createKeyboardEvent("keydown", t) : t;
 		e[n.internalEvent] = !0, q.dispatchEvent(e);
 	}
-}, Tl = /* @__PURE__ */ new Map(), El = /* @__PURE__ */ new Map();
-function Dl(e) {
+}, El = /* @__PURE__ */ new Map(), Dl = /* @__PURE__ */ new Map();
+function Ol(e) {
 	return e && typeof e == "object" && e[n.isProxy] === !0;
 }
-function Ol(e) {
+function kl(e) {
 	if (typeof e != "object" || !e) return e;
-	let t = Dl(e) ? Qs(e) : e, n = Array.isArray(t) ? [] : {};
+	let t = Ol(e) ? $s(e) : e, n = Array.isArray(t) ? [] : {};
 	for (let e of Object.keys(t)) {
 		let r = t[e];
-		n[e] = r && typeof r == "object" ? Ol(r) : r;
+		n[e] = r && typeof r == "object" ? kl(r) : r;
 	}
 	return n;
 }
-var kl = {
+var Al = {
 	registerListener(e, t, n, r = 0) {
-		let i = Tl.get(t);
-		i === void 0 && (i = /* @__PURE__ */ new Map(), Tl.set(t, i));
+		let i = El.get(t);
+		i === void 0 && (i = /* @__PURE__ */ new Map(), El.set(t, i));
 		let a = i.get(e);
 		a === void 0 && (a = /* @__PURE__ */ new Set(), i.set(e, a)), a.add({
 			cb: n,
 			priority: r
-		}), El.delete(t);
+		}), Dl.delete(t);
 	},
 	deregisterListener(e, t) {
-		let n = Tl.get(t);
-		n !== void 0 && n.has(e) && (n.delete(e), Tl.set(t, n), El.delete(t));
+		let n = El.get(t);
+		n !== void 0 && n.has(e) && (n.delete(e), El.set(t, n), Dl.delete(t));
 	},
 	executeListeners(e, t, n) {
-		n === !1 && (t = Ol(t));
-		let r = Tl.get(e);
+		n === !1 && (t = kl(t));
+		let r = El.get(e);
 		if (r === void 0 || r.size === 0) return !0;
-		if (El.has(e) === !1) {
+		if (Dl.has(e) === !1) {
 			let t = [];
 			for (let [e, n] of r) for (let r of n) t.push({
 				...r,
 				component: e
 			});
-			t.sort((e, t) => t.priority - e.priority), El.set(e, t);
+			t.sort((e, t) => t.priority - e.priority), Dl.set(e, t);
 		}
-		let i = El.get(e);
+		let i = Dl.get(e);
 		for (let e = 0; e < i.length; e++) {
 			let { cb: n, component: r } = i[e];
 			if (n.call(r, t) === !1) return !1;
@@ -9426,20 +9426,20 @@ var kl = {
 		return !0;
 	},
 	removeListeners(e) {
-		for (let [t, n] of Tl) n.has(e) && (n.delete(e), El.delete(t), n.size === 0 && Tl.delete(t));
+		for (let [t, n] of El) n.has(e) && (n.delete(e), Dl.delete(t), n.size === 0 && El.delete(t));
 	}
-}, Al = {}, jl = (e) => {
-	Al = e;
-}, Ml = /* @__PURE__ */ new WeakMap(), Nl = {
+}, jl = {}, Ml = (e) => {
+	jl = e;
+}, Nl = /* @__PURE__ */ new WeakMap(), Pl = {
 	$batch: {
-		value: Vs,
+		value: Hs,
 		writable: !1,
 		enumerable: !0,
 		configurable: !1
 	},
 	$focus: {
 		value: function(e) {
-			this[n.lifecycle].state === "focus" && (this[n.lifecycle].state = "refocus"), Sl.set(this, e);
+			this[n.lifecycle].state === "focus" && (this[n.lifecycle].state = "refocus"), Cl.set(this, e);
 		},
 		writable: !1,
 		enumerable: !0,
@@ -9448,10 +9448,10 @@ var kl = {
 	$input: {
 		value: function(e) {
 			if (e == null || q.isKeyboardEvent && q.isKeyboardEvent(e) === !1) return !1;
-			let t = Al[e.keyCode] || e.keyCode, r = Cl(this, t);
+			let t = jl[e.keyCode] || e.keyCode, r = wl(this, t);
 			if (r === null) return !1;
 			let i = r[n.inputEvents] || {}, a;
-			return i[t] ? a = i[t].call(r, e) : i.any && (a = i.any.call(r, e)), a !== void 0 && e.keyCode && bl.set(e.keyCode, {
+			return i[t] ? a = i[t].call(r, e) : i.any && (a = i.any.call(r, e)), a !== void 0 && e.keyCode && xl.set(e.keyCode, {
 				callback: a,
 				component: r
 			}), !0;
@@ -9470,15 +9470,15 @@ var kl = {
 	},
 	destroy: {
 		value: function() {
-			this.eol = !0, Ml.delete(this), xl(this), this[n.lifecycle].state = "destroy", Gs(this[n.effects]), this.$hasFocus === !0 && this[n.parent].$focus();
+			this.eol = !0, Nl.delete(this), Sl(this), this[n.lifecycle].state = "destroy", Ks(this[n.effects]), this.$hasFocus === !0 && this[n.parent].$focus();
 			for (let e in this[n.state]) Array.isArray(this[n.state][e]) && (this[n.state][e] = []);
-			this.$clearTimeouts(), this.$clearIntervals(), this.$clearDebounces(), kl.removeListeners(this);
+			this.$clearTimeouts(), this.$clearIntervals(), this.$clearDebounces(), Al.removeListeners(this);
 			let e = this[n.rendererEventListeners].length;
 			if (e > 0) for (let t = 0; t < e; t++) {
 				let e = this[n.rendererEventListeners][t];
-				cc.off(e.event, e.cb);
+				lc.off(e.event, e.cb);
 			}
-			this[n.rendererEventListeners] = null, Pl(this[n.children]), this[n.children].length = 0, this[n.state] = {}, this[n.props] = {}, this[n.computedKeys] = null, this[n.lifecycle] = {}, this[n.effects].length = 0, this[n.parent] = null, this[n.rootParent] = null, this[n.wrapper] = null, this[n.originalState] = null, this[n.slots].length = 0, delete this[n.computedKeys], delete this[n.parent], delete this[n.rootParent], delete this[n.wrapper], delete this[n.originalState], delete this[n.children], delete this[n.slots], delete this[n.id], delete this.ref, delete this[n.state].$hasFocus, this[n.holder].destroy(), this[n.holder] = null, delete this[n.holder], this[n.cleanup](), delete this[n.cleanup], delete this[n.effects], c.debug(`Destroyed component ${this.$componentId}`), delete this.$componentId;
+			this[n.rendererEventListeners] = null, Fl(this[n.children]), this[n.children].length = 0, this[n.state] = {}, this[n.props] = {}, this[n.computedKeys] = null, this[n.lifecycle] = {}, this[n.effects].length = 0, this[n.parent] = null, this[n.rootParent] = null, this[n.wrapper] = null, this[n.originalState] = null, this[n.slots].length = 0, delete this[n.computedKeys], delete this[n.parent], delete this[n.rootParent], delete this[n.wrapper], delete this[n.originalState], delete this[n.children], delete this[n.slots], delete this[n.id], delete this.ref, delete this[n.state].$hasFocus, this[n.holder].destroy(), this[n.holder] = null, delete this[n.holder], this[n.cleanup](), delete this[n.cleanup], delete this[n.effects], c.debug(`Destroyed component ${this.$componentId}`), delete this.$componentId;
 		},
 		writable: !1,
 		enumerable: !0,
@@ -9486,7 +9486,7 @@ var kl = {
 	},
 	[n.removeEffects]: {
 		value: function(e = []) {
-			Gs(e);
+			Ks(e);
 		},
 		writable: !1,
 		enumerable: !1,
@@ -9495,7 +9495,7 @@ var kl = {
 	$select: {
 		value: function(e) {
 			if (this.eol === !0) return;
-			let t = Ml.get(this);
+			let t = Nl.get(this);
 			if (t !== void 0 && t.has(e) === !0) {
 				let n = t.get(e);
 				if (n !== void 0 && n.eol !== !0) return n;
@@ -9504,11 +9504,11 @@ var kl = {
 			for (let r of this[n.children]) if (r != null) {
 				if (Array.isArray(r)) {
 					let n = r.find((t) => t.ref === e);
-					if (n !== void 0) return t === void 0 && (t = /* @__PURE__ */ new Map(), Ml.set(this, t)), t.set(e, n), n;
+					if (n !== void 0) return t === void 0 && (t = /* @__PURE__ */ new Map(), Nl.set(this, t)), t.set(e, n), n;
 				} else if (Object.getPrototypeOf(r) === Object.prototype) {
 					let n = Object.values(r).find((t) => t.ref === e);
-					if (n !== void 0) return t === void 0 && (t = /* @__PURE__ */ new Map(), Ml.set(this, t)), t.set(e, n), n;
-				} else if (r.ref === e) return t === void 0 && (t = /* @__PURE__ */ new Map(), Ml.set(this, t)), t.set(e, r), r;
+					if (n !== void 0) return t === void 0 && (t = /* @__PURE__ */ new Map(), Nl.set(this, t)), t.set(e, n), n;
+				} else if (r.ref === e) return t === void 0 && (t = /* @__PURE__ */ new Map(), Nl.set(this, t)), t.set(e, r), r;
 			}
 			return null;
 		},
@@ -9518,7 +9518,7 @@ var kl = {
 	},
 	[n.invalidateSelectCache]: {
 		value: function() {
-			Ml.delete(this);
+			Nl.delete(this);
 		},
 		writable: !1,
 		enumerable: !1,
@@ -9532,16 +9532,16 @@ var kl = {
 				e = n.pop(n);
 				for (let e = 0; e < n.length; e++) t = t[n[e]];
 			}
-			qs(t, e, !0);
+			Js(t, e, !0);
 		},
 		writable: !1,
 		enumerable: !0,
 		configurable: !1
 	}
-}, Pl = function(e) {
-	for (let t = 0; t < e.length; t++) e[t] && (e[t].destroy && typeof e[t].destroy == "function" ? e[t].destroy() : Object.getPrototypeOf(e[t]) === Object.prototype && Pl(Object.values(e[t])), e[t] = null);
+}, Fl = function(e) {
+	for (let t = 0; t < e.length; t++) e[t] && (e[t].destroy && typeof e[t].destroy == "function" ? e[t].destroy() : Object.getPrototypeOf(e[t]) === Object.prototype && Fl(Object.values(e[t])), e[t] = null);
 	e.length = 0;
-}, Fl = {
+}, Il = {
 	$setTimeout: {
 		value: function(e, t, ...r) {
 			if (this.eol === !0) return;
@@ -9641,10 +9641,10 @@ var kl = {
 		enumerable: !0,
 		configurable: !1
 	}
-}, Il = {
+}, Ll = {
 	$emit: {
 		value: function(e, t, n = !0) {
-			if (this.eol !== !0) return kl.executeListeners(e, t, n);
+			if (this.eol !== !0) return Al.executeListeners(e, t, n);
 		},
 		writable: !1,
 		enumerable: !0,
@@ -9652,7 +9652,7 @@ var kl = {
 	},
 	$listen: {
 		value: function(e, t, n = 0) {
-			this.eol !== !0 && kl.registerListener(this, e, t, n);
+			this.eol !== !0 && Al.registerListener(this, e, t, n);
 		},
 		writable: !1,
 		enumerable: !0,
@@ -9660,7 +9660,7 @@ var kl = {
 	},
 	$unlisten: {
 		value: function(e) {
-			kl.deregisterListener(this, e);
+			Al.deregisterListener(this, e);
 		},
 		writable: !1,
 		enumerable: !0,
@@ -9668,102 +9668,102 @@ var kl = {
 	},
 	$clearListeners: {
 		value: function() {
-			kl.removeListeners(this);
+			Al.removeListeners(this);
 		},
 		writable: !1,
 		enumerable: !0,
 		configurable: !1
 	}
-}, Ll = /* @__PURE__ */ new WeakMap(), Rl = (e, t = "") => e != null && Array.isArray(e.history) && (t === "" || e.name === t), zl = (e, t = "") => {
+}, Rl = /* @__PURE__ */ new WeakMap(), zl = (e, t = "") => e != null && Array.isArray(e.history) && (t === "" || e.name === t), Bl = (e, t = "") => {
 	if (e == null) return null;
 	let r = e[n.children];
 	if (Array.isArray(r) === !1) return null;
 	for (let e = 0; e < r.length; e++) {
 		let n = r[e];
-		if (Rl(n, t)) return n;
-		let i = zl(n, t);
+		if (zl(n, t)) return n;
+		let i = Bl(n, t);
 		if (i !== null) return i;
 	}
 	return null;
-}, Bl = (e, t = "") => {
+}, Vl = (e, t = "") => {
 	let r = e;
 	for (; r != null;) {
-		if (Rl(r, t)) return r;
+		if (zl(r, t)) return r;
 		r = r[n.parent];
 	}
-	return zl(e, t);
-}, Vl = (e, t) => {
+	return Bl(e, t);
+}, Hl = (e, t) => {
 	if (t !== void 0) {
-		let n = pl(t);
+		let n = ml(t);
 		if (n !== null) return n;
-		let r = Bl(e, t);
+		let r = Vl(e, t);
 		if (r !== null) return r;
-		let i = pl("");
+		let i = ml("");
 		if (i !== null) return c.warn(`RouterView "${t}" was not found. Navigation is falling back to the default RouterView.`), i;
-		let a = Bl(e);
+		let a = Vl(e);
 		return a !== null && c.warn(`RouterView "${t}" was not found. Navigation is falling back to the default RouterView.`), a;
 	}
-	let n = ml();
+	let n = hl();
 	if (n !== null) return n;
-	let r = pl("");
-	return r === null ? Bl(e) : r;
-}, Hl = (e, t) => {
-	let r = Vl(e, t);
+	let r = ml("");
+	return r === null ? Vl(e) : r;
+}, Ul = (e, t) => {
+	let r = Hl(e, t);
 	if (r !== null && r[n.parent] !== void 0 && r[n.parent][n.routes] !== void 0) return r[n.parent][n.routes];
 	if (e[n.routes] !== void 0) return e[n.routes];
 	if (e[n.parent] !== void 0 && e[n.parent][n.routes] !== void 0) return e[n.parent][n.routes];
-}, Ul = (e, t) => {
-	let n = Ll.get(e);
-	n === void 0 && (n = /* @__PURE__ */ new Map(), Ll.set(e, n));
+}, Wl = (e, t) => {
+	let n = Rl.get(e);
+	n === void 0 && (n = /* @__PURE__ */ new Map(), Rl.set(e, n));
 	let r = t === void 0 ? "" : t, i = n.get(r);
 	if (i !== void 0) return i;
-	let a = Wl(e, t);
+	let a = Gl(e, t);
 	return n.set(r, a), a;
-}, Wl = (e, t) => ({
+}, Gl = (e, t) => ({
 	to(n, r = {}, i = {}) {
-		let a = Vl(e, t);
-		return a !== null && (ul(a, n, r, i), !0);
+		let a = Hl(e, t);
+		return a !== null && (dl(a, n, r, i), !0);
 	},
 	back(n = 1) {
-		let r = Vl(e, t);
-		return r !== null && hl.call(r, n);
+		let r = Hl(e, t);
+		return r !== null && gl.call(r, n);
 	},
 	get(t) {
-		return Ul(e, t);
+		return Wl(e, t);
 	},
 	get backNavigation() {
-		return qc.backNavigation !== !1;
+		return Jc.backNavigation !== !1;
 	},
 	set backNavigation(e) {
-		qc.backNavigation = e !== !1;
+		Jc.backNavigation = e !== !1;
 	},
 	get currentRoute() {
-		let n = Vl(e, t);
-		return n === null ? Kc : n.currentRoute;
+		let n = Hl(e, t);
+		return n === null ? qc : n.currentRoute;
 	},
 	get routes() {
-		return Hl(e, t);
+		return Ul(e, t);
 	},
 	get navigating() {
-		return qc.navigating;
+		return Jc.navigating;
 	},
 	get history() {
-		let n = Vl(e, t);
+		let n = Hl(e, t);
 		return n === null ? [] : n.history.slice();
 	},
-	state: qc
-}), Gl = { $router: {
+	state: Jc
+}), Kl = { $router: {
 	get() {
-		return Ul(this);
+		return Wl(this);
 	},
 	enumerable: !0,
 	configurable: !1
-} }, Kl = { $announcer: {
-	value: Gc,
+} }, ql = { $announcer: {
+	value: Kc,
 	writable: !1,
 	enumerable: !0,
 	configurable: !1
-} }, ql = {
+} }, Jl = {
 	$size: {
 		value: function(e = {
 			w: 0,
@@ -9790,7 +9790,7 @@ var kl = {
 		configurable: !1
 	},
 	[n.renderer]: {
-		value: () => cc,
+		value: () => lc,
 		writable: !1,
 		enumerable: !0,
 		configurable: !1
@@ -9806,14 +9806,14 @@ var kl = {
 		enumerable: !0,
 		configurable: !1
 	}
-}, Jl = [
+}, Yl = [
 	"keymap",
 	"debugLevel",
 	"inputThrottle",
 	"announcerOptions",
 	"enableMouse",
 	"mouseMoveThrottle"
-], Yl = [
+], Xl = [
 	"w",
 	"h",
 	"screenResolution",
@@ -9823,37 +9823,37 @@ var kl = {
 	"viewportMargin",
 	"maxFPS",
 	"fpsInterval"
-], Xl = [...Jl, ...Yl], Zl = { $settings: {
+], Zl = [...Yl, ...Xl], Ql = { $settings: {
 	value: {
 		get(e, t) {
 			return r.get(e, t);
 		},
 		set(e, t) {
-			Xl.indexOf(e) === -1 ? c.warn(`Setting "${e}" can not be changed at runtime`) : (r.set(e, t), Yl.indexOf(e) !== -1 && sc.updateSetting(e, t));
+			Zl.indexOf(e) === -1 ? c.warn(`Setting "${e}" can not be changed at runtime`) : (r.set(e, t), Xl.indexOf(e) !== -1 && cc.updateSetting(e, t));
 		}
 	},
 	writable: !1,
 	enumerable: !0,
 	configurable: !1
-} }, Ql = {
-	...Il,
-	...Gl,
+} }, $l = {
+	...Ll,
 	...Kl,
-	...Zl,
+	...ql,
+	...Ql,
 	$reactive: {
 		value: function(e) {
-			return nc(e, r.get("reactivityMode"), !0);
+			return rc(e, r.get("reactivityMode"), !0);
 		},
 		writable: !1,
 		enumerable: !0,
 		configurable: !1
 	}
-}, $l = Object.defineProperties({ [n.launched]: !1 }, {
-	...Nl,
-	...Fl,
-	...Ql,
-	...ql
-}), eu = (e) => {
+}, eu = Object.defineProperties({ [n.launched]: !1 }, {
+	...Pl,
+	...Il,
+	...$l,
+	...Jl
+}), tu = (e) => {
 	c.warn("Defining props as an Array has been deprecated and will stop working in future versions. Please use the new notation instead (an object with key values pairs).", e);
 	let t = {}, n = e.length;
 	for (let r = 0; r < n; r++) {
@@ -9865,8 +9865,8 @@ var kl = {
 		}
 	}
 	return t;
-}, tu = (e, t = {}) => {
-	Array.isArray(t) === !0 && (t = eu(t)), "ref" in t || (t.ref = void 0);
+}, nu = (e, t = {}) => {
+	Array.isArray(t) === !0 && (t = tu(t)), "ref" in t || (t.ref = void 0);
 	let r = Object.keys(t);
 	e[n.propKeys] = r;
 	for (let i = 0; i < r.length; i++) {
@@ -9880,10 +9880,10 @@ var kl = {
 			}
 		});
 	}
-}, nu = (e, t) => {
+}, ru = (e, t) => {
 	e[n.methodKeys] = [];
 	for (let r in t) e[n.propKeys] && e[n.propKeys].indexOf(r) > -1 ? c.error(`${r} already exists as a prop`) : (typeof t[r] != "function" && c.warn(`${r} is not a function`), e[n.methodKeys].push(r), e[r] = t[r]);
-}, ru = (e, t = () => {}) => {
+}, iu = (e, t = () => {}) => {
 	Object.defineProperty(e, n.stateKeys, {
 		value: [],
 		enumerable: !1,
@@ -9904,37 +9904,37 @@ var kl = {
 			}
 		});
 	}
-}, iu = (e, t) => {
+}, au = (e, t) => {
 	e[n.computedKeys] = [];
 	for (let r in t) e[n.stateKeys] && e[n.stateKeys].indexOf(r) > -1 ? c.error(`${r} already exists as a state variable`) : e[n.propKeys] && e[n.propKeys].indexOf(r) > -1 ? c.error(`${r} already exists as a prop`) : e[n.methodKeys] && e[n.methodKeys].indexOf(r) > -1 ? c.error(`${r} already exists as a method`) : (typeof t[r] != "function" && c.warn(`${r} is not a function`), e[n.computedKeys].push(r), Object.defineProperty(e, r, { get() {
-		let e = Us(t[r], this, r);
+		let e = Ws(t[r], this, r);
 		return Object.defineProperty(this, r, { get: e }), e();
 	} }));
-}, au = (e, t) => {
+}, ou = (e, t) => {
 	e[n.inputEvents] = [], Object.keys(t).forEach((r) => {
 		typeof t[r] != "function" && c.warn(`${t[r]} is not a function`), e[n.inputEvents][r] = t[r];
 	});
-}, ou = (e, t) => {
+}, su = (e, t) => {
 	let r = t;
-	Array.isArray(t) === !1 && (e[n.routerHooks] = t.hooks, r = t.routes, t.backNavigation !== void 0 && (qc.backNavigation = t.backNavigation !== !1)), e[n.routes] = [];
+	Array.isArray(t) === !1 && (e[n.routerHooks] = t.hooks, r = t.routes, t.backNavigation !== void 0 && (Jc.backNavigation = t.backNavigation !== !1)), e[n.routes] = [];
 	let i = r.length;
 	for (let t = 0; t < i; t++) e[n.routes][t] = r[t], e[n.routes][t].options = {
 		inHistory: !0,
 		...r[t].options
 	};
-}, su = (e, t) => {
+}, cu = (e, t) => {
 	e[n.watchKeys] = [], e[n.watchers] = {};
 	for (let r in t) typeof t[r] != "function" && console.warn(`${r} is not a function`), e[n.watchKeys].push(r), e[n.watchers][r] = function(e, n) {
 		t[r].call(this, e, n);
 	};
-}, cu = 0;
-function lu(e, t) {
-	e[n.identifier] = ++cu, Os(t.hooks, e[n.identifier]), tu(e, t.props), t.methods && nu(e, t.methods), ru(e, t.state), t.computed && iu(e, t.computed), t.watch && su(e, t.watch);
+}, lu = 0;
+function uu(e, t) {
+	e[n.identifier] = ++lu, ks(t.hooks, e[n.identifier]), nu(e, t.props), t.methods && ru(e, t.methods), iu(e, t.state), t.computed && au(e, t.computed), t.watch && cu(e, t.watch);
 	let r = t.router === void 0 ? t.routes : t.router;
-	return r !== void 0 && ou(e, r), t.input && au(e, t.input), e;
+	return r !== void 0 && su(e, r), t.input && ou(e, t.input), e;
 }
 // node_modules/@lightningjs/blits/src/components/Circle.js
-var uu = () => yu("Circle", {
+var du = () => bu("Circle", {
 	code: {
 		render: function(e, t, n, r, i, a, o) {
 			let s = [], c = [], l = [], u = [], d = [], f = [];
@@ -9970,7 +9970,7 @@ var uu = () => yu("Circle", {
 	computed: { radius() {
 		return this.size / 2;
 	} }
-}), du = () => yu("RouterView", {
+}), fu = () => bu("RouterView", {
 	code: {
 		render: function(e, t, n, r, i, a, o) {
 			let s = [], c = [], l = [], u = [], d = [], f = [];
@@ -9997,60 +9997,60 @@ var uu = () => yu("Circle", {
 		};
 	},
 	watch: { active(e, t) {
-		e === !0 && t === !1 && gl.navigate.apply(this);
+		e === !0 && t === !1 && _l.navigate.apply(this);
 	} },
 	hooks: {
 		async ready() {
-			dl(this);
+			fl(this);
 			let e = this[n.parent];
-			e && e[n.routerHooks] && e[n.routerHooks].init && await e[n.routerHooks].init.apply(e), this.hashchangeHandler = () => gl.navigate.apply(this), this.active === !0 && gl.navigate.apply(this);
+			e && e[n.routerHooks] && e[n.routerHooks].init && await e[n.routerHooks].init.apply(e), this.hashchangeHandler = () => _l.navigate.apply(this), this.active === !0 && _l.navigate.apply(this);
 			let t = q.viewport;
 			t !== void 0 && (this.hashchangeViewport = t, t.addEventListener("hashchange", this.hashchangeHandler));
 		},
 		destroy() {
-			fl(this), this.hashchangeViewport !== void 0 && (this.hashchangeViewport.removeEventListener("hashchange", this.hashchangeHandler, !1), this.hashchangeViewport = void 0);
+			pl(this), this.hashchangeViewport !== void 0 && (this.hashchangeViewport.removeEventListener("hashchange", this.hashchangeHandler, !1), this.hashchangeViewport = void 0);
 		},
 		focus() {
-			this.active && this.activeView && Sl.get() === this && this.activeView.$focus();
+			this.active && this.activeView && Cl.get() === this && this.activeView.$focus();
 		}
 	},
 	input: { back(e) {
 		let t = this[n.parent];
-		qc.backNavigation === !1 ? t && t.$input && t.$input(e) : gl.back.call(this) === !1 && t && t.$focus && t.$focus(e);
+		Jc.backNavigation === !1 ? t && t.$input && t.$input(e) : _l.back.call(this) === !1 && t && t.$focus && t.$focus(e);
 	} }
-}), fu = () => ({
-	Circle: uu(),
-	RouterView: du()
-}), pu = { log: {
+}), pu = () => ({
+	Circle: du(),
+	RouterView: fu()
+}), mu = { log: {
 	name: "log",
 	plugin() {
 		return s("App");
 	}
-} }, mu = (e, t = "", n = {}) => {
+} }, hu = (e, t = "", n = {}) => {
 	let r;
 	if (typeof t == "object" ? n = t : r = t, typeof e == "function") {
 		if (r === void 0 || r === "") throw Error("Error registering plugin: name is required for plugin");
-		pu[r] = {
+		mu[r] = {
 			plugin: e,
 			options: n
 		};
-	} else e.plugin && mu(e.plugin, r || e.name, n);
-}, hu, gu = !1, _u = (e) => {
+	} else e.plugin && hu(e.plugin, r || e.name, n);
+}, gu, _u = !1, vu = (e) => {
 	throw Error(`Parameter ${e} is required`);
-}, vu = /* @__PURE__ */ new WeakMap(), yu = (e = _u("name"), t = _u("config")) => {
+}, yu = /* @__PURE__ */ new WeakMap(), bu = (e = vu("name"), t = vu("config")) => {
 	let i, a = function(i, a, o, s) {
-		this.$componentId = Cs(e), this[n.effects] = [], this[n.effects] = [], this[n.lifecycle] = Object.assign(Object.create(ac), {
+		this.$componentId = ws(e), this[n.effects] = [], this[n.effects] = [], this[n.lifecycle] = Object.assign(Object.create(oc), {
 			component: this,
 			previous: null,
 			current: null
-		}), this[n.parent] = o, this[n.rootParent] = s, this[n.holder] = a, a !== void 0 && a.node !== void 0 && vu.set(a.node, this), this[n.id] = ws(), this[n.props] = nc(i.props || {}, r.get("reactivityMode")), this[n.timeouts] = [], this[n.intervals] = [], this[n.debounces] = /* @__PURE__ */ new Map(), this[n.originalState] = t.state && typeof t.state == "function" && t.state.apply(this) || {}, this[n.originalState].$hasFocus = !1, this[n.originalState].$isHovered = !1, this[n.state] = nc(this[n.originalState], r.get("reactivityMode")), this[n.lifecycle].state = "init";
-		let { elms: l, cleanup: u, skips: d } = t.code.render.apply(lc, [
+		}), this[n.parent] = o, this[n.rootParent] = s, this[n.holder] = a, a !== void 0 && a.node !== void 0 && yu.set(a.node, this), this[n.id] = Ts(), this[n.props] = rc(i.props || {}, r.get("reactivityMode")), this[n.timeouts] = [], this[n.intervals] = [], this[n.debounces] = /* @__PURE__ */ new Map(), this[n.originalState] = t.state && typeof t.state == "function" && t.state.apply(this) || {}, this[n.originalState].$hasFocus = !1, this[n.originalState].$isHovered = !1, this[n.state] = rc(this[n.originalState], r.get("reactivityMode")), this[n.lifecycle].state = "init";
+		let { elms: l, cleanup: u, skips: d } = t.code.render.apply(uc, [
 			a,
 			this,
 			t,
-			hu,
-			Js,
-			Qs,
+			gu,
+			Ys,
+			$s,
 			c
 		]) || {
 			elms: [],
@@ -10062,7 +10062,7 @@ var uu = () => yu("Circle", {
 			}, r = () => {
 				e.setInspectorMetadata({ "blits-renderState": "active" });
 			};
-			cc.on("idle", t), cc.on("active", r), this[n.rendererEventListeners].push({
+			lc.on("idle", t), lc.on("active", r), this[n.rendererEventListeners].push({
 				event: "idle",
 				cb: t
 			}), this[n.rendererEventListeners].push({
@@ -10071,19 +10071,19 @@ var uu = () => yu("Circle", {
 			});
 		}), t.hooks) {
 			if (t.hooks.frameTick) {
-				let e = (e, t) => Es("frameTick", this[n.identifier], this, [t]);
-				cc.on("frameTick", e), this[n.rendererEventListeners].push({
+				let e = (e, t) => Ds("frameTick", this[n.identifier], this, [t]);
+				lc.on("frameTick", e), this[n.rendererEventListeners].push({
 					event: "frameTick",
 					cb: e
 				});
 			}
 			if (t.hooks.idle) {
 				let e = () => {
-					Es("idle", this[n.identifier], this, [!0]);
+					Ds("idle", this[n.identifier], this, [!0]);
 				}, t = () => {
-					Es("idle", this[n.identifier], this, [!1]);
+					Ds("idle", this[n.identifier], this, [!1]);
 				};
-				cc.on("idle", e), cc.on("active", t), this[n.rendererEventListeners].push({
+				lc.on("idle", e), lc.on("active", t), this[n.rendererEventListeners].push({
 					event: "idle",
 					cb: e
 				}), this[n.rendererEventListeners].push({
@@ -10093,9 +10093,9 @@ var uu = () => yu("Circle", {
 			}
 			if (t.hooks.fpsUpdate) {
 				let e = (e, t) => {
-					Es("fpsUpdate", this[n.identifier], this, [t.fps, t.frameCount]);
+					Ds("fpsUpdate", this[n.identifier], this, [t.fps, t.frameCount]);
 				};
-				cc.on("fpsUpdate", e), this[n.rendererEventListeners].push({
+				lc.on("fpsUpdate", e), this[n.rendererEventListeners].push({
 					event: "fpsUpdate",
 					cb: e
 				});
@@ -10113,9 +10113,9 @@ var uu = () => yu("Circle", {
 		let f = t.code.effects;
 		for (let e = 0; e < f.length; e++) {
 			let r = () => {
-				f[e](this, this[n.children], t, hu, s, d, Js);
+				f[e](this, this[n.children], t, gu, s, d, Ys);
 			};
-			this[n.effects].push(r), Js(r);
+			this[n.effects].push(r), Ys(r);
 		}
 		if (this[n.watchers]) {
 			let e = Object.keys(this[n.watchers]), t = e.length;
@@ -10130,108 +10130,108 @@ var uu = () => yu("Circle", {
 					let r = t[i];
 					(o !== r || e === !0) && (this[n.watchers][a].apply(this, [r, o]), o = r);
 				};
-				this[n.effects].push(s), Js(s);
+				this[n.effects].push(s), Ys(s);
 			}
 		}
 		return this[n.lifecycle].state = "ready", this;
 	}, o = (r = {}, s, l, u) => {
-		if ($l[n.launched] === !1) {
-			let e = Object.defineProperties({}, Ql), t = Object.keys(pu), r = t.length, i = {};
+		if (eu[n.launched] === !1) {
+			let e = Object.defineProperties({}, $l), t = Object.keys(mu), r = t.length, i = {};
 			for (let n = 0; n < r; n++) {
 				let r = t[n], a = `$${r}`;
-				a in $l && c.warn(`"${r}" (this.${a}) already exists as a property or plugin on the Base Component. You may be overwriting built-in functionality. Proceed with care!`);
-				let o = pu[r];
+				a in eu && c.warn(`"${r}" (this.${a}) already exists as a property or plugin on the Base Component. You may be overwriting built-in functionality. Proceed with care!`);
+				let o = mu[r];
 				i[a] = {
-					value: Object.defineProperties(o.plugin.call(e, o.options), Ql),
+					value: Object.defineProperties(o.plugin.call(e, o.options), $l),
 					writable: !1,
 					enumerable: !0,
 					configurable: !0
 				};
 			}
-			Object.defineProperties($l, i);
-			for (let e in i) Object.defineProperties($l[e], i), delete $l[e][e];
-			hu = fu(), $l[n.launched] = !0;
+			Object.defineProperties(eu, i);
+			for (let e in i) Object.defineProperties(eu[e], i), delete eu[e][e];
+			gu = pu(), eu[n.launched] = !0;
 		}
-		return i === void 0 && (c.debug(`Setting up ${e} component`), i = lu(Object.create($l), t)), o.prepare !== void 0 && o.prepare(), a.call(Object.create(i), r, s, l, u);
+		return i === void 0 && (c.debug(`Setting up ${e} component`), i = uu(Object.create(eu), t)), o.prepare !== void 0 && o.prepare(), a.call(Object.create(i), r, s, l, u);
 	};
 	return t.code === void 0 && (o.prepare = () => {
-		c.debug(`Generating code for ${e} component`), t.code = os.call(t, _(t.template, e), gu), o.needsInteractive = o.needsInteractive || !!t.code.usesHoverState, o.prepare = void 0;
+		c.debug(`Generating code for ${e} component`), t.code = ss.call(t, _(t.template, e), _u), o.needsInteractive = o.needsInteractive || !!t.code.usesHoverState, o.prepare = void 0;
 	}), o[Symbol.for("config")] = t, o[Symbol.for("componentType")] = e, o[n.isComponent] = !0, o.needsInteractive = t.hooks && !!(t.hooks.hover || t.hooks.unhover) || t.input && (typeof t.input.enter == "function" || typeof t.input.any == "function") || !!(t.code && t.code.usesHoverState), o;
-}, bu = null, X = [], xu = {
+}, xu = null, Su = [], Cu = {
 	get() {
-		return bu;
+		return xu;
 	},
 	set(e) {
-		if (e === void 0 || e.eol === !0 || e === bu) return;
-		if (bu === null && (X = Sc([e])), bu !== null) {
-			if (X[X.length - 1] === e.$parent) X.push(e);
+		if (e === void 0 || e.eol === !0 || e === xu) return;
+		if (xu === null && (Su = Cc([e])), xu !== null) {
+			if (Su[Su.length - 1] === e.$parent) Su.push(e);
 			else {
-				let t = Sc([e]), r = X.length;
-				for (; r-- && !(t.indexOf(X[r]) > -1);) X[r].eol !== !0 && (X[r][n.lifecycle].state = "unhover");
-				X = t;
+				let t = Cc([e]), r = Su.length;
+				for (; r-- && !(t.indexOf(Su[r]) > -1);) Su[r].eol !== !0 && (Su[r][n.lifecycle].state = "unhover");
+				Su = t;
 			}
 		}
 		let t = 0;
-		for (; t < X.length - 1;) X[t].eol !== !0 && (X[t][n.lifecycle].state = "hover"), t++;
-		Su(e);
+		for (; t < Su.length - 1;) Su[t].eol !== !0 && (Su[t][n.lifecycle].state = "hover"), t++;
+		wu(e);
 	},
 	clear() {
-		if (bu !== null) {
-			for (let e = 0; e < X.length; e++) X[e].eol !== !0 && (X[e][n.lifecycle].state = "unhover");
-			bu = null, X = [];
+		if (xu !== null) {
+			for (let e = 0; e < Su.length; e++) Su[e].eol !== !0 && (Su[e][n.lifecycle].state = "unhover");
+			xu = null, Su = [];
 		}
 	}
-}, Su = (e) => {
-	c.info("\nHover chain:\n", X.map((e, t) => "	".repeat(t) + "↳ " + e.$componentId).join("\n")), bu = e, e[n.lifecycle].state = "hover";
+}, wu = (e) => {
+	c.info("\nHover chain:\n", Su.map((e, t) => "	".repeat(t) + "↳ " + e.$componentId).join("\n")), xu = e, e[n.lifecycle].state = "hover";
 };
 // node_modules/@lightningjs/blits/src/application.js
 r.onRuntimeSettingChange = (e, t) => {
-	e === "keymap" ? Nu() : e === "inputThrottle" ? Au = t : e === "mouseMoveThrottle" ? ju = t : e === "announcerOptions" && Cu && Cu.$announcer && t && typeof t == "object" ? Cu.$announcer.configure(t) : e === "enableMouse" && (Mu = t, wu !== null && Tu !== null && (t === !0 && Eu === !1 ? (wu.addEventListener("mousemove", Du), wu.addEventListener("click", Ou), Tu.addEventListener("resize", ku), Tu.addEventListener("scroll", ku), Eu = !0) : t === !1 && Eu === !0 && (wu.removeEventListener("mousemove", Du), wu.removeEventListener("click", Ou), Tu.removeEventListener("resize", ku), Tu.removeEventListener("scroll", ku), Eu = !1, xu.clear())));
+	e === "keymap" ? Fu() : e === "inputThrottle" ? Mu = t : e === "mouseMoveThrottle" ? Nu = t : e === "announcerOptions" && Tu && Tu.$announcer && t && typeof t == "object" ? Tu.$announcer.configure(t) : e === "enableMouse" && (Pu = t, Eu !== null && Du !== null && (t === !0 && Ou === !1 ? (Eu.addEventListener("mousemove", ku), Eu.addEventListener("click", Au), Du.addEventListener("resize", ju), Du.addEventListener("scroll", ju), Ou = !0) : t === !1 && Ou === !0 && (Eu.removeEventListener("mousemove", ku), Eu.removeEventListener("click", Au), Du.removeEventListener("resize", ju), Du.removeEventListener("scroll", ju), Ou = !1, Cu.clear())));
 };
-var Cu = null, wu = null, Tu = null, Eu = !1, Du = null, Ou = null, ku = null, Au = 0, ju = 100, Mu = !1, Nu = () => {
-	jl({
+var Tu = null, Eu = null, Du = null, Ou = !1, ku = null, Au = null, ju = null, Mu = 0, Nu = 100, Pu = !1, Fu = () => {
+	Ml({
 		...pn,
 		...r.get("keymap", {})
 	});
-}, Pu = {
-	Component: yu,
+}, Iu = {
+	Component: bu,
 	Application: (e) => {
 		e.hooks = e.hooks || {};
 		let t, i, a, o, s, c, l, u, d = 0, f = null;
 		return e.hooks[n.destroy] = function() {
-			clearTimeout(u), Sl.hold = !1, typeof c == "function" && (c(), c = void 0), typeof l == "function" && (l(), l = void 0, xu.clear());
+			clearTimeout(u), Cl.hold = !1, typeof c == "function" && (c(), c = void 0), typeof l == "function" && (l(), l = void 0, Cu.clear());
 		}, e.hooks[n.init] = function() {
-			Cu = this, this.$announcer.toggle(r.get("announcer", !1));
+			Tu = this, this.$announcer.toggle(r.get("announcer", !1));
 			let e = r.get("announcerOptions", null);
-			e && typeof e == "object" && this.$announcer.configure(e), Nu(), Au = r.get("inputThrottle", 0), ju = r.get("mouseMoveThrottle", 100), Mu = r.get("enableMouse", !1);
+			e && typeof e == "object" && this.$announcer.configure(e), Fu(), Mu = r.get("inputThrottle", 0), Nu = r.get("mouseMoveThrottle", 100), Pu = r.get("enableMouse", !1);
 			let { createKeyboardEvent: p, input: m, isKeyboardEvent: h, now: g = Date.now, viewport: _ } = q;
-			wu = m, Tu = _, t = async (e) => {
-				let t = g(), r = Al[e.keyCode] || e.keyCode, i = f === r;
-				if (f = r, Au === 0 || e[n.internalEvent] === !0 || i === !1) return await v.call(this, e, r);
-				t - d < Au || (d = t, await v.call(this, e, r));
+			Eu = m, Du = _, t = async (e) => {
+				let t = g(), r = jl[e.keyCode] || e.keyCode, i = f === r;
+				if (f = r, Mu === 0 || e[n.internalEvent] === !0 || i === !1) return await v.call(this, e, r);
+				t - d < Mu || (d = t, await v.call(this, e, r));
 			};
 			let v = async function(e, t) {
-				this[n.inputEvents] !== void 0 && this[n.inputEvents].intercept !== void 0 && (e = await this[n.inputEvents].intercept.call(this, e), h && h(e) === !1) || (Sl.input(t, e), Mu === !0 && (xu.clear(), b = void 0), clearTimeout(u), u = setTimeout(() => {
-					Sl.hold = !0;
+				this[n.inputEvents] !== void 0 && this[n.inputEvents].intercept !== void 0 && (e = await this[n.inputEvents].intercept.call(this, e), h && h(e) === !1) || (Cl.input(t, e), Pu === !0 && (Cu.clear(), b = void 0), clearTimeout(u), u = setTimeout(() => {
+					Cl.hold = !0;
 				}, r.get("holdTimeout", 50)));
 			};
 			i = (e) => {
-				clearTimeout(u), Sl.hold = !1;
-				let t = bl.get(e.keyCode);
-				t !== void 0 && (bl.delete(e.keyCode), t.component.eol !== !0 && typeof t.callback == "function" && t.callback());
+				clearTimeout(u), Cl.hold = !1;
+				let t = xl.get(e.keyCode);
+				t !== void 0 && (xl.delete(e.keyCode), t.component.eol !== !0 && typeof t.callback == "function" && t.callback());
 			};
 			let y = 0, b, x, S = null;
 			s = () => {
-				cc.canvas !== void 0 && (S = cc.canvas.getBoundingClientRect());
+				lc.canvas !== void 0 && (S = lc.canvas.getBoundingClientRect());
 			}, a = (e) => {
-				if (e.timeStamp - y < ju || (y = e.timeStamp, this.$emit("mouse::move", e), S === null && cc.canvas != null && s(), S === null)) return;
-				let t = cc.stage;
+				if (e.timeStamp - y < Nu || (y = e.timeStamp, this.$emit("mouse::move", e), S === null && lc.canvas != null && s(), S === null)) return;
+				let t = lc.stage;
 				if (t == null) return;
 				let n = e.clientX - S.left, r = e.clientY - S.top, i = t.getNodeFromPosition({
 					x: n,
 					y: r
 				});
-				i === null ? (x = void 0, b = null, xu.clear()) : i !== b && (b = i, x = vu.get(b), x === void 0 ? xu.clear() : xu.set(x));
+				i === null ? (x = void 0, b = null, Cu.clear()) : i !== b && (b = i, x = yu.get(b), x === void 0 ? Cu.clear() : Cu.set(x));
 			}, o = () => {
 				if (x === void 0 || x.eol === !0 || p === void 0) return;
 				let e = p("keydown", {
@@ -10245,14 +10245,14 @@ var Cu = null, wu = null, Tu = null, Eu = !1, Du = null, Ou = null, ku = null, A
 				x.$focus(), x.$input(e);
 			}, m !== void 0 && (m.addEventListener("keydown", t), m.addEventListener("keyup", i), c = () => {
 				m.removeEventListener("keydown", t), m.removeEventListener("keyup", i);
-			}), Du = a, Ou = o, ku = s, Mu === !0 && m !== void 0 && _ !== void 0 && (s(), m.addEventListener("mousemove", a), m.addEventListener("click", o), _.addEventListener("resize", s), _.addEventListener("scroll", s), Eu = !0, l = () => {
+			}), ku = a, Au = o, ju = s, Pu === !0 && m !== void 0 && _ !== void 0 && (s(), m.addEventListener("mousemove", a), m.addEventListener("click", o), _.addEventListener("resize", s), _.addEventListener("scroll", s), Ou = !0, l = () => {
 				m.removeEventListener("mousemove", a), m.removeEventListener("click", o), _.removeEventListener("resize", s), _.removeEventListener("scroll", s);
-			}), Promise.resolve().then(() => Sl.set(this));
-		}, yu("App", e);
+			}), Promise.resolve().then(() => Cl.set(this));
+		}, bu("App", e);
 	},
-	Launch: uc,
-	Plugin: mu
-}, Fu = Pu.Component("Poster", {
+	Launch: dc,
+	Plugin: hu
+}, Lu = Iu.Component("Poster", {
 	code: {
 		render: function(e, t, n, r, i, a, o) {
 			let s = [], c = [], l = [], u = [], d = [], f = [];
@@ -10261,16 +10261,16 @@ var Cu = null, wu = null, Tu = null, Eu = !1, Du = null, Ou = null, ku = null, A
 				duration: 260,
 				easing: "cubic-bezier(.2,.8,.2,1)"
 			} }, c[0].y = 0, s[0].populate(c[0]), e = s[0], c[1] = {}, s[1] = this.element({ parent: e || "root" }, t), c[1].w = { transition: {
-				value: t.open ? 587 : 220,
+				value: t.big ? 587 : 220,
 				duration: 320,
 				easing: "cubic-bezier(.2,.8,.2,1)"
 			} }, c[1].h = 330, c[1].rounded = 16, c[1].color = "0x1c1c24ff", s[1].populate(c[1]), e = s[1], c[2] = {}, s[2] = this.element({ parent: e || "root" }, t), c[2].w = 220, c[2].h = 330, c[2].src = t.item.poster, c[2].rounded = 16, c[2].alpha = { transition: {
-				value: +!t.open,
+				value: +!t.big,
 				duration: 220
-			} }, s[2].populate(c[2]), e = s[1], c[3] = {}, s[3] = this.element({ parent: e || "root" }, t), c[3].show = !!t.open, c[3].w = 587, c[3].h = 330, c[3].src = t.wide, c[3].rounded = 16, c[3].alpha = { transition: {
-				value: t.open && t.wide ? 1 : 0,
+			} }, s[2].populate(c[2]), e = s[1], c[3] = {}, s[3] = this.element({ parent: e || "root" }, t), c[3].show = !!(t.big && t.under), c[3].w = 587, c[3].h = 330, c[3].src = t.under, c[3].rounded = 16, s[3].populate(c[3]), e = s[1], c[4] = {}, s[4] = this.element({ parent: e || "root" }, t), c[4].show = !!t.big, c[4].w = 587, c[4].h = 330, c[4].src = t.pic, c[4].rounded = 16, c[4].alpha = { transition: {
+				value: +!!t.pic,
 				duration: 320
-			} }, s[3].populate(c[3]), e = s[1], c[4] = {}, s[4] = this.element({ parent: e || "root" }, t), c[4].show = !!t.open, c[4].w = 587, c[4].h = 150, c[4].y = 180, c[4].rounded = 16, c[4].color = "{top: '0x00000000', bottom: '0x000000c0'}", s[4].populate(c[4]), e = s[1], c[5] = {}, s[5] = this.element({ parent: e || "root" }, t), c[5].show = !!(t.open && t.logo), c[5].x = 20, c[5].y = 310 - t.logoH, c[5].w = t.logoW, c[5].h = t.logoH, c[5].src = t.logo, c[5]["@loaded"] = t.logoLoaded && t.logoLoaded.bind(t), s[5].populate(c[5]), e = s[1], c[6] = {}, s[6] = this.element({ parent: e || "root" }, t), c[6].show = !(!t.open || t.logo), c[6].content = t.item.title, c[6].size = 36, c[6].x = 20, c[6].y = 262, c[6].maxwidth = 540, c[6].font = "lumio", c[6].color = "0xffffffff", c[6].__textnode = !0, s[6].populate(c[6]), e = s[1], c[7] = {}, s[7] = this.element({ parent: e || "root" }, t), c[7].show = t.item.progress > 0, c[7].x = 14, c[7].y = 314, c[7].w = 192, c[7].h = 6, c[7].rounded = 3, c[7].color = "0xffffff55", c[7].alpha = +!t.open, s[7].populate(c[7]), e = s[1], c[8] = {}, s[8] = this.element({ parent: e || "root" }, t), c[8].show = t.item.progress > 0, c[8].x = 14, c[8].y = 314, c[8].w = Math.round(192 * t.item.progress), c[8].h = 6, c[8].rounded = 3, c[8].color = "0xffffffff", c[8].alpha = +!t.open, s[8].populate(c[8]), e = s[1], c[9] = {}, s[9] = this.element({ parent: e || "root" }, t), c[9].show = !(!t.item.imdb && !t.item.rt || t.open), c[9].x = 10, c[9].y = 10, c[9].w = t.item.imdb && t.item.rt ? 162 : 84, c[9].h = 30, c[9].rounded = 9, c[9].color = "0x000000b8", s[9].populate(c[9]), e = s[9], c[10] = {}, s[10] = this.element({ parent: e || "root" }, t), c[10].show = !!t.item.imdb, c[10].x = 5, c[10].y = 5, c[10].w = 40, c[10].h = 20, c[10].rounded = 5, c[10].color = "0xf5c518ff", s[10].populate(c[10]), e = s[9], c[11] = {}, s[11] = this.element({ parent: e || "root" }, t), c[11].show = !!t.item.imdb, c[11].content = "IMDb", c[11].x = 9, c[11].y = 7, c[11].size = 13, c[11].font = "lumio", c[11].color = "0x000000ff", c[11].__textnode = !0, s[11].populate(c[11]), e = s[9], c[12] = {}, s[12] = this.element({ parent: e || "root" }, t), c[12].show = !!t.item.imdb, c[12].content = t.item.imdb, c[12].x = 50, c[12].y = 4, c[12].size = 19, c[12].font = "lumio", c[12].color = "0xffffffff", c[12].__textnode = !0, s[12].populate(c[12]), e = s[9], c[13] = {}, s[13] = this.element({ parent: e || "root" }, t), c[13].show = !!t.item.rt, c[13].x = t.item.imdb ? 92 : 8, c[13].y = 8, c[13].w = 14, c[13].h = 14, c[13].rounded = 7, c[13].color = t.item.rtFresh ? "0xfa320aff" : "0x3bb54aff", s[13].populate(c[13]), e = s[9], c[14] = {}, s[14] = this.element({ parent: e || "root" }, t), c[14].show = !!t.item.rt, c[14].content = t.item.rt, c[14].x = t.item.imdb ? 110 : 26, c[14].y = 4, c[14].size = 19, c[14].font = "lumio", c[14].color = "0xffffffff", c[14].__textnode = !0, s[14].populate(c[14]), e = s[1], c[15] = {}, s[15] = this.element({ parent: e || "root" }, t), c[15].show = !!t.focused, c[15].w = t.open ? 587 : 220, c[15].h = 330, c[15].rounded = 16, c[15].color = "0x00000001", c[15].border = "{w: 5, color: '0xffffffff'}", s[15].populate(c[15]), e = s[0], c[16] = {}, s[16] = this.element({ parent: e || "root" }, t), c[16].show = !!t.item.rank, c[16].content = t.item.rank, c[16].x = (t.item.rank || "").length > 1 ? -140 : -118, c[16].y = 130, c[16].size = (t.item.rank || "").length > 1 ? 150 : 210, c[16].font = "lumio", c[16].color = t.item.rankColor || "0xe50914ff", c[16].alpha = .55, c[16].__textnode = !0, s[16].populate(c[16]), e = s[0], c[17] = {}, s[17] = this.element({ parent: e || "root" }, t), c[17].show = !!t.item.rank, c[17].content = t.item.rank, c[17].x = (t.item.rank || "").length > 1 ? -146 : -124, c[17].y = 124, c[17].size = (t.item.rank || "").length > 1 ? 150 : 210, c[17].font = "lumio", c[17].color = "0xffffffd0", c[17].__textnode = !0, s[17].populate(c[17]), e = s[0], c[18] = {}, s[18] = this.element({ parent: e || "root" }, t), c[18].content = t.item.title, c[18].size = 25, c[18].y = 346, c[18].maxwidth = t.open ? 560 : 220, c[18].maxlines = 1, c[18].color = t.focused ? "0xffffffff" : "0xdcdce6ff", c[18].font = "lumio", c[18].__textnode = !0, s[18].populate(c[18]), e = s[0], c[19] = {}, s[19] = this.element({ parent: e || "root" }, t), c[19].content = t.item.year, c[19].size = 21, c[19].y = 380, c[19].color = "0xb4b4c4ff", c[19].font = "lumio", c[19].__textnode = !0, s[19].populate(c[19]), {
+			} }, c[4]["@loaded"] = t.picLoaded && t.picLoaded.bind(t), s[4].populate(c[4]), e = s[1], c[5] = {}, s[5] = this.element({ parent: e || "root" }, t), c[5].show = !!t.big, c[5].w = 587, c[5].h = 150, c[5].y = 180, c[5].rounded = 16, c[5].color = "{top: '0x00000000', bottom: '0x000000c0'}", s[5].populate(c[5]), e = s[1], c[6] = {}, s[6] = this.element({ parent: e || "root" }, t), c[6].show = !!(t.open && t.logo), c[6].x = 20, c[6].y = 310 - t.logoH, c[6].w = t.logoW, c[6].h = t.logoH, c[6].src = t.logo, c[6]["@loaded"] = t.logoLoaded && t.logoLoaded.bind(t), s[6].populate(c[6]), e = s[1], c[7] = {}, s[7] = this.element({ parent: e || "root" }, t), c[7].show = !(!t.big || t.open && t.logo), c[7].content = t.item.title, c[7].size = 36, c[7].x = 20, c[7].y = 262, c[7].maxwidth = 540, c[7].maxlines = 1, c[7].font = "lumio", c[7].color = "0xffffffff", c[7].__textnode = !0, s[7].populate(c[7]), e = s[1], c[8] = {}, s[8] = this.element({ parent: e || "root" }, t), c[8].show = t.item.progress > 0, c[8].x = 14, c[8].y = 314, c[8].w = 192, c[8].h = 6, c[8].rounded = 3, c[8].color = "0xffffff55", c[8].alpha = +!t.big, s[8].populate(c[8]), e = s[1], c[9] = {}, s[9] = this.element({ parent: e || "root" }, t), c[9].show = t.item.progress > 0, c[9].x = 14, c[9].y = 314, c[9].w = Math.round(192 * t.item.progress), c[9].h = 6, c[9].rounded = 3, c[9].color = "0xffffffff", c[9].alpha = +!t.big, s[9].populate(c[9]), e = s[1], c[10] = {}, s[10] = this.element({ parent: e || "root" }, t), c[10].show = !(!t.item.imdb && !t.item.rt || t.big), c[10].x = 10, c[10].y = 10, c[10].w = t.item.imdb && t.item.rt ? 162 : 84, c[10].h = 30, c[10].rounded = 9, c[10].color = "0x000000b8", s[10].populate(c[10]), e = s[10], c[11] = {}, s[11] = this.element({ parent: e || "root" }, t), c[11].show = !!t.item.imdb, c[11].x = 5, c[11].y = 5, c[11].w = 40, c[11].h = 20, c[11].rounded = 5, c[11].color = "0xf5c518ff", s[11].populate(c[11]), e = s[10], c[12] = {}, s[12] = this.element({ parent: e || "root" }, t), c[12].show = !!t.item.imdb, c[12].content = "IMDb", c[12].x = 9, c[12].y = 7, c[12].size = 13, c[12].font = "lumio", c[12].color = "0x000000ff", c[12].__textnode = !0, s[12].populate(c[12]), e = s[10], c[13] = {}, s[13] = this.element({ parent: e || "root" }, t), c[13].show = !!t.item.imdb, c[13].content = t.item.imdb, c[13].x = 50, c[13].y = 4, c[13].size = 19, c[13].font = "lumio", c[13].color = "0xffffffff", c[13].__textnode = !0, s[13].populate(c[13]), e = s[10], c[14] = {}, s[14] = this.element({ parent: e || "root" }, t), c[14].show = !!t.item.rt, c[14].x = t.item.imdb ? 92 : 8, c[14].y = 8, c[14].w = 14, c[14].h = 14, c[14].rounded = 7, c[14].color = t.item.rtFresh ? "0xfa320aff" : "0x3bb54aff", s[14].populate(c[14]), e = s[10], c[15] = {}, s[15] = this.element({ parent: e || "root" }, t), c[15].show = !!t.item.rt, c[15].content = t.item.rt, c[15].x = t.item.imdb ? 110 : 26, c[15].y = 4, c[15].size = 19, c[15].font = "lumio", c[15].color = "0xffffffff", c[15].__textnode = !0, s[15].populate(c[15]), e = s[1], c[16] = {}, s[16] = this.element({ parent: e || "root" }, t), c[16].show = !!t.focused, c[16].w = t.big ? 587 : 220, c[16].h = 330, c[16].rounded = 16, c[16].color = "0x00000001", c[16].border = "{w: 5, color: '0xffffffff'}", s[16].populate(c[16]), e = s[0], c[17] = {}, s[17] = this.element({ parent: e || "root" }, t), c[17].show = !!t.item.rank, c[17].content = t.item.rank, c[17].x = (t.item.rank || "").length > 1 ? -140 : -118, c[17].y = 130, c[17].size = (t.item.rank || "").length > 1 ? 150 : 210, c[17].font = "lumio", c[17].color = t.item.rankColor || "0xe50914ff", c[17].alpha = .55, c[17].__textnode = !0, s[17].populate(c[17]), e = s[0], c[18] = {}, s[18] = this.element({ parent: e || "root" }, t), c[18].show = !!t.item.rank, c[18].content = t.item.rank, c[18].x = (t.item.rank || "").length > 1 ? -146 : -124, c[18].y = 124, c[18].size = (t.item.rank || "").length > 1 ? 150 : 210, c[18].font = "lumio", c[18].color = "0xffffffd0", c[18].__textnode = !0, s[18].populate(c[18]), e = s[0], c[19] = {}, s[19] = this.element({ parent: e || "root" }, t), c[19].alpha = t.open && t.bare ? 0 : 1, c[19].content = t.item.title, c[19].size = t.big && !t.bare ? 30 : 25, c[19].y = 346, c[19].maxwidth = t.big ? 560 : 220, c[19].maxlines = 1, c[19].color = t.focused ? "0xffffffff" : "0xdcdce6ff", c[19].font = "lumio", c[19].__textnode = !0, s[19].populate(c[19]), e = s[0], c[20] = {}, s[20] = this.element({ parent: e || "root" }, t), c[20].alpha = +!t.big, c[20].content = t.item.year, c[20].size = 21, c[20].y = 380, c[20].color = "0xb4b4c4ff", c[20].font = "lumio", c[20].__textnode = !0, s[20].populate(c[20]), {
 				elms: s,
 				cleanup: () => {
 					e = null, t = null, f.length = 0, s.length = 0, r.length = 0, c.length = 0, l.length = 0, u.length = 0, d.length = 0;
@@ -10288,7 +10288,7 @@ var Cu = null, wu = null, Tu = null, Eu = !1, Du = null, Ou = null, ku = null, A
 			},
 			function(e, t, n, r, i, a, o) {
 				t[1].set("w", { transition: {
-					value: e.open ? 587 : 220,
+					value: e.big ? 587 : 220,
 					duration: 320,
 					easing: "cubic-bezier(.2,.8,.2,1)"
 				} });
@@ -10298,69 +10298,72 @@ var Cu = null, wu = null, Tu = null, Eu = !1, Du = null, Ou = null, ku = null, A
 			},
 			function(e, t, n, r, i, a, o) {
 				t[2].set("alpha", { transition: {
-					value: +!e.open,
+					value: +!e.big,
 					duration: 220
 				} });
 			},
 			function(e, t, n, r, i, a, o) {
-				t[3].set("show", !!e.open);
+				t[3].set("show", !!(e.big && e.under));
 			},
 			function(e, t, n, r, i, a, o) {
-				t[3].set("src", e.wide);
+				t[3].set("src", e.under);
 			},
 			function(e, t, n, r, i, a, o) {
-				t[3].set("alpha", { transition: {
-					value: e.open && e.wide ? 1 : 0,
+				t[4].set("show", !!e.big);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[4].set("src", e.pic);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[4].set("alpha", { transition: {
+					value: +!!e.pic,
 					duration: 320
 				} });
 			},
 			function(e, t, n, r, i, a, o) {
-				t[4].set("show", !!e.open);
+				t[5].set("show", !!e.big);
 			},
 			function(e, t, n, r, i, a, o) {
-				t[5].set("show", !!(e.open && e.logo));
+				t[6].set("show", !!(e.open && e.logo));
 			},
 			function(e, t, n, r, i, a, o) {
-				t[5].set("y", 310 - e.logoH);
+				t[6].set("y", 310 - e.logoH);
 			},
 			function(e, t, n, r, i, a, o) {
-				t[5].set("w", e.logoW);
+				t[6].set("w", e.logoW);
 			},
 			function(e, t, n, r, i, a, o) {
-				t[5].set("h", e.logoH);
+				t[6].set("h", e.logoH);
 			},
 			function(e, t, n, r, i, a, o) {
-				t[5].set("src", e.logo);
+				t[6].set("src", e.logo);
 			},
 			function(e, t, n, r, i, a, o) {
-				t[6].set("show", !(!e.open || e.logo));
+				t[7].set("show", !(!e.big || e.open && e.logo));
 			},
 			function(e, t, n, r, i, a, o) {
-				t[6].set("content", e.item.title);
-			},
-			function(e, t, n, r, i, a, o) {
-				t[7].set("show", e.item.progress > 0);
-			},
-			function(e, t, n, r, i, a, o) {
-				t[7].set("alpha", +!e.open);
+				t[7].set("content", e.item.title);
 			},
 			function(e, t, n, r, i, a, o) {
 				t[8].set("show", e.item.progress > 0);
 			},
 			function(e, t, n, r, i, a, o) {
-				t[8].set("w", Math.round(192 * e.item.progress));
+				t[8].set("alpha", +!e.big);
 			},
 			function(e, t, n, r, i, a, o) {
-				t[8].set("alpha", +!e.open);
+				t[9].set("show", e.item.progress > 0);
 			},
 			function(e, t, n, r, i, a, o) {
-				t[9].set("show", !(!e.item.imdb && !e.item.rt || e.open));
+				t[9].set("w", Math.round(192 * e.item.progress));
 			},
 			function(e, t, n, r, i, a, o) {
-				t[9].set("w", e.item.imdb && e.item.rt ? 162 : 84);
+				t[9].set("alpha", +!e.big);
 			},
 			function(e, t, n, r, i, a, o) {
-				t[10].set("show", !!e.item.imdb);
+				t[10].set("show", !(!e.item.imdb && !e.item.rt || e.big));
+			},
+			function(e, t, n, r, i, a, o) {
+				t[10].set("w", e.item.imdb && e.item.rt ? 162 : 84);
 			},
 			function(e, t, n, r, i, a, o) {
 				t[11].set("show", !!e.item.imdb);
@@ -10369,46 +10372,34 @@ var Cu = null, wu = null, Tu = null, Eu = !1, Du = null, Ou = null, ku = null, A
 				t[12].set("show", !!e.item.imdb);
 			},
 			function(e, t, n, r, i, a, o) {
-				t[12].set("content", e.item.imdb);
+				t[13].set("show", !!e.item.imdb);
 			},
 			function(e, t, n, r, i, a, o) {
-				t[13].set("show", !!e.item.rt);
-			},
-			function(e, t, n, r, i, a, o) {
-				t[13].set("x", e.item.imdb ? 92 : 8);
-			},
-			function(e, t, n, r, i, a, o) {
-				t[13].set("color", e.item.rtFresh ? "0xfa320aff" : "0x3bb54aff");
+				t[13].set("content", e.item.imdb);
 			},
 			function(e, t, n, r, i, a, o) {
 				t[14].set("show", !!e.item.rt);
 			},
 			function(e, t, n, r, i, a, o) {
-				t[14].set("content", e.item.rt);
+				t[14].set("x", e.item.imdb ? 92 : 8);
 			},
 			function(e, t, n, r, i, a, o) {
-				t[14].set("x", e.item.imdb ? 110 : 26);
+				t[14].set("color", e.item.rtFresh ? "0xfa320aff" : "0x3bb54aff");
 			},
 			function(e, t, n, r, i, a, o) {
-				t[15].set("show", !!e.focused);
+				t[15].set("show", !!e.item.rt);
 			},
 			function(e, t, n, r, i, a, o) {
-				t[15].set("w", e.open ? 587 : 220);
+				t[15].set("content", e.item.rt);
 			},
 			function(e, t, n, r, i, a, o) {
-				t[16].set("show", !!e.item.rank);
+				t[15].set("x", e.item.imdb ? 110 : 26);
 			},
 			function(e, t, n, r, i, a, o) {
-				t[16].set("content", e.item.rank);
+				t[16].set("show", !!e.focused);
 			},
 			function(e, t, n, r, i, a, o) {
-				t[16].set("x", (e.item.rank || "").length > 1 ? -140 : -118);
-			},
-			function(e, t, n, r, i, a, o) {
-				t[16].set("size", (e.item.rank || "").length > 1 ? 150 : 210);
-			},
-			function(e, t, n, r, i, a, o) {
-				t[16].set("color", e.item.rankColor || "0xe50914ff");
+				t[16].set("w", e.big ? 587 : 220);
 			},
 			function(e, t, n, r, i, a, o) {
 				t[17].set("show", !!e.item.rank);
@@ -10417,22 +10408,46 @@ var Cu = null, wu = null, Tu = null, Eu = !1, Du = null, Ou = null, ku = null, A
 				t[17].set("content", e.item.rank);
 			},
 			function(e, t, n, r, i, a, o) {
-				t[17].set("x", (e.item.rank || "").length > 1 ? -146 : -124);
+				t[17].set("x", (e.item.rank || "").length > 1 ? -140 : -118);
 			},
 			function(e, t, n, r, i, a, o) {
 				t[17].set("size", (e.item.rank || "").length > 1 ? 150 : 210);
 			},
 			function(e, t, n, r, i, a, o) {
-				t[18].set("content", e.item.title);
+				t[17].set("color", e.item.rankColor || "0xe50914ff");
 			},
 			function(e, t, n, r, i, a, o) {
-				t[18].set("maxwidth", e.open ? 560 : 220);
+				t[18].set("show", !!e.item.rank);
 			},
 			function(e, t, n, r, i, a, o) {
-				t[18].set("color", e.focused ? "0xffffffff" : "0xdcdce6ff");
+				t[18].set("content", e.item.rank);
 			},
 			function(e, t, n, r, i, a, o) {
-				t[19].set("content", e.item.year);
+				t[18].set("x", (e.item.rank || "").length > 1 ? -146 : -124);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[18].set("size", (e.item.rank || "").length > 1 ? 150 : 210);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[19].set("alpha", e.open && e.bare ? 0 : 1);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[19].set("content", e.item.title);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[19].set("size", e.big && !e.bare ? 30 : 25);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[19].set("maxwidth", e.big ? 560 : 220);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[19].set("color", e.focused ? "0xffffffff" : "0xdcdce6ff");
+			},
+			function(e, t, n, r, i, a, o) {
+				t[20].set("alpha", +!e.big);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[20].set("content", e.item.year);
 			}
 		],
 		context: {},
@@ -10444,21 +10459,1143 @@ var Cu = null, wu = null, Tu = null, Eu = !1, Du = null, Ou = null, ku = null, A
 		"focused",
 		"open",
 		"wide",
-		"logo"
+		"logo",
+		"bare",
+		"info",
+		"frame"
 	],
 	state() {
 		return {
 			logoW: 320,
-			logoH: 90
+			logoH: 90,
+			under: ""
 		};
 	},
-	methods: { logoLoaded(e) {
-		if (!e || !e.w || !e.h) return;
-		let t = Math.min(350 / e.w, 90 / e.h);
-		this.logoW = Math.round(e.w * t), this.logoH = Math.round(e.h * t);
-	} }
-}), Iu = 244, Lu = Pu.Component("Row", {
-	components: { Poster: Fu },
+	computed: {
+		big() {
+			return this.open, this.frame, !!(this.open || this.frame);
+		},
+		pic() {
+			this.wide, this.item && this.item.still, this.frame, this.open;
+			let e = this.wide, t = this.item.still, n = this.frame;
+			return (this.open || n) && (e || n && t) || "";
+		}
+	},
+	methods: {
+		picLoaded() {
+			this.frame && (this.under = this.pic);
+		},
+		logoLoaded(e) {
+			if (!e || !e.w || !e.h) return;
+			let t = Math.min(350 / e.w, 90 / e.h);
+			this.logoW = Math.round(e.w * t), this.logoH = Math.round(e.h * t);
+		}
+	}
+}), Ru = (e) => {
+	try {
+		return (0, eval)(e);
+	} catch {
+		return;
+	}
+}, Y = new Proxy({}, { get: (e, t) => Ru(String(t)) }), zu = [
+	["home", "home"],
+	["livetv", "livetv"],
+	["soccer", "soccer"],
+	["search", "search"],
+	["library", "library"],
+	["settings", null]
+];
+function Bu(e) {
+	e === "home" || e === "livetv" || (window.LumioFast && window.LumioFast.hide(), window.LumioTV && window.LumioTV.focusTab && window.LumioTV.focusTab(e)), location.hash = "#/" + e;
+}
+var X = (e) => {
+	let t = Y.T;
+	return typeof t == "function" ? t(e) : e;
+};
+function Vu() {
+	let e = getComputedStyle(document.documentElement);
+	return {
+		bg: (e.getPropertyValue("--bg") || "#0B0B10").trim() || "#0B0B10",
+		accent: (e.getPropertyValue("--accent") || "#E11D48").trim() || "#E11D48"
+	};
+}
+var Hu = () => Y.IMG || "https://image.tmdb.org/t/p/", Uu = (e) => e.poster_path ? Hu() + "w342" + e.poster_path : "", Wu = (e, t = "w1280") => e.backdrop_path ? Hu() + t + e.backdrop_path : "", Gu = (e) => Y.titleOf ? Y.titleOf(e) : e.title || e.name || "", Ku = (e) => String(e.release_date || e.first_air_date || "").slice(0, 4), qu = (e) => {
+	try {
+		return Y.metaLine ? Y.metaLine(e) : Ku(e);
+	} catch {
+		return Ku(e);
+	}
+}, Ju = (e, t) => t ? (e % t + t) % t : 0;
+function Yu(e, t, n) {
+	let r = e.media_type || t;
+	return {
+		k: r + "-" + e.id,
+		type: r,
+		id: e.id,
+		title: Gu(e),
+		year: Ku(e),
+		meta: qu(Object.assign({ media_type: r }, e)),
+		vote: e.vote_average ? e.vote_average.toFixed(1) : "",
+		overview: e.overview || "",
+		poster: Uu(e),
+		backdrop: Wu(e),
+		still: Wu(e, "w780"),
+		raw: e,
+		progress: n || 0
+	};
+}
+async function Xu() {
+	let e = Y.api, [t, n, r, i, a, o, s] = await Promise.all([
+		e.trending(),
+		e.list("movie", "popular"),
+		e.list("tv", "popular"),
+		e.list("movie", "now_playing"),
+		e.list("tv", "on_the_air"),
+		e.list("movie", "top_rated"),
+		e.list("tv", "top_rated")
+	]);
+	return {
+		hero: t.filter((e) => e.backdrop_path).slice(0, 8).map((e) => {
+			let t = Yu(e);
+			return t.big = Y.heroSrc ? Y.heroSrc(e, !0) : Wu(e, "original"), t;
+		}),
+		rows: [
+			["Continue Watching", (Y.LIB || []).filter(Y.isContinue || (() => !1)).map((e) => Yu({
+				id: e.id,
+				media_type: e.type,
+				title: e.title,
+				poster_path: e.poster
+			}, e.type, Y.progressOf ? Y.progressOf(e) : 0))],
+			["Trending This Week", t.map((e) => Yu(e))],
+			["Popular Movies", n.map((e) => Yu(e, "movie"))],
+			["Popular Shows", r.map((e) => Yu(e, "tv"))],
+			["In Theaters", i.map((e) => Yu(e, "movie"))],
+			["Airing Now", a.map((e) => Yu(e, "tv"))],
+			["Top Rated Movies", o.map((e) => Yu(e, "movie"))],
+			["Top Rated Shows", s.map((e) => Yu(e, "tv"))]
+		].filter(([, e]) => e.length).map(([e, t]) => ({
+			title: X(e),
+			items: t.slice(0, 20),
+			cont: e === "Continue Watching",
+			loop: e !== "Continue Watching"
+		}))
+	};
+}
+async function Zu(e) {
+	try {
+		let t = Y.logoPath ? await Y.logoPath(e.type, e.id) : null;
+		return t ? Hu() + "w500" + t : "";
+	} catch {
+		return "";
+	}
+}
+async function Qu(e) {
+	try {
+		return await Y.api.details(e.type, e.id);
+	} catch {
+		return null;
+	}
+}
+var $u = /* @__PURE__ */ new Map(), ed = (e) => {
+	try {
+		return Promise.resolve(e.toDataURL("image/png"));
+	} catch {
+		return Promise.resolve("");
+	}
+}, td = { chevR: "M8.59 16.59 13.17 12 8.59 7.41 10 6l6 6-6 6z" }, nd = /* @__PURE__ */ new Set(["chevR", "back"]);
+function Z(e, t = 64, n = "#ffffff", r = !0) {
+	let i = r && (Y.S || {}).lang === "ar" && nd.has(e), a = [
+		"i",
+		e,
+		t,
+		n,
+		i
+	].join(":");
+	if ($u.has(a)) return $u.get(a);
+	let o = (Y.P || {})[e] || td[e], s = document.createElement("canvas");
+	s.width = s.height = t;
+	let c = s.getContext("2d");
+	i && (c.translate(t, 0), c.scale(-1, 1)), o && (c.scale(t / 24, t / 24), c.fillStyle = n, c.fill(new Path2D(o)));
+	let l = ed(s);
+	return $u.set(a, l), l;
+}
+function rd(e = 96) {
+	let t = Y.activeProfile ? Y.activeProfile() : null, n = [
+		"a",
+		t && t.id,
+		t && t.avatar,
+		t && t.avatarUrl,
+		e
+	].join(":");
+	if ($u.has(n)) return $u.get(n);
+	let r = new Promise((n) => {
+		let r = document.createElement("canvas");
+		r.width = r.height = e;
+		let i = r.getContext("2d"), a = () => ed(r).then(n);
+		if (t && t.avatarUrl) {
+			let n = new Image();
+			n.crossOrigin = "anonymous", n.onload = () => {
+				try {
+					i.drawImage(n, 0, 0, e, e);
+				} catch {}
+				a();
+			}, n.onerror = a, n.src = t.avatarUrl;
+			return;
+		}
+		let o = Y.AVATAR_MAP || {}, s = t && o[t.avatar] || (Y.AVATARS_ANIMATED || [])[0] || [
+			"",
+			"🙂",
+			"#3A2D8F",
+			"#120B3D"
+		], c = i.createLinearGradient(0, 0, e, e);
+		c.addColorStop(0, s[2]), c.addColorStop(1, s[3]), i.fillStyle = c, i.fillRect(0, 0, e, e), i.font = Math.round(e * .56) + "px sans-serif", i.textAlign = "center", i.textBaseline = "middle", i.fillText(s[1], e / 2, e / 2 + e * .04), a();
+	});
+	return $u.set(n, r), r;
+}
+async function id(e) {
+	let [t, n] = await Promise.all([_d([e]).catch(() => [e]), Y.ageRating ? Y.ageRating(e.type, e.id).catch(() => null) : null]), r = t[0] || e;
+	return [
+		String(e.meta || "").replace(/\s*•\s*/g, " · "),
+		r.imdb ? "IMDb " + r.imdb : "",
+		r.rt ? "🍅 " + r.rt : "",
+		n && n.label ? n.label : ""
+	].filter(Boolean).join(" · ");
+}
+async function ad(e) {
+	let t = Hu() + "w300" + e, n = Y.logoLook ? await Y.logoLook(e).catch(() => "color") : "color";
+	if (n !== "white") return {
+		url: t,
+		plate: n === "plate"
+	};
+	let r = ["w", e].join(":");
+	return $u.has(r) || $u.set(r, new Promise((e) => {
+		let n = new Image();
+		n.crossOrigin = "anonymous", n.onload = () => {
+			try {
+				let t = document.createElement("canvas");
+				t.width = n.width, t.height = n.height;
+				let r = t.getContext("2d");
+				r.drawImage(n, 0, 0), r.globalCompositeOperation = "source-in", r.fillStyle = "#ffffff", r.fillRect(0, 0, t.width, t.height), e(t.toDataURL("image/png"));
+			} catch {
+				e(t);
+			}
+		}, n.onerror = () => e(t), n.src = t;
+	})), {
+		url: await $u.get(r),
+		plate: !1
+	};
+}
+function od(e, t, n, r) {
+	let i = Promise.race([Zu(e).catch(() => ""), new Promise((e) => setTimeout(() => e(""), 1500))]), a = async (a) => {
+		if (!a || !t()) return;
+		let o = await i;
+		t() && (n({
+			open: !0,
+			wide: a.replace("/w1280/", "/w780/"),
+			logo: o || "",
+			about: e.overview || ""
+		}), id(e).then((e) => {
+			t() && e && n({ info: e });
+		}), window.LumioFast && window.LumioFast.trailerFor(e, t, r));
+	};
+	e.backdrop ? a(e.backdrop) : Qu(e).then((e) => a(e ? Wu(e) : "")).catch(() => {});
+}
+var sd = {
+	d_1960: {
+		font: "700 {s}px cursive",
+		fill: ["#FFF3B0"],
+		shadow: [
+			3,
+			3,
+			0,
+			"#FF2E93"
+		]
+	},
+	d_1970: {
+		font: "italic 900 {s}px Georgia, serif",
+		fill: [
+			"#FFE08A",
+			"#F4A261",
+			"#E76F51"
+		],
+		shadow: [
+			3,
+			3,
+			0,
+			"#3A1606"
+		]
+	},
+	d_1980: {
+		font: "italic 900 {s}px lumio, sans-serif",
+		fill: [
+			"#7DF9FF",
+			"#ffffff",
+			"#FF4FD8"
+		],
+		shadow: [
+			0,
+			0,
+			8,
+			"#FF2E93"
+		]
+	},
+	d_1990: {
+		font: "700 {s}px ui-monospace, monospace",
+		fill: ["#ffffff"],
+		shadow: [
+			4,
+			0,
+			0,
+			"#EE4266"
+		]
+	},
+	d_2000: {
+		font: "800 {s}px lumio, sans-serif",
+		fill: [
+			"#ffffff",
+			"#B8C4D6",
+			"#ffffff",
+			"#8A9BB5"
+		],
+		shadow: [
+			0,
+			3,
+			4,
+			"#0A2346"
+		]
+	},
+	d_2010: {
+		font: "300 {s}px lumio, sans-serif",
+		fill: ["#ffffff"],
+		shadow: [
+			0,
+			2,
+			8,
+			"rgba(0,0,0,.4)"
+		]
+	},
+	d_2020: {
+		font: "700 {s}px lumio, sans-serif",
+		fill: [
+			"#7DF9FF",
+			"#C084FC",
+			"#F9A8D4"
+		],
+		shadow: [
+			0,
+			2,
+			5,
+			"#07263A"
+		],
+		across: !0
+	}
+};
+function cd(e, t, n) {
+	let r = [
+		"d",
+		e,
+		t,
+		n
+	].join(":");
+	if ($u.has(r)) return $u.get(r);
+	let i = sd[e] || sd.d_2010, a = document.createElement("canvas"), o = a.getContext("2d"), s = i.font.replace("{s}", 62);
+	o.font = s;
+	let c = Math.ceil(o.measureText(t).width) + 24, l = 62 + (n ? 30 : 16);
+	a.width = c * 2, a.height = l * 2, o.scale(2, 2), o.font = s, o.textBaseline = "top";
+	let [u, d, f, p] = i.shadow;
+	o.shadowOffsetX = u, o.shadowOffsetY = d, o.shadowBlur = f, o.shadowColor = p;
+	let m = i.across ? o.createLinearGradient(4, 0, c - 8, 0) : o.createLinearGradient(0, 4, 0, 66);
+	i.fill.forEach((e, t) => m.addColorStop(i.fill.length > 1 ? t / (i.fill.length - 1) : 0, e)), o.fillStyle = m, o.fillText(t, 4, 4), n && (o.shadowColor = "rgba(0,0,0,.5)", o.shadowOffsetX = 0, o.shadowOffsetY = 1, o.shadowBlur = 3, o.font = "700 20px lumio, sans-serif", o.fillStyle = "rgba(255,255,255,.85)", o.fillText(n, 6, 68));
+	let h = ed(a);
+	return $u.set(r, h), h;
+}
+function ld(e, t = 96) {
+	let n = [
+		"e",
+		e,
+		t
+	].join(":");
+	if ($u.has(n)) return $u.get(n);
+	let r = document.createElement("canvas");
+	r.width = r.height = t;
+	let i = r.getContext("2d");
+	i.font = Math.round(t * .8) + "px sans-serif", i.textAlign = "center", i.textBaseline = "middle", i.fillText(e, t / 2, t / 2 + t * .05);
+	let a = ed(r);
+	return $u.set(n, a), a;
+}
+var ud = (e, t, n) => Object.assign({
+	k: e + ":" + t.key,
+	kind: e,
+	key: t.key,
+	href: "#/catalog/" + e + "/" + t.key,
+	grad: {
+		top: t.c1 || "#333344",
+		bottom: t.c2 || "#111118"
+	},
+	pic: "",
+	logo: "",
+	emoji: "",
+	sub: "",
+	logoOnly: !1
+}, n);
+async function dd() {
+	let e = await Promise.resolve(Y.loadServices ? Y.loadServices() : []).catch(() => []), t = (Y.S || {}).lang === "ar";
+	return [
+		["Streaming Services", (e || []).filter((e) => e.logo).map((e) => ud("service", e, {
+			name: e.name,
+			sub: X("Streaming now"),
+			logo: Hu() + "w154" + e.logo,
+			svc: e
+		}))],
+		["Discover", (Y.DISCOVER || []).map((e) => ud("discover", e, {
+			name: X(e.name),
+			sub: X(e.sub || ""),
+			art: ["discover", e.key],
+			em: e.emoji,
+			scene: "fx_" + ((Y.DISCOVER_FX || {})[e.key] || "sheen")
+		}))],
+		["Franchises", (Y.FRANCHISES || []).map((e) => ud("franchise", e, {
+			name: X(e.name),
+			art: ["tile", e.key],
+			scene: "fx_" + e.fx
+		}))],
+		["Genres", (Y.GENRES || []).map((e) => ud("genre", e, {
+			name: X(e.name),
+			art: ["genres", e.key],
+			em: e.emoji,
+			scene: "fx_" + ((Y.GENRE_FX || {})[e.key] || "sheen")
+		}))],
+		["Production Studios", (Y.STUDIOS || []).map((e) => ud("studio", e, {
+			name: e.name,
+			logoOnly: !0,
+			art: ["logo", e.key],
+			scene: "fx_" + e.fx
+		}))],
+		["Decades", (Y.DECADES || []).map((e) => ud("decade", e, {
+			name: e.label,
+			sub: t ? X(e.label) : "",
+			art: ["decades", e.key],
+			scene: "dec_" + e.key,
+			dec: !0
+		}))]
+	].filter(([, e]) => e.length).map(([e, t]) => ({
+		title: X(e),
+		items: t,
+		tiles: !0
+	}));
+}
+async function fd(e, t) {
+	let n = {};
+	t(await Promise.all(e.items.map(async (e) => {
+		let t = Object.assign({}, e, { k: e.k + "+" });
+		try {
+			if (e.em && (t.emoji = await ld(e.em)), e.dec && (t.label = await cd(e.key, e.name, e.sub)), e.svc) {
+				let n = e.svc, r = Y.SHOWCASE || {}, i = n.key + "|" + Y.serviceQuery(n);
+				t.shows = (await (r[i] || (r[i] = Y.serviceTop10(n).then((e) => Y.showcaseMix(e.tv.items, e.movie.items)))).catch(() => []) || []).map((e) => ({
+					pic: Hu() + "w780" + e.backdrop_path,
+					title: X("Now") + ": " + Gu(e)
+				}));
+			}
+			if (e.art) {
+				let [r, i] = e.art;
+				if (r === "tile" || r === "logo") {
+					let e = Y.tileArt ? await Y.tileArt(i) : null;
+					if (e) {
+						if (r === "logo") {
+							let n = await ad(e);
+							t.logo = n.url, t.plate = n.plate;
+						} else t.pic = Hu() + "w780" + e;
+					}
+				} else {
+					n[r] = n[r] || (Y.rowArt ? Y.rowArt(r) : Promise.resolve({}));
+					let e = (await n[r])[i];
+					e && (t.pic = Hu() + "w780" + e);
+				}
+			}
+		} catch {}
+		return t;
+	})));
+}
+var pd = (e, t) => Object.assign(Yu(e, t), {
+	imdb: "",
+	rt: "",
+	rtFresh: !0
+});
+async function md(e, t) {
+	let n = Y.catalogInfo ? Y.catalogInfo(e, t) : null;
+	if (!n) return null;
+	let r = X, i = (Y.S || {}).lang === "ar";
+	if (n.service) {
+		let e = (await Promise.resolve(Y.loadServices()).catch(() => []) || []).find((e) => e.key === t) || n.service, r = Y.serviceQuery(e);
+		Object.assign(n, {
+			service: e,
+			mq: r,
+			tq: r
+		});
+	}
+	let a = n.service || n.studio ? n.title : r(n.title), o = n.studio ? `${r("Films from")} ${n.title}` : n.decade ? i ? `${r("The best films of the")} ${r(n.title)}` : `The best films of the ${n.title}` : n.service ? `${r("Streaming now on")} ${n.title}` : n.genre ? i ? `أفضل عناوين ${r(n.title)}` : n.sub : r(n.sub || ""), s = (n.sorts || Y.SORTS || []).map((e) => ({
+		k: e[0],
+		label: r(e[1]),
+		raw: e
+	})), c = n.mq != null && n.tq != null ? [{
+		k: "movie",
+		label: r("Movies")
+	}, {
+		k: "tv",
+		label: r("Shows")
+	}] : [], l = Promise.resolve("");
+	n.row && Y.rowArt && e !== "discover" ? l = Y.rowArt(n.row).then((e) => e && e[t] ? Hu() + "w1280" + e[t] : "").catch(() => "") : n.franchise && Y.tileArt && (l = Y.tileArt(n.franchise.key).then((e) => e ? Hu() + "w1280" + e : "").catch(() => ""));
+	let u = Promise.resolve("");
+	return n.service && n.service.logo ? u = Promise.resolve(Hu() + "w300" + n.service.logo) : n.studio && Y.tileArt && (u = Y.tileArt(n.studio.key).then((e) => e ? ad(e).then((e) => e.url) : "").catch(() => "")), {
+		kind: e,
+		key: t,
+		info: n,
+		title: a,
+		sub: o,
+		types: c,
+		sorts: n.sortable ? s : [],
+		allSorts: n.sorts || Y.SORTS,
+		type: n.mq == null ? "tv" : "movie",
+		pic: l,
+		logo: u,
+		grad: {
+			top: n.c1 || "#333344",
+			bottom: n.c2 || "#0b0b10"
+		},
+		emoji: !n.genre && !n.service && n.emoji ? n.emoji : "",
+		scene: n.genre || n.scene ? n.scene || n.genre : ""
+	};
+}
+async function hd(e, t, n, r) {
+	return (await Y.catalogPage(e.kind, e.key, e.info, e.allSorts, t, n, r) || []).filter((e) => e.poster_path).map((e) => pd(e, e.media_type || t));
+}
+function gd(e, t) {
+	let n = e.info.service, r = Y.serviceQuery(n), i = Y.SORTS || [], a = [
+		"top-movie",
+		"top-tv",
+		"new-movie",
+		"new-tv",
+		"pop-movie",
+		"pop-tv"
+	], o = {
+		new: {
+			movie: "Newest movies on",
+			tv: "Newest series on"
+		},
+		pop: {
+			movie: "Popular movies on",
+			tv: "Popular series on"
+		}
+	}, s = (e, r, i, o) => t(a.indexOf(e), {
+		title: X(r) + " " + n.name,
+		loop: !o,
+		items: i.filter((e) => e.poster_path).slice(0, o ? 10 : 20).map((t, r) => Object.assign(pd(t, t.media_type || e.split("-")[1]), o ? {
+			rank: String(r + 1),
+			rankColor: n.c1
+		} : {}))
+	});
+	Y.serviceTop10 && Y.serviceTop10(n).then((e) => ["movie", "tv"].forEach((t) => s("top-" + t, Y.top10Label(t, e[t].source), e[t].items, !0))).catch(() => {});
+	let c = {
+		new: i.find((e) => e[0] === "new"),
+		pop: i.find((e) => e[0] === "popular")
+	};
+	for (let e of ["new", "pop"]) for (let t of ["movie", "tv"]) Y.api.discover(t, r, t === "movie" ? c[e][2] : c[e][3], 1).catch(() => []).then((n) => s(e + "-" + t, o[e][t], n, !1));
+}
+async function _d(e) {
+	if (!Y.scoresFor || !e.length) return e;
+	let t = e.map((e) => Y.scoreKey(e.type, e.id)), n = await Y.scoresFor(t).catch(() => ({}));
+	return e.map((e, r) => {
+		let i = n[t[r]];
+		if (!i) return e;
+		let a = typeof i.rt == "number" ? Math.round(Math.min(100, Math.max(0, i.rt))) : null;
+		return Object.assign({}, e, {
+			imdb: typeof i.imdb == "number" && i.imdb > 0 ? i.imdb.toFixed(1) : "",
+			rt: a == null ? "" : a + "%",
+			rtFresh: a == null || a >= 60
+		});
+	});
+}
+function vd() {
+	let e = Y.S || {}, t = [], n = [
+		["#2563EB", "#0B1E45"],
+		["#9333EA", "#2A0B45"],
+		["#0D9488", "#052A26"],
+		["#EA580C", "#3A1505"]
+	], r = e.favs || [], i = e.recents || [];
+	return r.length && t.push({
+		k: "my:fav",
+		scene: "tv_fav",
+		group: "",
+		label: X("Favourites"),
+		em: "❤️",
+		c1: "#E11D48",
+		c2: "#3A0614",
+		count: String(r.length)
+	}), i.length && t.push({
+		k: "my:recent",
+		scene: "tv_recent",
+		group: "",
+		label: X("Recently watched"),
+		em: "🕘",
+		c1: "#0E7490",
+		c2: "#071A2E",
+		count: String(i.length)
+	}), (e.iptv || []).forEach((e, r) => t.push({
+		k: "src:" + e.id,
+		scene: "tv_playlist",
+		group: X("My playlists"),
+		label: e.name,
+		em: e.kind === "xtream" ? "🔐" : "📃",
+		c1: n[r % 4][0],
+		c2: n[r % 4][1],
+		count: ""
+	})), t.push({
+		k: "add",
+		group: X("My playlists"),
+		label: X("Add playlist"),
+		em: "➕",
+		c1: "#2A2A34",
+		c2: "#15151B",
+		count: "M3U · Xtream"
+	}), (Y.TV_COUNTRIES || []).forEach((e) => t.push({
+		k: "free:" + e.key,
+		scene: "tv_" + e.key,
+		group: X("Countries"),
+		label: X(e.name),
+		em: e.emoji,
+		c1: e.c1,
+		c2: e.c2,
+		count: ""
+	})), (Y.TV_CATS || []).forEach((e) => t.push({
+		k: "free:" + e.key,
+		scene: "tv_" + e.key,
+		group: X("Categories"),
+		label: X(e.name),
+		em: e.emoji,
+		c1: e.c1,
+		c2: e.c2,
+		count: ""
+	})), t;
+}
+async function yd(e) {
+	let t = Y.S || {}, [n, r] = [e.slice(0, e.indexOf(":")), e.slice(e.indexOf(":") + 1)], i = [];
+	if (n === "my") i = ((r === "fav" ? t.favs : t.recents) || []).map(Y.savedToCh);
+	else if (n === "free") {
+		let e = [...Y.TV_COUNTRIES || [], ...Y.TV_CATS || []].find((e) => e.key === r);
+		i = e ? await Y.freeChannels(e) : [];
+	} else if (n === "src") {
+		let e = (t.iptv || []).find((e) => e.id === r);
+		i = e ? await Y.sourceChannels(e) : [];
+	}
+	let a = Y.cleanName || ((e) => e), o = i.map((e, t) => {
+		let n = a(e.name), r = Y.chNote ? Y.chNote(e.name) : "";
+		return {
+			k: t + ":" + e.url,
+			i: t,
+			name: n,
+			logo: e.logo || "",
+			groups: e.groups || [],
+			sub: [e.groups && e.groups[0], r].filter(Boolean).map((e) => X(e)).join(" · "),
+			ini: n.replace(/[^\p{L}\p{N}]/gu, "").slice(0, 3).toUpperCase()
+		};
+	}), s = {};
+	o.forEach((e) => e.groups.forEach((e) => {
+		s[e] = (s[e] || 0) + 1;
+	}));
+	let c = Object.entries(s).sort((e, t) => t[1] - e[1]).slice(0, 30).map((e) => e[0]);
+	return {
+		raw: i,
+		chans: o,
+		groups: c
+	};
+}
+async function bd(e) {
+	return (await Y.api.search(e).catch(() => []) || []).filter((e) => e.poster_path && (e.media_type === "movie" || e.media_type === "tv")).map((e) => pd(e, e.media_type));
+}
+function xd(e) {
+	return [[...e ? "ابتثجحخدذرزسشصضطظعغفقكلمنهوي" : "abcdefghijklmnopqrstuvwxyz"].map((e) => ({
+		k: e,
+		label: e,
+		ch: e
+	})), [..."0123456789"].map((e) => ({
+		k: e,
+		label: e,
+		ch: e
+	})).concat([
+		{
+			k: "space",
+			label: X("Space"),
+			ch: " "
+		},
+		{
+			k: "del",
+			label: "⌫",
+			del: !0
+		},
+		{
+			k: "clear",
+			label: X("Clear"),
+			clear: !0
+		},
+		{
+			k: "abc",
+			label: e ? "ABC" : "عربي",
+			swap: !0
+		}
+	])];
+}
+var Sd = [
+	["watchlist", "Watchlist"],
+	["continue", "Continue Watching"],
+	["upcoming", "Coming up"],
+	["history", "History"]
+], Cd = () => Sd.map(([e, t]) => ({
+	k: e,
+	label: X(t)
+})), wd = (e, t) => Yu({
+	id: e.id,
+	media_type: e.type,
+	title: e.title,
+	name: e.title,
+	poster_path: e.poster,
+	backdrop_path: e.backdrop || null
+}, e.type, t);
+function Td(e) {
+	let t = Y.LIB || [];
+	return (e === "continue" ? t.filter(Y.isContinue) : e === "history" ? t.filter((e) => e.pos > 0) : t.filter((e) => e.watch)).filter((e) => e.poster).map((t) => wd(t, e === "watchlist" ? 0 : Y.progressOf(t)));
+}
+async function Ed() {
+	let e = /* @__PURE__ */ new Date(), t = `${e.getFullYear()}-${String(e.getMonth() + 1).padStart(2, "0")}-${String(e.getDate()).padStart(2, "0")}`, n = Y.upCandidates(Y.LIB || []), r = [];
+	for (let e = 0; e < n.length; e += 5) {
+		let i = await Promise.all(n.slice(e, e + 5).map((e) => Y.upNext(e.type, e.id).then((n) => Y.upItem(e, n, t), () => null)));
+		r.push(...i.filter(Boolean));
+	}
+	return Y.upGroups(r, t).map((e) => ({
+		title: X(e.bucket),
+		items: e.items.filter((e) => e.poster).map((e) => Object.assign(wd(e, 0), { year: [e.season == null ? "" : `S${e.season} E${e.episode}`, e.date].filter(Boolean).join(" · ") }))
+	})).filter((e) => e.items.length);
+}
+function Dd(e, t) {
+	let n = [
+		"m",
+		e,
+		t || ""
+	].join(":");
+	if ($u.has(n)) return $u.get(n);
+	let r = document.createElement("canvas"), i = r.getContext("2d");
+	r.width = 448, r.height = 252, i.fillStyle = t || e, i.fillRect(0, 0, 448, 252), t && (i.beginPath(), i.moveTo(0, 0), i.lineTo(448 * .56, 0), i.lineTo(197.12, 252), i.lineTo(0, 252), i.closePath(), i.fillStyle = e, i.fill());
+	let a = i.createLinearGradient(0, 0, 0, 252);
+	a.addColorStop(0, "rgba(255,255,255,.06)"), a.addColorStop(1, "rgba(0,0,0,.28)"), i.fillStyle = a, i.fillRect(0, 0, 448, 252);
+	let o = ed(r);
+	return $u.set(n, o), o;
+}
+var Od = (e) => (Y.S || {}).lang === "ar" ? e.ar : e.name, kd = (e) => e.short || e.name, Ad = (e) => String(e.short || e.name || "").replace(/[^\p{L}\p{N}]/gu, "").slice(0, 3).toUpperCase(), jd = () => Y.soccerMatches().catch(() => []);
+function Md(e) {
+	let t = (Y.LEAGUES || []).filter((t) => e.some((e) => e.league.key === t.key));
+	return t.length > 1 ? [{
+		key: "",
+		label: X("All competitions")
+	}, ...t.map((e) => ({
+		key: e.key,
+		label: Od(e)
+	}))] : [];
+}
+async function Nd(e, t) {
+	let n = e.filter((e) => !t || e.league.key === t), r = (Y.S || {}).teams || [], i = new Set(r.map((e) => String(e.id))), a = await ld("⭐", 40), o = async (e) => {
+		let t = e.upcoming || e.home.score == null ? Y.kickoff(e.start) : `${e.home.score} - ${e.away.score}`, n = e.live ? X("Live now") : e.finished ? `${e.detail || "FT"} · ${Y.dayLabel(e.start)}` : `${Y.dayLabel(e.start)} ${Y.kickoff(e.start)}`;
+		return {
+			k: "m" + e.id,
+			kind: "match",
+			m: e,
+			bg: await Dd(Y.teamColor(e.home.color, e.home.id), Y.teamColor(e.away.color, e.away.id)),
+			crestA: e.home.logo || "",
+			crestB: e.away.logo || "",
+			iniA: Ad(e.home),
+			iniB: Ad(e.away),
+			mid: t,
+			live: e.live ? e.clock || e.detail || X("LIVE") : "",
+			name: `${kd(e.home)} ${X("vs")} ${kd(e.away)}`,
+			star: i.has(e.home.id) || i.has(e.away.id) ? a : "",
+			when: `${n} · ${Od(e.league)}`
+		};
+	}, s = async (t) => {
+		let n = String(t.id), r = e.filter((e) => (e.home.id === n || e.away.id === n) && !e.finished).sort((e, t) => e.start - t.start)[0], i = r && (r.home.id === n ? r.away : r.home), a = r ? r.live ? `${X("Live now")} ${r.home.score}-${r.away.score}` : `${Y.dayLabel(r.start)} ${Y.kickoff(r.start)} · ${X("vs")} ${kd(i)}` : X("No matches in the next few days");
+		return {
+			k: "t" + n,
+			kind: "team",
+			tm: t,
+			bg: await Dd(Y.teamColor(t.color, t.id)),
+			crest: t.logo || "",
+			iniA: Ad(t),
+			live: r && r.live ? r.clock || X("LIVE") : "",
+			name: t.name,
+			when: a
+		};
+	}, c = {
+		k: "add",
+		kind: "add",
+		plus: await Z("plus", 88),
+		name: X("Add"),
+		when: X(r.length ? "Follow another team" : "Follow a team for reminders")
+	}, l = Y.soccerRows(n).map(([e, t]) => ({
+		k: e,
+		title: X(e),
+		list: t.slice(0, 40)
+	})), u = [
+		...l.slice(0, 2),
+		{
+			k: "My teams",
+			title: X("My teams"),
+			teams: r
+		},
+		...l.slice(2)
+	];
+	return Promise.all(u.map(async (e) => ({
+		k: e.k,
+		title: e.title,
+		items: e.teams ? [...await Promise.all(e.teams.map(s)), c] : await Promise.all(e.list.map(o))
+	})));
+}
+function Pd(e, t = 26, n = "#ffffff", r = 500) {
+	let i = [
+		"t",
+		e,
+		t,
+		n,
+		r
+	].join(":");
+	if ($u.has(i)) return $u.get(i);
+	let a = document.createElement("canvas"), o = a.getContext("2d"), s = `${r} ${t * 2}px lumio, "Noto Sans Arabic", "Samsung One Arabic", sans-serif`;
+	o.font = s, a.width = Math.ceil(o.measureText(e).width) + 8, a.height = Math.ceil(t * 1.4 * 2), o.font = s, o.fillStyle = n, o.textBaseline = "middle", o.fillText(e, 4, a.height / 2);
+	let c = a.width / 2, l = a.height / 2, u = ed(a).then((e) => ({
+		src: e,
+		w: c,
+		h: l
+	}));
+	return $u.set(i, u), u;
+}
+var Fd = [
+	"ar",
+	"en",
+	"fr",
+	"es",
+	"de",
+	"tr",
+	"it",
+	"pt",
+	"hi",
+	"ur",
+	"fa",
+	"ru",
+	"ja",
+	"ko",
+	"zh"
+], Id = (e) => {
+	try {
+		return new Intl.DisplayNames(["en"], { type: "language" }).of(e);
+	} catch {
+		return e;
+	}
+};
+async function Ld() {
+	let e = Y.S || {}, t = Y.activeProfile ? Y.activeProfile() : { name: "" }, n = Y.SET_PAGES || {}, r = (e) => {
+		try {
+			return Y.settingsSummary(e);
+		} catch {
+			return "";
+		}
+	}, i = async (e, t, n, r, i) => ({
+		kind: "link",
+		k: e,
+		title: X(t),
+		sub: n,
+		tint: i,
+		icon: await Z(r, 40, i),
+		chev: await Z("chevR", 40, "#8a8a9a"),
+		h: 92
+	}), a = [
+		["Account", [["account", ...n.account], ["party", ...n.party]]],
+		["General", [
+			[
+				"appearance",
+				"Appearance",
+				"palette",
+				"#A855F7"
+			],
+			["language", ...n.language],
+			["content", ...n.content],
+			["addons", ...n.addons],
+			[
+				"playlists",
+				"Live TV playlists",
+				"livetv",
+				"#EF4444"
+			],
+			["playback", ...n.playback]
+		]],
+		["About", [["about", ...n.about]]]
+	], o = (t) => t === "appearance" ? X("Theme, title colour, Arabic font and app icon") : t === "about" ? X("Version and this TV") : t === "playlists" ? (e.iptv || []).length ? `${e.iptv.length} ${X("playlists")}` : X("Add an M3U link or Xtream login") : r(t), s = [{
+		kind: "title",
+		text: X("Settings"),
+		h: 84
+	}, {
+		kind: "profile",
+		k: "me",
+		name: t.name || "",
+		email: Y.SESSION && Y.SESSION.email || X("Not signed in"),
+		av: await rd(88),
+		btn: X("Switch"),
+		h: 132,
+		parts: 2
+	}];
+	for (let [e, t] of a) {
+		s.push({
+			kind: "label",
+			text: X(e).toUpperCase(),
+			h: 62
+		});
+		for (let [e, n, r, a] of t) s.push(await i(e, n, o(e), r, a));
+	}
+	return zd(s);
+}
+async function Rd(e) {
+	let t = Y.S || {}, n = Y.SET_PAGES || {}, r = (e, t) => ({
+		kind: "label",
+		text: X(e).toUpperCase(),
+		h: 62
+	}), i = (e, n, r) => ({
+		kind: "chips",
+		k: e,
+		title: X(n),
+		sub: X(r),
+		val: t[e] || "off",
+		h: 150,
+		opts: [
+			"off",
+			"button",
+			"auto"
+		].map((e) => ({
+			v: e,
+			label: X({
+				off: "Off",
+				button: "Button",
+				auto: "Auto"
+			}[e])
+		}))
+	}), a = (e, n, r) => ({
+		kind: "switch",
+		k: e,
+		title: X(n),
+		sub: r ? X(r) : "",
+		on: !!t[e],
+		h: r ? 96 : 80
+	}), o = [{
+		kind: "title",
+		text: X((n[e] || [e])[0]),
+		h: 84,
+		back: await Z("back", 40, "#ffffff")
+	}];
+	if (e === "language") o.push({
+		kind: "chips",
+		k: "lang",
+		title: X("App language"),
+		sub: X("Movie and show titles always stay in English"),
+		val: t.lang === "ar" ? "ar" : "en",
+		h: 150,
+		opts: [{
+			v: "en",
+			label: "English"
+		}, {
+			v: "ar",
+			label: "",
+			pic: await Pd("العربية", 25, "#ffffff"),
+			picOn: await Pd("العربية", 25, "#000000")
+		}]
+	});
+	else if (e === "playback") {
+		o.push(r("Skipping"), i("skipIntro", "Skip intros", "Opening titles and theme songs"), i("skipRecap", "Skip recaps", "“Previously on…” at the start of episodes"), i("skipCredits", "Skip credits", "Shows “Next Episode” on series"), a("skipNudity", "Auto-skip nudity scenes", "Skips scenes in filter files you import, and scenes you mark yourself in the player under Scenes"), r("Player"), a("autoNext", "Auto-play next episode"), {
+			kind: "step",
+			k: "subScale",
+			title: X("Subtitle size"),
+			value: Math.round((t.subScale || 1) * 100) + "%",
+			h: 80
+		});
+		let e = String(t.subLang || "ar").slice(0, 3).toLowerCase(), n = Fd.includes(e) ? Fd : [e, ...Fd];
+		o.push({
+			kind: "chips",
+			k: "subLang",
+			title: X("Preferred subtitle language"),
+			sub: "",
+			val: e,
+			h: 128,
+			opts: n.map((e) => ({
+				v: e,
+				label: Id(e)
+			}))
+		});
+	} else if (e === "about") {
+		let e = ((document.querySelector("script[src*=\"app.js\"]") || { getAttribute: () => "" }).getAttribute("src") || "").split("v=")[1] || "", t = (getComputedStyle(document.documentElement).getPropertyValue("--z") || "").trim() || 1, n = (e) => e === "lumio.fasthome" ? localStorage.getItem(e) !== "0" : localStorage.getItem(e) === "1";
+		o.push({
+			kind: "info",
+			title: "Lumio for Samsung TV",
+			sub: `${X("Version")} ${e}`,
+			icon: await Z("info", 40, "#64748B"),
+			h: 92
+		}, {
+			kind: "info",
+			title: X("This TV"),
+			sub: `${navigator.userAgent.replace(/^Mozilla\/5\.0 /, "").slice(0, 110)} · ${innerWidth}×${innerHeight} · ${t}×`,
+			h: 92
+		}, r("Speed"), {
+			kind: "switch",
+			k: "lumio.fasthome",
+			store: !0,
+			title: X("Fast home"),
+			sub: X("Home drawn straight on the TV’s graphics chip (Lightning) instead of as a web page"),
+			on: n("lumio.fasthome"),
+			h: 96
+		}, {
+			kind: "switch",
+			k: "lumio.speedmeter",
+			store: !0,
+			title: X("Speed meter"),
+			sub: X("Frames a second and how long a remote press takes, in the top corner"),
+			on: n("lumio.speedmeter"),
+			h: 96
+		});
+	}
+	return zd(o);
+}
+function zd(e) {
+	let t = 130, n = [], r = null;
+	return e.forEach((e, i) => {
+		let a = e.kind !== "title" && e.kind !== "label" && e.kind !== "profile";
+		a && !r && (r = {
+			k: "c" + i,
+			y: t,
+			h: 0
+		}, n.push(r), t += 8), !a && r && (r.h = t - r.y + 8, t += 8, r = null), e.y = t, e.i = i, e.k = e.k || e.kind + i, t += e.h;
+	}), r && (r.h = t - r.y + 8), {
+		items: e,
+		cards: n,
+		bottom: t + (r ? 8 : 0)
+	};
+}
+function Bd(e, t) {
+	let n = Y.S;
+	if (n) {
+		if (e === "lumio.fasthome" || e === "lumio.speedmeter") {
+			try {
+				localStorage.setItem(e, t ? "1" : "0");
+			} catch {}
+			e === "lumio.speedmeter" && location.reload();
+		} else if (e === "lang") {
+			if (n.lang === t) return;
+			n.lang = t, Y.saveSettings(), setTimeout(() => location.reload(), 300);
+		} else n[e] = t, Y.saveSettings();
+	}
+}
+async function Vd(e, t) {
+	let n = await Y.api.details(e, t), r = Y.libEntry(e, t), i = Y.isContinue(r) ? r : null, a = (n.seasons || []).filter((e) => e.season_number > 0), o = i && i.season || a[0] && a[0].season_number || 1, s = n.runtime || (n.episode_run_time || [])[0], c = e === "tv" ? i ? i.season : o : null, l = e === "tv" ? i ? i.episode : 1 : null, u = i ? e === "tv" ? `${X(i.next && !Y.resuming(i) ? "Play" : "Resume")} S${i.season} E${i.episode}` : X("Resume") : e === "tv" ? `${X("Play")} S${o} E1` : X("Play"), d = i && Y.resuming(i) ? Y.minutesLeft(i.pos, i.dur) : null, f = Y.pickLogo(n.images && n.images.logos), p = [
+		Y.yearsOf(n.release_date || n.first_air_date, e === "tv" ? n.last_air_date : null, n.status === "Ended" || n.status === "Canceled"),
+		e === "movie" && s ? `${Math.floor(s / 60) ? Math.floor(s / 60) + "h " : ""}${s % 60}m` : "",
+		e === "tv" ? `${a.length} ${X("Seasons")}` : ""
+	].filter(Boolean), [m] = await _d([{
+		k: e + "-" + t,
+		type: e,
+		id: t
+	}]).catch(() => [{}]);
+	return {
+		type: e,
+		id: t,
+		d: n,
+		name: Gu(n),
+		tagline: n.tagline || "",
+		overview: n.overview || "",
+		hero: Y.heroSrc ? Y.heroSrc(n, !0) : Wu(n, "original"),
+		poster: n.poster_path ? Hu() + "w500" + n.poster_path : "",
+		logo: f ? Hu() + "w500" + f : "",
+		badges: p,
+		vote: n.vote_average ? n.vote_average.toFixed(1) : "",
+		imdb: m.imdb || "",
+		rt: m.rt || "",
+		rtFresh: m.rtFresh !== !1,
+		genres: (n.genres || []).map((e) => e.name).join(" • "),
+		play: u + (d ? ` · ${d} ${X("min left")}` : ""),
+		ps: c,
+		pe: l,
+		inList: !!(r && r.watch),
+		trailer: Y.bestTrailer(n.videos) || "",
+		seasons: a.map((e) => ({
+			n: e.season_number,
+			name: e.name
+		})),
+		season: o,
+		cast: (n.credits && n.credits.cast || []).slice(0, 20).map((e) => ({
+			id: e.id,
+			name: e.name,
+			role: e.character || "",
+			pic: e.profile_path ? Hu() + "w185" + e.profile_path : ""
+		}))
+	};
+}
+var Hd = (e, t) => Y.ageRating ? Y.ageRating(e, t).then((e) => e && e.label || "").catch(() => "") : Promise.resolve("");
+async function Ud(e, t) {
+	let n = await Y.api.season(e, t).catch(() => []), r = Y.S || {}, i = Y.libEntry("tv", e);
+	return n.map((e) => {
+		let t = !!(i && i.season === e.season_number && i.episode === e.episode_number), n = t ? Y.progressOf(i) : 0, a = (i && i.eps || []).includes(`${e.season_number}:${e.episode_number}`), o = r.antiSpoiler && !a && !(t && n > 0), s = Y.epRating(e), c = [
+			Y.prettyDate(e.air_date),
+			e.runtime ? e.runtime + "m" : "",
+			s ? s + "/10" : ""
+		].filter(Boolean).join(" · ");
+		return {
+			k: e.season_number + ":" + e.episode_number,
+			sn: e.season_number,
+			en: e.episode_number,
+			title: `${e.episode_number}. ${e.name || `${X("Episode")} ${e.episode_number}`}`,
+			sub: c,
+			still: o || !e.still_path ? "" : Hu() + "w300" + e.still_path,
+			hidden: !!o,
+			seen: a,
+			cur: t,
+			p: a ? 0 : n,
+			left: t && !a && i.dur ? `${Y.minutesLeft(i.pos, i.dur)} ${X("min left")}` : ""
+		};
+	});
+}
+function Wd(e) {
+	Y.updateLib(e.type, e.id, (t) => Object.assign(t || {
+		type: e.type,
+		id: e.id,
+		title: e.name,
+		poster: e.d.poster_path,
+		backdrop: e.d.backdrop_path,
+		pos: 0,
+		dur: 0
+	}, t && t.watch ? { watch: !1 } : {
+		watch: !0,
+		noUp: !1
+	}));
+	let t = !!(Y.libEntry(e.type, e.id) || {}).watch;
+	return Y.toast && Y.toast(t ? "Added to Watchlist" : "Removed from Watchlist"), t;
+}
+// src/slot.js
+function Gd(e) {
+	if (!e) return null;
+	let t = {};
+	for (let n in e) {
+		let r = e[n];
+		typeof r == "object" && r || (t[n] = r);
+	}
+	return t;
+}
+// src/Row.js
+var Kd = 244, qd = {
+	k: "",
+	title: "",
+	poster: ""
+}, Jd = Iu.Component("Row", {
+	components: { Poster: Lu },
 	code: {
 		render: function(e, t, n, r, i, a, o) {
 			let s = [], c = /* @__PURE__ */ "parent.rotation.rich.w.h.x.y.z.zIndex.color.src.texture.image.map.frame.fit.rtt.mount.pivot.scale.show.alpha.rounded.border.shadow.shader.clipping.clipradius.overflow.font.size.maxwidth.maxheight.maxlines.textoverflow.letterspacing.lineheight.contain.align.content.placement.inspector-data.interactive".split("."), l = [], u = [], d = [], f = [], p = {}, m = [], h, g, _, v = !1, y = 0, b = [];
@@ -10495,7 +11632,7 @@ var Cu = null, wu = null, Tu = null, Eu = !1, Du = null, Ou = null, ku = null, A
 				for (let i = 0; i < E; i++) {
 					if (i < x || i >= S) continue;
 					let f = Object.create(t);
-					if (e = o[2], f.item = u[i], f.index = i, f.key = "" + f.item.k, s.push(f.key), b[3] = n.components && n.components.Poster || r.Poster, b[3].prepare !== void 0 && b[3].prepare(), o[3] === void 0 && (o[3] = {}), l[3] = {}, o[3][f.key] === void 0 && (o[3][f.key] = this.element({ parent: e || "root" }, v === !0 ? _ : t)), l[3].holder = !0, l[3].interactive = b[3].needsInteractive, l[3].item = f.item, l[3].left = f.index * f.step + (f.item.rank ? 120 : 0) + (f.open && f.active && f.index > f.col ? 400 : 0), l[3].focused = f.active && f.index === f.col, l[3].open = f.open && f.active && f.index === f.col, l[3].wide = f.active && f.index === f.col ? f.wide : "", l[3].logo = f.active && f.index === f.col ? f.logo : "", m[3] = [], b[3] !== void 0 && b[3][Symbol.for("config")].props !== void 0) {
+					if (e = o[2], f.item = u[i], f.index = i, f.key = "" + f.item.k, s.push(f.key), b[3] = n.components && n.components.Poster || r.Poster, b[3].prepare !== void 0 && b[3].prepare(), o[3] === void 0 && (o[3] = {}), l[3] = {}, o[3][f.key] === void 0 && (o[3][f.key] = this.element({ parent: e || "root" }, v === !0 ? _ : t)), l[3].holder = !0, l[3].interactive = b[3].needsInteractive, l[3].item = f.item, l[3].left = f.index * f.step + (f.item.rank ? 120 : 0) + (f.open && f.active && f.index > f.col ? 400 : 0), l[3].focused = f.active && f.index === f.col, l[3].open = f.open && f.active && f.index === f.col, l[3].wide = f.active && f.index === f.col ? f.wide : "", l[3].logo = f.active && f.index === f.col ? f.logo : "", l[3].info = f.active && f.index === f.col ? f.info : "", m[3] = [], b[3] !== void 0 && b[3][Symbol.for("config")].props !== void 0) {
 						let e = b[3][Symbol.for("config")].props;
 						Array.isArray(e) === !1 && (e = Object.keys(b[3][Symbol.for("config")].props));
 						for (let t = 0; t < e.length; t++) {
@@ -10504,7 +11641,7 @@ var Cu = null, wu = null, Tu = null, Eu = !1, Du = null, Ou = null, ku = null, A
 						}
 					}
 					if (o[3][f.key].nodeId === void 0 && (o[3][f.key].populate(l[3]), v === !0 && --y), o[4] === void 0 && (o[4] = {}), e = o[3][f.key], d[4] = {}, o[4][f.key] === void 0) {
-						if (g = f.item, Array.isArray(g) === !0 && (g = a(g).slice(0)), d[4].item = g, g = f.index * f.step + (f.item.rank ? 120 : 0) + (f.open && f.active && f.index > f.col ? 400 : 0), Array.isArray(g) === !0 && (g = a(g).slice(0)), d[4].left = g, g = f.active && f.index === f.col, Array.isArray(g) === !0 && (g = a(g).slice(0)), d[4].focused = g, g = f.open && f.active && f.index === f.col, Array.isArray(g) === !0 && (g = a(g).slice(0)), d[4].open = g, g = f.active && f.index === f.col ? f.wide : "", Array.isArray(g) === !0 && (g = a(g).slice(0)), d[4].wide = g, g = f.active && f.index === f.col ? f.logo : "", Array.isArray(g) === !0 && (g = a(g).slice(0)), d[4].logo = g, h = d[4].is || "Poster", r[4], typeof h == "string") {
+						if (g = f.item, Array.isArray(g) === !0 && (g = a(g).slice(0)), d[4].item = g, g = f.index * f.step + (f.item.rank ? 120 : 0) + (f.open && f.active && f.index > f.col ? 400 : 0), Array.isArray(g) === !0 && (g = a(g).slice(0)), d[4].left = g, g = f.active && f.index === f.col, Array.isArray(g) === !0 && (g = a(g).slice(0)), d[4].focused = g, g = f.open && f.active && f.index === f.col, Array.isArray(g) === !0 && (g = a(g).slice(0)), d[4].open = g, g = f.active && f.index === f.col ? f.wide : "", Array.isArray(g) === !0 && (g = a(g).slice(0)), d[4].wide = g, g = f.active && f.index === f.col ? f.logo : "", Array.isArray(g) === !0 && (g = a(g).slice(0)), d[4].logo = g, g = f.active && f.index === f.col ? f.info : "", Array.isArray(g) === !0 && (g = a(g).slice(0)), d[4].info = g, h = d[4].is || "Poster", r[4], typeof h == "string") {
 							if (r[4] = n.components && n.components[h] || r[h], !r[4]) throw Error("Component \"Poster\" not found");
 						} else typeof h == "function" && h[Symbol.for("isComponent")] === !0 && (r[4] = h);
 						o[4][f.key] = r[4].call(null, { props: d[4] }, o[3][f.key], t), o[4][f.key][Symbol.for("slots")][0] ? (e = o[4][f.key][Symbol.for("slots")][0], _ = o[4][f.key], v = !0) : e = o[4][f.key][Symbol.for("children")][0];
@@ -10513,120 +11650,252 @@ var Cu = null, wu = null, Tu = null, Eu = !1, Du = null, Ou = null, ku = null, A
 				return p;
 			};
 			let C = () => {
-				u[3](t.items, s, f[3]);
+				u[3](t.flat, s, f[3]);
 			};
-			t[Symbol.for("effects")].push(C), i(C, ["items"]);
+			t[Symbol.for("effects")].push(C), i(C, ["flat"]);
 			let w = () => {
 				t.item;
-				for (let e = 0; e < t.items.length; e++) {
+				for (let e = 0; e < t.flat.length; e++) {
 					if (e < x || e >= S) continue;
 					let n = {};
-					n.index = e, n.item = t.items[e], n.key = n.item.k, (m === void 0 || m[3] === void 0 || m[3].indexOf("item") === -1) && s[3][n.key].set("item", n.item);
+					n.index = e, n.item = t.flat[e], n.key = n.item.k, (m === void 0 || m[3] === void 0 || m[3].indexOf("item") === -1) && s[3][n.key].set("item", n.item);
 				}
 			};
 			t[Symbol.for("effects")].push(w), i(w);
 			let T = () => {
 				t.col, t.active, t.open, t.step;
-				for (let e = 0; e < t.items.length; e++) {
+				for (let e = 0; e < t.flat.length; e++) {
 					if (e < x || e >= S) continue;
 					let n = {};
-					n.index = e, n.item = t.items[e], n.key = n.item.k, (m === void 0 || m[3] === void 0 || m[3].indexOf("left") === -1) && s[3][n.key].set("left", n.index * t.step + (n.item.rank ? 120 : 0) + (t.open && t.active && n.index > t.col ? 400 : 0));
+					n.index = e, n.item = t.flat[e], n.key = n.item.k, (m === void 0 || m[3] === void 0 || m[3].indexOf("left") === -1) && s[3][n.key].set("left", n.index * t.step + (n.item.rank ? 120 : 0) + (t.open && t.active && n.index > t.col ? 400 : 0));
 				}
 			};
 			t[Symbol.for("effects")].push(T), i(T);
 			let E = () => {
 				t.col, t.active;
-				for (let e = 0; e < t.items.length; e++) {
+				for (let e = 0; e < t.flat.length; e++) {
 					if (e < x || e >= S) continue;
 					let n = {};
-					n.index = e, n.item = t.items[e], n.key = n.item.k, (m === void 0 || m[3] === void 0 || m[3].indexOf("focused") === -1) && s[3][n.key].set("focused", t.active && n.index === t.col);
+					n.index = e, n.item = t.flat[e], n.key = n.item.k, (m === void 0 || m[3] === void 0 || m[3].indexOf("focused") === -1) && s[3][n.key].set("focused", t.active && n.index === t.col);
 				}
 			};
 			t[Symbol.for("effects")].push(E), i(E);
 			let D = () => {
 				t.col, t.active, t.open;
-				for (let e = 0; e < t.items.length; e++) {
+				for (let e = 0; e < t.flat.length; e++) {
 					if (e < x || e >= S) continue;
 					let n = {};
-					n.index = e, n.item = t.items[e], n.key = n.item.k, (m === void 0 || m[3] === void 0 || m[3].indexOf("open") === -1) && s[3][n.key].set("open", t.open && t.active && n.index === t.col);
+					n.index = e, n.item = t.flat[e], n.key = n.item.k, (m === void 0 || m[3] === void 0 || m[3].indexOf("open") === -1) && s[3][n.key].set("open", t.open && t.active && n.index === t.col);
 				}
 			};
 			t[Symbol.for("effects")].push(D), i(D);
 			let O = () => {
 				t.wide, t.col, t.active;
-				for (let e = 0; e < t.items.length; e++) {
+				for (let e = 0; e < t.flat.length; e++) {
 					if (e < x || e >= S) continue;
 					let n = {};
-					n.index = e, n.item = t.items[e], n.key = n.item.k, (m === void 0 || m[3] === void 0 || m[3].indexOf("wide") === -1) && s[3][n.key].set("wide", t.active && n.index === t.col ? t.wide : "");
+					n.index = e, n.item = t.flat[e], n.key = n.item.k, (m === void 0 || m[3] === void 0 || m[3].indexOf("wide") === -1) && s[3][n.key].set("wide", t.active && n.index === t.col ? t.wide : "");
 				}
 			};
 			t[Symbol.for("effects")].push(O), i(O);
 			let k = () => {
 				t.logo, t.col, t.active;
-				for (let e = 0; e < t.items.length; e++) {
+				for (let e = 0; e < t.flat.length; e++) {
 					if (e < x || e >= S) continue;
 					let n = {};
-					n.index = e, n.item = t.items[e], n.key = n.item.k, (m === void 0 || m[3] === void 0 || m[3].indexOf("logo") === -1) && s[3][n.key].set("logo", t.active && n.index === t.col ? t.logo : "");
+					n.index = e, n.item = t.flat[e], n.key = n.item.k, (m === void 0 || m[3] === void 0 || m[3].indexOf("logo") === -1) && s[3][n.key].set("logo", t.active && n.index === t.col ? t.logo : "");
 				}
 			};
 			t[Symbol.for("effects")].push(k), i(k);
 			let A = () => {
-				t.item;
-				for (let e = 0; e < t.items.length; e++) {
+				t.info, t.col, t.active;
+				for (let e = 0; e < t.flat.length; e++) {
 					if (e < x || e >= S) continue;
 					let n = {};
-					n.index = e, n.item = t.items[e], n.key = n.item.k, s[4][n.key][Symbol.for("props")].item = n.item;
+					n.index = e, n.item = t.flat[e], n.key = n.item.k, (m === void 0 || m[3] === void 0 || m[3].indexOf("info") === -1) && s[3][n.key].set("info", t.active && n.index === t.col ? t.info : "");
 				}
 			};
 			t[Symbol.for("effects")].push(A), i(A);
 			let j = () => {
-				t.col, t.active, t.open, t.step;
-				for (let e = 0; e < t.items.length; e++) {
+				t.item;
+				for (let e = 0; e < t.flat.length; e++) {
 					if (e < x || e >= S) continue;
 					let n = {};
-					n.index = e, n.item = t.items[e], n.key = n.item.k, s[4][n.key][Symbol.for("props")].left = n.index * t.step + (n.item.rank ? 120 : 0) + (t.open && t.active && n.index > t.col ? 400 : 0);
+					n.index = e, n.item = t.flat[e], n.key = n.item.k, s[4][n.key][Symbol.for("props")].item = n.item;
 				}
 			};
 			t[Symbol.for("effects")].push(j), i(j);
 			let M = () => {
-				t.col, t.active;
-				for (let e = 0; e < t.items.length; e++) {
+				t.col, t.active, t.open, t.step;
+				for (let e = 0; e < t.flat.length; e++) {
 					if (e < x || e >= S) continue;
 					let n = {};
-					n.index = e, n.item = t.items[e], n.key = n.item.k, s[4][n.key][Symbol.for("props")].focused = t.active && n.index === t.col;
+					n.index = e, n.item = t.flat[e], n.key = n.item.k, s[4][n.key][Symbol.for("props")].left = n.index * t.step + (n.item.rank ? 120 : 0) + (t.open && t.active && n.index > t.col ? 400 : 0);
 				}
 			};
 			t[Symbol.for("effects")].push(M), i(M);
 			let N = () => {
-				t.col, t.active, t.open;
-				for (let e = 0; e < t.items.length; e++) {
+				t.col, t.active;
+				for (let e = 0; e < t.flat.length; e++) {
 					if (e < x || e >= S) continue;
 					let n = {};
-					n.index = e, n.item = t.items[e], n.key = n.item.k, s[4][n.key][Symbol.for("props")].open = t.open && t.active && n.index === t.col;
+					n.index = e, n.item = t.flat[e], n.key = n.item.k, s[4][n.key][Symbol.for("props")].focused = t.active && n.index === t.col;
 				}
 			};
 			t[Symbol.for("effects")].push(N), i(N);
 			let P = () => {
-				t.wide, t.col, t.active;
-				for (let e = 0; e < t.items.length; e++) {
+				t.col, t.active, t.open;
+				for (let e = 0; e < t.flat.length; e++) {
 					if (e < x || e >= S) continue;
 					let n = {};
-					n.index = e, n.item = t.items[e], n.key = n.item.k, s[4][n.key][Symbol.for("props")].wide = t.active && n.index === t.col ? t.wide : "";
+					n.index = e, n.item = t.flat[e], n.key = n.item.k, s[4][n.key][Symbol.for("props")].open = t.open && t.active && n.index === t.col;
 				}
 			};
 			t[Symbol.for("effects")].push(P), i(P);
 			let F = () => {
-				t.logo, t.col, t.active;
-				for (let e = 0; e < t.items.length; e++) {
+				t.wide, t.col, t.active;
+				for (let e = 0; e < t.flat.length; e++) {
 					if (e < x || e >= S) continue;
 					let n = {};
-					n.index = e, n.item = t.items[e], n.key = n.item.k, s[4][n.key][Symbol.for("props")].logo = t.active && n.index === t.col ? t.logo : "";
+					n.index = e, n.item = t.flat[e], n.key = n.item.k, s[4][n.key][Symbol.for("props")].wide = t.active && n.index === t.col ? t.wide : "";
 				}
 			};
-			return t[Symbol.for("effects")].push(F), i(F), {
+			t[Symbol.for("effects")].push(F), i(F);
+			let I = () => {
+				t.logo, t.col, t.active;
+				for (let e = 0; e < t.flat.length; e++) {
+					if (e < x || e >= S) continue;
+					let n = {};
+					n.index = e, n.item = t.flat[e], n.key = n.item.k, s[4][n.key][Symbol.for("props")].logo = t.active && n.index === t.col ? t.logo : "";
+				}
+			};
+			t[Symbol.for("effects")].push(I), i(I);
+			let L = () => {
+				t.info, t.col, t.active;
+				for (let e = 0; e < t.flat.length; e++) {
+					if (e < x || e >= S) continue;
+					let n = {};
+					n.index = e, n.item = t.flat[e], n.key = n.item.k, s[4][n.key][Symbol.for("props")].info = t.active && n.index === t.col ? t.info : "";
+				}
+			};
+			if (t[Symbol.for("effects")].push(L), i(L), e = s[0], l[5] = {}, s[5] = this.element({ parent: e || "root" }, v === !0 ? _ : t), l[5].show = !!t.loop, l[5].y = 60, l[5].x = 96, s[5].populate(l[5]), v === !0 && --y, e = s[5], l[6] = {}, s[6] = this.element({ parent: e || "root" }, v === !0 ? _ : t), l[6].x = { transition: {
+				value: t.slide + (t.active ? 611 : 244),
+				duration: t.slideMs,
+				easing: "cubic-bezier(.2,.8,.2,1)"
+			} }, s[6].populate(l[6]), v === !0 && --y, b[7] = n.components && n.components.Poster || r.Poster, b[7].prepare !== void 0 && b[7].prepare(), e = s[6], l[7] = {}, s[7] = this.element({ parent: e || "root" }, v === !0 ? _ : t), l[7].holder = !0, l[7].interactive = b[7].needsInteractive, l[7].show = !!t.s1, l[7].item = t.s1 || t.none, l[7].left = 0, l[7].focused = !1, m[7] = [], b[7] !== void 0 && b[7][Symbol.for("config")].props !== void 0) {
+				let e = b[7][Symbol.for("config")].props;
+				Array.isArray(e) === !1 && (e = Object.keys(b[7][Symbol.for("config")].props));
+				for (let t = 0; t < e.length; t++) {
+					let n = e[t];
+					c.indexOf(n) === -1 && (delete l[7][n], m[7].push(n));
+				}
+			}
+			if (s[7].populate(l[7]), v === !0 && --y, e = s[7], d[8] = {}, g = !!t.s1, Array.isArray(g) === !0 && (g = a(g).slice(0)), d[8].show = g, g = t.s1 || t.none, Array.isArray(g) === !0 && (g = a(g).slice(0)), d[8].item = g, d[8].left = 0, g = !1, Array.isArray(g) === !0 && (g = a(g).slice(0)), d[8].focused = g, h = d[8].is || "Poster", r[8], typeof h == "string") {
+				if (r[8] = n.components && n.components[h] || r[h], !r[8]) throw Error("Component \"Poster\" not found");
+			} else typeof h == "function" && h[Symbol.for("isComponent")] === !0 && (r[8] = h);
+			if (s[8] = r[8].call(null, { props: d[8] }, s[7], t), s[8][Symbol.for("slots")][0] ? (e = s[8][Symbol.for("slots")][0], _ = s[8], v = !0) : e = s[8][Symbol.for("children")][0], v === !0 && y === 0 && (v = !1), b[9] = n.components && n.components.Poster || r.Poster, b[9].prepare !== void 0 && b[9].prepare(), e = s[6], l[9] = {}, s[9] = this.element({ parent: e || "root" }, v === !0 ? _ : t), l[9].holder = !0, l[9].interactive = b[9].needsInteractive, l[9].show = !!t.s2, l[9].item = t.s2 || t.none, l[9].left = 244, l[9].focused = !1, m[9] = [], b[9] !== void 0 && b[9][Symbol.for("config")].props !== void 0) {
+				let e = b[9][Symbol.for("config")].props;
+				Array.isArray(e) === !1 && (e = Object.keys(b[9][Symbol.for("config")].props));
+				for (let t = 0; t < e.length; t++) {
+					let n = e[t];
+					c.indexOf(n) === -1 && (delete l[9][n], m[9].push(n));
+				}
+			}
+			if (s[9].populate(l[9]), v === !0 && --y, e = s[9], d[10] = {}, g = !!t.s2, Array.isArray(g) === !0 && (g = a(g).slice(0)), d[10].show = g, g = t.s2 || t.none, Array.isArray(g) === !0 && (g = a(g).slice(0)), d[10].item = g, d[10].left = 244, g = !1, Array.isArray(g) === !0 && (g = a(g).slice(0)), d[10].focused = g, h = d[10].is || "Poster", r[10], typeof h == "string") {
+				if (r[10] = n.components && n.components[h] || r[h], !r[10]) throw Error("Component \"Poster\" not found");
+			} else typeof h == "function" && h[Symbol.for("isComponent")] === !0 && (r[10] = h);
+			if (s[10] = r[10].call(null, { props: d[10] }, s[9], t), s[10][Symbol.for("slots")][0] ? (e = s[10][Symbol.for("slots")][0], _ = s[10], v = !0) : e = s[10][Symbol.for("children")][0], v === !0 && y === 0 && (v = !1), b[11] = n.components && n.components.Poster || r.Poster, b[11].prepare !== void 0 && b[11].prepare(), e = s[6], l[11] = {}, s[11] = this.element({ parent: e || "root" }, v === !0 ? _ : t), l[11].holder = !0, l[11].interactive = b[11].needsInteractive, l[11].show = !!t.s3, l[11].item = t.s3 || t.none, l[11].left = 488, l[11].focused = !1, m[11] = [], b[11] !== void 0 && b[11][Symbol.for("config")].props !== void 0) {
+				let e = b[11][Symbol.for("config")].props;
+				Array.isArray(e) === !1 && (e = Object.keys(b[11][Symbol.for("config")].props));
+				for (let t = 0; t < e.length; t++) {
+					let n = e[t];
+					c.indexOf(n) === -1 && (delete l[11][n], m[11].push(n));
+				}
+			}
+			if (s[11].populate(l[11]), v === !0 && --y, e = s[11], d[12] = {}, g = !!t.s3, Array.isArray(g) === !0 && (g = a(g).slice(0)), d[12].show = g, g = t.s3 || t.none, Array.isArray(g) === !0 && (g = a(g).slice(0)), d[12].item = g, d[12].left = 488, g = !1, Array.isArray(g) === !0 && (g = a(g).slice(0)), d[12].focused = g, h = d[12].is || "Poster", r[12], typeof h == "string") {
+				if (r[12] = n.components && n.components[h] || r[h], !r[12]) throw Error("Component \"Poster\" not found");
+			} else typeof h == "function" && h[Symbol.for("isComponent")] === !0 && (r[12] = h);
+			if (s[12] = r[12].call(null, { props: d[12] }, s[11], t), s[12][Symbol.for("slots")][0] ? (e = s[12][Symbol.for("slots")][0], _ = s[12], v = !0) : e = s[12][Symbol.for("children")][0], v === !0 && y === 0 && (v = !1), b[13] = n.components && n.components.Poster || r.Poster, b[13].prepare !== void 0 && b[13].prepare(), e = s[6], l[13] = {}, s[13] = this.element({ parent: e || "root" }, v === !0 ? _ : t), l[13].holder = !0, l[13].interactive = b[13].needsInteractive, l[13].show = !!t.s4, l[13].item = t.s4 || t.none, l[13].left = 732, l[13].focused = !1, m[13] = [], b[13] !== void 0 && b[13][Symbol.for("config")].props !== void 0) {
+				let e = b[13][Symbol.for("config")].props;
+				Array.isArray(e) === !1 && (e = Object.keys(b[13][Symbol.for("config")].props));
+				for (let t = 0; t < e.length; t++) {
+					let n = e[t];
+					c.indexOf(n) === -1 && (delete l[13][n], m[13].push(n));
+				}
+			}
+			if (s[13].populate(l[13]), v === !0 && --y, e = s[13], d[14] = {}, g = !!t.s4, Array.isArray(g) === !0 && (g = a(g).slice(0)), d[14].show = g, g = t.s4 || t.none, Array.isArray(g) === !0 && (g = a(g).slice(0)), d[14].item = g, d[14].left = 732, g = !1, Array.isArray(g) === !0 && (g = a(g).slice(0)), d[14].focused = g, h = d[14].is || "Poster", r[14], typeof h == "string") {
+				if (r[14] = n.components && n.components[h] || r[h], !r[14]) throw Error("Component \"Poster\" not found");
+			} else typeof h == "function" && h[Symbol.for("isComponent")] === !0 && (r[14] = h);
+			if (s[14] = r[14].call(null, { props: d[14] }, s[13], t), s[14][Symbol.for("slots")][0] ? (e = s[14][Symbol.for("slots")][0], _ = s[14], v = !0) : e = s[14][Symbol.for("children")][0], v === !0 && y === 0 && (v = !1), b[15] = n.components && n.components.Poster || r.Poster, b[15].prepare !== void 0 && b[15].prepare(), e = s[6], l[15] = {}, s[15] = this.element({ parent: e || "root" }, v === !0 ? _ : t), l[15].holder = !0, l[15].interactive = b[15].needsInteractive, l[15].show = !!t.s5, l[15].item = t.s5 || t.none, l[15].left = 976, l[15].focused = !1, m[15] = [], b[15] !== void 0 && b[15][Symbol.for("config")].props !== void 0) {
+				let e = b[15][Symbol.for("config")].props;
+				Array.isArray(e) === !1 && (e = Object.keys(b[15][Symbol.for("config")].props));
+				for (let t = 0; t < e.length; t++) {
+					let n = e[t];
+					c.indexOf(n) === -1 && (delete l[15][n], m[15].push(n));
+				}
+			}
+			if (s[15].populate(l[15]), v === !0 && --y, e = s[15], d[16] = {}, g = !!t.s5, Array.isArray(g) === !0 && (g = a(g).slice(0)), d[16].show = g, g = t.s5 || t.none, Array.isArray(g) === !0 && (g = a(g).slice(0)), d[16].item = g, d[16].left = 976, g = !1, Array.isArray(g) === !0 && (g = a(g).slice(0)), d[16].focused = g, h = d[16].is || "Poster", r[16], typeof h == "string") {
+				if (r[16] = n.components && n.components[h] || r[h], !r[16]) throw Error("Component \"Poster\" not found");
+			} else typeof h == "function" && h[Symbol.for("isComponent")] === !0 && (r[16] = h);
+			if (s[16] = r[16].call(null, { props: d[16] }, s[15], t), s[16][Symbol.for("slots")][0] ? (e = s[16][Symbol.for("slots")][0], _ = s[16], v = !0) : e = s[16][Symbol.for("children")][0], v === !0 && y === 0 && (v = !1), b[17] = n.components && n.components.Poster || r.Poster, b[17].prepare !== void 0 && b[17].prepare(), e = s[6], l[17] = {}, s[17] = this.element({ parent: e || "root" }, v === !0 ? _ : t), l[17].holder = !0, l[17].interactive = b[17].needsInteractive, l[17].show = !!t.s6, l[17].item = t.s6 || t.none, l[17].left = 1220, l[17].focused = !1, m[17] = [], b[17] !== void 0 && b[17][Symbol.for("config")].props !== void 0) {
+				let e = b[17][Symbol.for("config")].props;
+				Array.isArray(e) === !1 && (e = Object.keys(b[17][Symbol.for("config")].props));
+				for (let t = 0; t < e.length; t++) {
+					let n = e[t];
+					c.indexOf(n) === -1 && (delete l[17][n], m[17].push(n));
+				}
+			}
+			if (s[17].populate(l[17]), v === !0 && --y, e = s[17], d[18] = {}, g = !!t.s6, Array.isArray(g) === !0 && (g = a(g).slice(0)), d[18].show = g, g = t.s6 || t.none, Array.isArray(g) === !0 && (g = a(g).slice(0)), d[18].item = g, d[18].left = 1220, g = !1, Array.isArray(g) === !0 && (g = a(g).slice(0)), d[18].focused = g, h = d[18].is || "Poster", r[18], typeof h == "string") {
+				if (r[18] = n.components && n.components[h] || r[h], !r[18]) throw Error("Component \"Poster\" not found");
+			} else typeof h == "function" && h[Symbol.for("isComponent")] === !0 && (r[18] = h);
+			if (s[18] = r[18].call(null, { props: d[18] }, s[17], t), s[18][Symbol.for("slots")][0] ? (e = s[18][Symbol.for("slots")][0], _ = s[18], v = !0) : e = s[18][Symbol.for("children")][0], v === !0 && y === 0 && (v = !1), b[19] = n.components && n.components.Poster || r.Poster, b[19].prepare !== void 0 && b[19].prepare(), e = s[6], l[19] = {}, s[19] = this.element({ parent: e || "root" }, v === !0 ? _ : t), l[19].holder = !0, l[19].interactive = b[19].needsInteractive, l[19].show = !!t.s7, l[19].item = t.s7 || t.none, l[19].left = 1464, l[19].focused = !1, m[19] = [], b[19] !== void 0 && b[19][Symbol.for("config")].props !== void 0) {
+				let e = b[19][Symbol.for("config")].props;
+				Array.isArray(e) === !1 && (e = Object.keys(b[19][Symbol.for("config")].props));
+				for (let t = 0; t < e.length; t++) {
+					let n = e[t];
+					c.indexOf(n) === -1 && (delete l[19][n], m[19].push(n));
+				}
+			}
+			if (s[19].populate(l[19]), v === !0 && --y, e = s[19], d[20] = {}, g = !!t.s7, Array.isArray(g) === !0 && (g = a(g).slice(0)), d[20].show = g, g = t.s7 || t.none, Array.isArray(g) === !0 && (g = a(g).slice(0)), d[20].item = g, d[20].left = 1464, g = !1, Array.isArray(g) === !0 && (g = a(g).slice(0)), d[20].focused = g, h = d[20].is || "Poster", r[20], typeof h == "string") {
+				if (r[20] = n.components && n.components[h] || r[h], !r[20]) throw Error("Component \"Poster\" not found");
+			} else typeof h == "function" && h[Symbol.for("isComponent")] === !0 && (r[20] = h);
+			if (s[20] = r[20].call(null, { props: d[20] }, s[19], t), s[20][Symbol.for("slots")][0] ? (e = s[20][Symbol.for("slots")][0], _ = s[20], v = !0) : e = s[20][Symbol.for("children")][0], v === !0 && y === 0 && (v = !1), b[21] = n.components && n.components.Poster || r.Poster, b[21].prepare !== void 0 && b[21].prepare(), e = s[6], l[21] = {}, s[21] = this.element({ parent: e || "root" }, v === !0 ? _ : t), l[21].holder = !0, l[21].interactive = b[21].needsInteractive, l[21].show = !!t.s8, l[21].item = t.s8 || t.none, l[21].left = 1708, l[21].focused = !1, m[21] = [], b[21] !== void 0 && b[21][Symbol.for("config")].props !== void 0) {
+				let e = b[21][Symbol.for("config")].props;
+				Array.isArray(e) === !1 && (e = Object.keys(b[21][Symbol.for("config")].props));
+				for (let t = 0; t < e.length; t++) {
+					let n = e[t];
+					c.indexOf(n) === -1 && (delete l[21][n], m[21].push(n));
+				}
+			}
+			if (s[21].populate(l[21]), v === !0 && --y, e = s[21], d[22] = {}, g = !!t.s8, Array.isArray(g) === !0 && (g = a(g).slice(0)), d[22].show = g, g = t.s8 || t.none, Array.isArray(g) === !0 && (g = a(g).slice(0)), d[22].item = g, d[22].left = 1708, g = !1, Array.isArray(g) === !0 && (g = a(g).slice(0)), d[22].focused = g, h = d[22].is || "Poster", r[22], typeof h == "string") {
+				if (r[22] = n.components && n.components[h] || r[h], !r[22]) throw Error("Component \"Poster\" not found");
+			} else typeof h == "function" && h[Symbol.for("isComponent")] === !0 && (r[22] = h);
+			if (s[22] = r[22].call(null, { props: d[22] }, s[21], t), s[22][Symbol.for("slots")][0] ? (e = s[22][Symbol.for("slots")][0], _ = s[22], v = !0) : e = s[22][Symbol.for("children")][0], v === !0 && y === 0 && (v = !1), b[23] = n.components && n.components.Poster || r.Poster, b[23].prepare !== void 0 && b[23].prepare(), e = s[6], l[23] = {}, s[23] = this.element({ parent: e || "root" }, v === !0 ? _ : t), l[23].holder = !0, l[23].interactive = b[23].needsInteractive, l[23].show = !!t.s9, l[23].item = t.s9 || t.none, l[23].left = 1952, l[23].focused = !1, m[23] = [], b[23] !== void 0 && b[23][Symbol.for("config")].props !== void 0) {
+				let e = b[23][Symbol.for("config")].props;
+				Array.isArray(e) === !1 && (e = Object.keys(b[23][Symbol.for("config")].props));
+				for (let t = 0; t < e.length; t++) {
+					let n = e[t];
+					c.indexOf(n) === -1 && (delete l[23][n], m[23].push(n));
+				}
+			}
+			if (s[23].populate(l[23]), v === !0 && --y, e = s[23], d[24] = {}, g = !!t.s9, Array.isArray(g) === !0 && (g = a(g).slice(0)), d[24].show = g, g = t.s9 || t.none, Array.isArray(g) === !0 && (g = a(g).slice(0)), d[24].item = g, d[24].left = 1952, g = !1, Array.isArray(g) === !0 && (g = a(g).slice(0)), d[24].focused = g, h = d[24].is || "Poster", r[24], typeof h == "string") {
+				if (r[24] = n.components && n.components[h] || r[h], !r[24]) throw Error("Component \"Poster\" not found");
+			} else typeof h == "function" && h[Symbol.for("isComponent")] === !0 && (r[24] = h);
+			if (s[24] = r[24].call(null, { props: d[24] }, s[23], t), s[24][Symbol.for("slots")][0] ? (e = s[24][Symbol.for("slots")][0], _ = s[24], v = !0) : e = s[24][Symbol.for("children")][0], v === !0 && y === 0 && (v = !1), b[25] = n.components && n.components.Poster || r.Poster, b[25].prepare !== void 0 && b[25].prepare(), e = s[5], l[25] = {}, s[25] = this.element({ parent: e || "root" }, v === !0 ? _ : t), l[25].holder = !0, l[25].interactive = b[25].needsInteractive, l[25].show = !!t.cur, l[25].item = t.cur || t.none, l[25].left = 0, l[25].focused = !!t.active, l[25].frame = !!t.active, l[25].open = !!(t.open && t.active), l[25].wide = t.active ? t.wide : "", l[25].logo = t.active ? t.logo : "", l[25].info = t.active ? t.info : "", m[25] = [], b[25] !== void 0 && b[25][Symbol.for("config")].props !== void 0) {
+				let e = b[25][Symbol.for("config")].props;
+				Array.isArray(e) === !1 && (e = Object.keys(b[25][Symbol.for("config")].props));
+				for (let t = 0; t < e.length; t++) {
+					let n = e[t];
+					c.indexOf(n) === -1 && (delete l[25][n], m[25].push(n));
+				}
+			}
+			if (s[25].populate(l[25]), v === !0 && --y, e = s[25], d[26] = {}, g = !!t.cur, Array.isArray(g) === !0 && (g = a(g).slice(0)), d[26].show = g, g = t.cur || t.none, Array.isArray(g) === !0 && (g = a(g).slice(0)), d[26].item = g, d[26].left = 0, g = !!t.active, Array.isArray(g) === !0 && (g = a(g).slice(0)), d[26].focused = g, g = !!t.active, Array.isArray(g) === !0 && (g = a(g).slice(0)), d[26].frame = g, g = !!(t.open && t.active), Array.isArray(g) === !0 && (g = a(g).slice(0)), d[26].open = g, g = t.active ? t.wide : "", Array.isArray(g) === !0 && (g = a(g).slice(0)), d[26].wide = g, g = t.active ? t.logo : "", Array.isArray(g) === !0 && (g = a(g).slice(0)), d[26].logo = g, g = t.active ? t.info : "", Array.isArray(g) === !0 && (g = a(g).slice(0)), d[26].info = g, h = d[26].is || "Poster", r[26], typeof h == "string") {
+				if (r[26] = n.components && n.components[h] || r[h], !r[26]) throw Error("Component \"Poster\" not found");
+			} else typeof h == "function" && h[Symbol.for("isComponent")] === !0 && (r[26] = h);
+			return s[26] = r[26].call(null, { props: d[26] }, s[25], t), s[26][Symbol.for("slots")][0] ? (e = s[26][Symbol.for("slots")][0], _ = s[26], v = !0) : e = s[26][Symbol.for("children")][0], v === !0 && y === 0 && (v = !1), {
 				elms: s,
 				cleanup: () => {
-					g = null, _ = null, e = null, f[3].length = 0, b[3] = null, d[4] = null, r[4] = null, C = null, u[3]([], s, f[3]), u[3] = null, w = null, T = null, E = null, D = null, O = null, k = null, A = null, j = null, M = null, N = null, P = null, F = null, t = null, b.length = 0, s.length = 0, r.length = 0, l.length = 0, u.length = 0, d.length = 0, m.length = 0;
+					g = null, _ = null, e = null, f[3].length = 0, b[3] = null, d[4] = null, r[4] = null, C = null, u[3]([], s, f[3]), u[3] = null, w = null, T = null, E = null, D = null, O = null, k = null, A = null, j = null, M = null, N = null, P = null, F = null, I = null, L = null, b[7] = null, d[8] = null, r[8] = null, b[9] = null, d[10] = null, r[10] = null, b[11] = null, d[12] = null, r[12] = null, b[13] = null, d[14] = null, r[14] = null, b[15] = null, d[16] = null, r[16] = null, b[17] = null, d[18] = null, r[18] = null, b[19] = null, d[20] = null, r[20] = null, b[21] = null, d[22] = null, r[22] = null, b[23] = null, d[24] = null, r[24] = null, b[25] = null, d[26] = null, r[26] = null, t = null, b.length = 0, s.length = 0, r.length = 0, l.length = 0, u.length = 0, d.length = 0, m.length = 0;
 				},
 				skips: m
 			};
@@ -10650,6 +11919,226 @@ var Cu = null, wu = null, Tu = null, Eu = !1, Du = null, Ou = null, ku = null, A
 					duration: 260,
 					easing: "cubic-bezier(.2,.8,.2,1)"
 				} });
+			},
+			function(e, t, n, r, i, a, o) {
+				t[5].set("show", !!e.loop);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[6].set("x", { transition: {
+					value: e.slide + (e.active ? 611 : 244),
+					duration: e.slideMs,
+					easing: "cubic-bezier(.2,.8,.2,1)"
+				} });
+			},
+			function(e, t, n, r, i, a, o) {
+				(a === void 0 || a[7] === void 0 || a[7].indexOf("show") === -1) && t[7].set("show", !!e.s1);
+			},
+			function(e, t, n, r, i, a, o) {
+				(a === void 0 || a[7] === void 0 || a[7].indexOf("item") === -1) && t[7].set("item", e.s1 || e.none);
+			},
+			function(e, t, n, r, i, a, o) {
+				(a === void 0 || a[7] === void 0 || a[7].indexOf("focused") === -1) && t[7].set("focused", !1);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[8][Symbol.for("props")].show = !!e.s1;
+			},
+			function(e, t, n, r, i, a, o) {
+				t[8][Symbol.for("props")].item = e.s1 || e.none;
+			},
+			function(e, t, n, r, i, a, o) {
+				t[8][Symbol.for("props")].focused = !1;
+			},
+			function(e, t, n, r, i, a, o) {
+				(a === void 0 || a[9] === void 0 || a[9].indexOf("show") === -1) && t[9].set("show", !!e.s2);
+			},
+			function(e, t, n, r, i, a, o) {
+				(a === void 0 || a[9] === void 0 || a[9].indexOf("item") === -1) && t[9].set("item", e.s2 || e.none);
+			},
+			function(e, t, n, r, i, a, o) {
+				(a === void 0 || a[9] === void 0 || a[9].indexOf("focused") === -1) && t[9].set("focused", !1);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[10][Symbol.for("props")].show = !!e.s2;
+			},
+			function(e, t, n, r, i, a, o) {
+				t[10][Symbol.for("props")].item = e.s2 || e.none;
+			},
+			function(e, t, n, r, i, a, o) {
+				t[10][Symbol.for("props")].focused = !1;
+			},
+			function(e, t, n, r, i, a, o) {
+				(a === void 0 || a[11] === void 0 || a[11].indexOf("show") === -1) && t[11].set("show", !!e.s3);
+			},
+			function(e, t, n, r, i, a, o) {
+				(a === void 0 || a[11] === void 0 || a[11].indexOf("item") === -1) && t[11].set("item", e.s3 || e.none);
+			},
+			function(e, t, n, r, i, a, o) {
+				(a === void 0 || a[11] === void 0 || a[11].indexOf("focused") === -1) && t[11].set("focused", !1);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[12][Symbol.for("props")].show = !!e.s3;
+			},
+			function(e, t, n, r, i, a, o) {
+				t[12][Symbol.for("props")].item = e.s3 || e.none;
+			},
+			function(e, t, n, r, i, a, o) {
+				t[12][Symbol.for("props")].focused = !1;
+			},
+			function(e, t, n, r, i, a, o) {
+				(a === void 0 || a[13] === void 0 || a[13].indexOf("show") === -1) && t[13].set("show", !!e.s4);
+			},
+			function(e, t, n, r, i, a, o) {
+				(a === void 0 || a[13] === void 0 || a[13].indexOf("item") === -1) && t[13].set("item", e.s4 || e.none);
+			},
+			function(e, t, n, r, i, a, o) {
+				(a === void 0 || a[13] === void 0 || a[13].indexOf("focused") === -1) && t[13].set("focused", !1);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[14][Symbol.for("props")].show = !!e.s4;
+			},
+			function(e, t, n, r, i, a, o) {
+				t[14][Symbol.for("props")].item = e.s4 || e.none;
+			},
+			function(e, t, n, r, i, a, o) {
+				t[14][Symbol.for("props")].focused = !1;
+			},
+			function(e, t, n, r, i, a, o) {
+				(a === void 0 || a[15] === void 0 || a[15].indexOf("show") === -1) && t[15].set("show", !!e.s5);
+			},
+			function(e, t, n, r, i, a, o) {
+				(a === void 0 || a[15] === void 0 || a[15].indexOf("item") === -1) && t[15].set("item", e.s5 || e.none);
+			},
+			function(e, t, n, r, i, a, o) {
+				(a === void 0 || a[15] === void 0 || a[15].indexOf("focused") === -1) && t[15].set("focused", !1);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[16][Symbol.for("props")].show = !!e.s5;
+			},
+			function(e, t, n, r, i, a, o) {
+				t[16][Symbol.for("props")].item = e.s5 || e.none;
+			},
+			function(e, t, n, r, i, a, o) {
+				t[16][Symbol.for("props")].focused = !1;
+			},
+			function(e, t, n, r, i, a, o) {
+				(a === void 0 || a[17] === void 0 || a[17].indexOf("show") === -1) && t[17].set("show", !!e.s6);
+			},
+			function(e, t, n, r, i, a, o) {
+				(a === void 0 || a[17] === void 0 || a[17].indexOf("item") === -1) && t[17].set("item", e.s6 || e.none);
+			},
+			function(e, t, n, r, i, a, o) {
+				(a === void 0 || a[17] === void 0 || a[17].indexOf("focused") === -1) && t[17].set("focused", !1);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[18][Symbol.for("props")].show = !!e.s6;
+			},
+			function(e, t, n, r, i, a, o) {
+				t[18][Symbol.for("props")].item = e.s6 || e.none;
+			},
+			function(e, t, n, r, i, a, o) {
+				t[18][Symbol.for("props")].focused = !1;
+			},
+			function(e, t, n, r, i, a, o) {
+				(a === void 0 || a[19] === void 0 || a[19].indexOf("show") === -1) && t[19].set("show", !!e.s7);
+			},
+			function(e, t, n, r, i, a, o) {
+				(a === void 0 || a[19] === void 0 || a[19].indexOf("item") === -1) && t[19].set("item", e.s7 || e.none);
+			},
+			function(e, t, n, r, i, a, o) {
+				(a === void 0 || a[19] === void 0 || a[19].indexOf("focused") === -1) && t[19].set("focused", !1);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[20][Symbol.for("props")].show = !!e.s7;
+			},
+			function(e, t, n, r, i, a, o) {
+				t[20][Symbol.for("props")].item = e.s7 || e.none;
+			},
+			function(e, t, n, r, i, a, o) {
+				t[20][Symbol.for("props")].focused = !1;
+			},
+			function(e, t, n, r, i, a, o) {
+				(a === void 0 || a[21] === void 0 || a[21].indexOf("show") === -1) && t[21].set("show", !!e.s8);
+			},
+			function(e, t, n, r, i, a, o) {
+				(a === void 0 || a[21] === void 0 || a[21].indexOf("item") === -1) && t[21].set("item", e.s8 || e.none);
+			},
+			function(e, t, n, r, i, a, o) {
+				(a === void 0 || a[21] === void 0 || a[21].indexOf("focused") === -1) && t[21].set("focused", !1);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[22][Symbol.for("props")].show = !!e.s8;
+			},
+			function(e, t, n, r, i, a, o) {
+				t[22][Symbol.for("props")].item = e.s8 || e.none;
+			},
+			function(e, t, n, r, i, a, o) {
+				t[22][Symbol.for("props")].focused = !1;
+			},
+			function(e, t, n, r, i, a, o) {
+				(a === void 0 || a[23] === void 0 || a[23].indexOf("show") === -1) && t[23].set("show", !!e.s9);
+			},
+			function(e, t, n, r, i, a, o) {
+				(a === void 0 || a[23] === void 0 || a[23].indexOf("item") === -1) && t[23].set("item", e.s9 || e.none);
+			},
+			function(e, t, n, r, i, a, o) {
+				(a === void 0 || a[23] === void 0 || a[23].indexOf("focused") === -1) && t[23].set("focused", !1);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[24][Symbol.for("props")].show = !!e.s9;
+			},
+			function(e, t, n, r, i, a, o) {
+				t[24][Symbol.for("props")].item = e.s9 || e.none;
+			},
+			function(e, t, n, r, i, a, o) {
+				t[24][Symbol.for("props")].focused = !1;
+			},
+			function(e, t, n, r, i, a, o) {
+				(a === void 0 || a[25] === void 0 || a[25].indexOf("show") === -1) && t[25].set("show", !!e.cur);
+			},
+			function(e, t, n, r, i, a, o) {
+				(a === void 0 || a[25] === void 0 || a[25].indexOf("item") === -1) && t[25].set("item", e.cur || e.none);
+			},
+			function(e, t, n, r, i, a, o) {
+				(a === void 0 || a[25] === void 0 || a[25].indexOf("focused") === -1) && t[25].set("focused", !!e.active);
+			},
+			function(e, t, n, r, i, a, o) {
+				(a === void 0 || a[25] === void 0 || a[25].indexOf("frame") === -1) && t[25].set("frame", !!e.active);
+			},
+			function(e, t, n, r, i, a, o) {
+				(a === void 0 || a[25] === void 0 || a[25].indexOf("open") === -1) && t[25].set("open", !!(e.open && e.active));
+			},
+			function(e, t, n, r, i, a, o) {
+				(a === void 0 || a[25] === void 0 || a[25].indexOf("wide") === -1) && t[25].set("wide", e.active ? e.wide : "");
+			},
+			function(e, t, n, r, i, a, o) {
+				(a === void 0 || a[25] === void 0 || a[25].indexOf("logo") === -1) && t[25].set("logo", e.active ? e.logo : "");
+			},
+			function(e, t, n, r, i, a, o) {
+				(a === void 0 || a[25] === void 0 || a[25].indexOf("info") === -1) && t[25].set("info", e.active ? e.info : "");
+			},
+			function(e, t, n, r, i, a, o) {
+				t[26][Symbol.for("props")].show = !!e.cur;
+			},
+			function(e, t, n, r, i, a, o) {
+				t[26][Symbol.for("props")].item = e.cur || e.none;
+			},
+			function(e, t, n, r, i, a, o) {
+				t[26][Symbol.for("props")].focused = !!e.active;
+			},
+			function(e, t, n, r, i, a, o) {
+				t[26][Symbol.for("props")].frame = !!e.active;
+			},
+			function(e, t, n, r, i, a, o) {
+				t[26][Symbol.for("props")].open = !!(e.open && e.active);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[26][Symbol.for("props")].wide = e.active ? e.wide : "";
+			},
+			function(e, t, n, r, i, a, o) {
+				t[26][Symbol.for("props")].logo = e.active ? e.logo : "";
+			},
+			function(e, t, n, r, i, a, o) {
+				t[26][Symbol.for("props")].info = e.active ? e.info : "";
 			}
 		],
 		context: {},
@@ -10664,17 +12153,69 @@ var Cu = null, wu = null, Tu = null, Eu = !1, Du = null, Ou = null, ku = null, A
 		"col",
 		"open",
 		"wide",
-		"logo"
+		"logo",
+		"info",
+		"loop"
 	],
+	state() {
+		return {
+			slide: 0,
+			slideMs: 0,
+			slideT: 0,
+			none: qd
+		};
+	},
+	watch: { col(e, t) {
+		this.loop && typeof t == "number" && e !== t && (this.slideMs = 0, this.slide = (e - t) * 244, clearTimeout(this.slideT), this.slideT = setTimeout(() => {
+			this.slideMs = 320, this.slide = 0;
+		}, 20));
+	} },
+	methods: { at(e) {
+		let t = this.items.length;
+		return this.loop && t ? Gd(this.items[Ju(this.col + e, t)]) : null;
+	} },
 	computed: {
 		step() {
-			return this.items && this.items.length, this.items.length && this.items[0].rank ? 364 : Iu;
+			return this.items && this.items.length, this.items.length && this.items[0].rank ? 364 : Kd;
 		},
 		offset() {
 			return this.col, this.items && this.items.length, this.step, 96 - Math.max(0, Math.min(this.col, this.items.length - 1)) * this.step;
+		},
+		flat() {
+			return this.loop, this.items, this.loop ? [] : this.items;
+		},
+		cur() {
+			return this.at(0);
+		},
+		s1() {
+			return this.at(1);
+		},
+		s2() {
+			return this.at(2);
+		},
+		s3() {
+			return this.at(3);
+		},
+		s4() {
+			return this.at(4);
+		},
+		s5() {
+			return this.at(5);
+		},
+		s6() {
+			return this.at(6);
+		},
+		s7() {
+			return this.at(7);
+		},
+		s8() {
+			return this.at(8);
+		},
+		s9() {
+			return this.at(9);
 		}
 	}
-}), Ru = Pu.Component("Tile", {
+}), Yd = Iu.Component("Tile", {
 	code: {
 		render: function(e, t, n, r, i, a, o) {
 			let s = [], c = [], l = [], u = [], d = [], f = [];
@@ -10692,10 +12233,10 @@ var Cu = null, wu = null, Tu = null, Eu = !1, Du = null, Ou = null, ku = null, A
 				value: t.line,
 				duration: t.line ? 4200 : 0,
 				easing: "linear"
-			} }, c[6].h = 4, c[6].rounded = 2, c[6].color = "0xffffffcc", s[6].populate(c[6]), e = s[1], c[7] = {}, s[7] = this.element({ parent: e || "root" }, t), c[7].show = !!t.item.pic, c[7].w = 400, c[7].h = 110, c[7].y = 115, c[7].rounded = 18, c[7].color = "{top: '0x00000000', bottom: '0x00000070'}", s[7].populate(c[7]), e = s[1], c[8] = {}, s[8] = this.element({ parent: e || "root" }, t), c[8].show = !(!t.item.logo || t.picA), c[8].x = 200 - t.lw / 2, c[8].y = 112 - t.lh / 2, c[8].w = t.lw, c[8].h = t.lh, c[8].src = t.item.logo, c[8]["@loaded"] = t.fit && t.fit.bind(t), s[8].populate(c[8]), e = s[1], c[9] = {}, s[9] = this.element({ parent: e || "root" }, t), c[9].show = !!(t.item.logo && t.picA), c[9].x = 16, c[9].y = 146, c[9].w = 56, c[9].h = 56, c[9].rounded = 14, c[9].src = t.item.logo, s[9].populate(c[9]), e = s[1], c[10] = {}, s[10] = this.element({ parent: e || "root" }, t), c[10].show = !!t.item.emoji, c[10].x = 22, c[10].y = 18, c[10].w = 60, c[10].h = 60, c[10].src = t.item.emoji, s[10].populate(c[10]), e = s[1], c[11] = {}, s[11] = this.element({ parent: e || "root" }, t), c[11].show = !!t.focused, c[11].w = 400, c[11].h = 225, c[11].clipping = !0, s[11].populate(c[11]), e = s[11], c[12] = {}, s[12] = this.element({ parent: e || "root" }, t), c[12].x = { transition: {
+			} }, c[6].h = 4, c[6].rounded = 2, c[6].color = "0xffffffcc", s[6].populate(c[6]), e = s[1], c[7] = {}, s[7] = this.element({ parent: e || "root" }, t), c[7].show = !!(t.item.pic || t.picA), c[7].w = 400, c[7].h = 140, c[7].y = 85, c[7].rounded = 18, c[7].color = "{top: '0x00000000', bottom: '0x000000c0'}", s[7].populate(c[7]), e = s[1], c[8] = {}, s[8] = this.element({ parent: e || "root" }, t), c[8].show = !!(t.item.plate && t.item.logo && !t.picA), c[8].x = 200 - t.lw / 2 - 14, c[8].y = 112 - t.lh / 2 - 10, c[8].w = t.lw + 28, c[8].h = t.lh + 20, c[8].rounded = 12, c[8].color = "0xffffffe6", s[8].populate(c[8]), e = s[1], c[9] = {}, s[9] = this.element({ parent: e || "root" }, t), c[9].show = !(!t.item.logo || t.picA), c[9].x = 200 - t.lw / 2, c[9].y = 112 - t.lh / 2, c[9].w = t.lw, c[9].h = t.lh, c[9].src = t.item.logo, c[9]["@loaded"] = t.fit && t.fit.bind(t), s[9].populate(c[9]), e = s[1], c[10] = {}, s[10] = this.element({ parent: e || "root" }, t), c[10].show = !!(t.item.logo && t.picA), c[10].x = 16, c[10].y = 18, c[10].w = 60, c[10].h = 60, c[10].rounded = 14, c[10].src = t.item.logo, s[10].populate(c[10]), e = s[1], c[11] = {}, s[11] = this.element({ parent: e || "root" }, t), c[11].show = !!t.item.emoji, c[11].x = 22, c[11].y = 18, c[11].w = 60, c[11].h = 60, c[11].src = t.item.emoji, s[11].populate(c[11]), e = s[1], c[12] = {}, s[12] = this.element({ parent: e || "root" }, t), c[12].show = !t.item.label && !t.item.logoOnly && !t.item.scene, c[12].content = t.now || t.item.name, c[12].x = 20, c[12].y = 166, c[12].size = 30, c[12].maxwidth = 360, c[12].maxlines = 1, c[12].font = "lumio", c[12].color = "0xffffffff", c[12].__textnode = !0, s[12].populate(c[12]), e = s[1], c[13] = {}, s[13] = this.element({ parent: e || "root" }, t), c[13].show = !!(!t.item.label && !t.item.logoOnly && !t.item.scene && (t.picA ? t.item.name : t.item.sub)), c[13].content = t.picA ? t.item.name : t.item.sub, c[13].x = 20, c[13].y = 200, c[13].size = 18, c[13].maxwidth = 360, c[13].maxlines = 1, c[13].font = "lumio", c[13].color = "0xffffffc8", c[13].__textnode = !0, s[13].populate(c[13]), e = s[1], c[14] = {}, s[14] = this.element({ parent: e || "root" }, t), c[14].show = !!t.focused, c[14].w = 400, c[14].h = 225, c[14].clipping = !0, s[14].populate(c[14]), e = s[14], c[15] = {}, s[15] = this.element({ parent: e || "root" }, t), c[15].x = { transition: {
 				value: t.sheen,
 				duration: t.sheen < 0 ? 0 : 1100
-			} }, c[12].y = "-60", c[12].w = 70, c[12].h = 345, c[12].rotation = .35, c[12].color = "{left: '0xffffff00', right: '0xffffff26'}", s[12].populate(c[12]), e = s[1], c[13] = {}, s[13] = this.element({ parent: e || "root" }, t), c[13].show = !!t.focused, c[13].w = 400, c[13].h = 225, c[13].rounded = 18, c[13].color = "0x00000001", c[13].border = "{w: 5, color: '0xffffffff'}", s[13].populate(c[13]), e = s[0], c[14] = {}, s[14] = this.element({ parent: e || "root" }, t), c[14].content = t.item.name, c[14].y = 242, c[14].size = 26, c[14].maxwidth = 400, c[14].maxlines = 1, c[14].font = "lumio", c[14].color = t.focused ? "0xffffffff" : "0xdcdce6ff", c[14].__textnode = !0, s[14].populate(c[14]), e = s[0], c[15] = {}, s[15] = this.element({ parent: e || "root" }, t), c[15].show = !!(t.now || t.item.sub), c[15].content = t.now || t.item.sub, c[15].y = 278, c[15].size = 20, c[15].maxwidth = 400, c[15].maxlines = 1, c[15].font = "lumio", c[15].color = "0xb4b4c4ff", c[15].__textnode = !0, s[15].populate(c[15]), {
+			} }, c[15].y = "-60", c[15].w = 70, c[15].h = 345, c[15].rotation = .35, c[15].color = "{left: '0xffffff00', right: '0xffffff26'}", s[15].populate(c[15]), e = s[1], c[16] = {}, s[16] = this.element({ parent: e || "root" }, t), c[16].show = !!t.focused, c[16].w = 400, c[16].h = 225, c[16].rounded = 18, c[16].color = "0x00000001", c[16].border = "{w: 5, color: '0xffffffff'}", s[16].populate(c[16]), {
 				elms: s,
 				cleanup: () => {
 					e = null, t = null, f.length = 0, s.length = 0, r.length = 0, c.length = 0, l.length = 0, u.length = 0, d.length = 0;
@@ -10755,61 +12296,76 @@ var Cu = null, wu = null, Tu = null, Eu = !1, Du = null, Ou = null, ku = null, A
 				} });
 			},
 			function(e, t, n, r, i, a, o) {
-				t[7].set("show", !!e.item.pic);
+				t[7].set("show", !!(e.item.pic || e.picA));
 			},
 			function(e, t, n, r, i, a, o) {
-				t[8].set("show", !(!e.item.logo || e.picA));
+				t[8].set("show", !!(e.item.plate && e.item.logo && !e.picA));
 			},
 			function(e, t, n, r, i, a, o) {
-				t[8].set("x", 200 - e.lw / 2);
+				t[8].set("x", 200 - e.lw / 2 - 14);
 			},
 			function(e, t, n, r, i, a, o) {
-				t[8].set("y", 112 - e.lh / 2);
+				t[8].set("y", 112 - e.lh / 2 - 10);
 			},
 			function(e, t, n, r, i, a, o) {
-				t[8].set("w", e.lw);
+				t[8].set("w", e.lw + 28);
 			},
 			function(e, t, n, r, i, a, o) {
-				t[8].set("h", e.lh);
+				t[8].set("h", e.lh + 20);
 			},
 			function(e, t, n, r, i, a, o) {
-				t[8].set("src", e.item.logo);
+				t[9].set("show", !(!e.item.logo || e.picA));
 			},
 			function(e, t, n, r, i, a, o) {
-				t[9].set("show", !!(e.item.logo && e.picA));
+				t[9].set("x", 200 - e.lw / 2);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[9].set("y", 112 - e.lh / 2);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[9].set("w", e.lw);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[9].set("h", e.lh);
 			},
 			function(e, t, n, r, i, a, o) {
 				t[9].set("src", e.item.logo);
 			},
 			function(e, t, n, r, i, a, o) {
-				t[10].set("show", !!e.item.emoji);
+				t[10].set("show", !!(e.item.logo && e.picA));
 			},
 			function(e, t, n, r, i, a, o) {
-				t[10].set("src", e.item.emoji);
+				t[10].set("src", e.item.logo);
 			},
 			function(e, t, n, r, i, a, o) {
-				t[11].set("show", !!e.focused);
+				t[11].set("show", !!e.item.emoji);
 			},
 			function(e, t, n, r, i, a, o) {
-				t[12].set("x", { transition: {
+				t[11].set("src", e.item.emoji);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[12].set("show", !e.item.label && !e.item.logoOnly && !e.item.scene);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[12].set("content", e.now || e.item.name);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[13].set("show", !!(!e.item.label && !e.item.logoOnly && !e.item.scene && (e.picA ? e.item.name : e.item.sub)));
+			},
+			function(e, t, n, r, i, a, o) {
+				t[13].set("content", e.picA ? e.item.name : e.item.sub);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[14].set("show", !!e.focused);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[15].set("x", { transition: {
 					value: e.sheen,
 					duration: e.sheen < 0 ? 0 : 1100
 				} });
 			},
 			function(e, t, n, r, i, a, o) {
-				t[13].set("show", !!e.focused);
-			},
-			function(e, t, n, r, i, a, o) {
-				t[14].set("content", e.item.name);
-			},
-			function(e, t, n, r, i, a, o) {
-				t[14].set("color", e.focused ? "0xffffffff" : "0xdcdce6ff");
-			},
-			function(e, t, n, r, i, a, o) {
-				t[15].set("show", !!(e.now || e.item.sub));
-			},
-			function(e, t, n, r, i, a, o) {
-				t[15].set("content", e.now || e.item.sub);
+				t[16].set("show", !!e.focused);
 			}
 		],
 		context: {},
@@ -10822,6 +12378,8 @@ var Cu = null, wu = null, Tu = null, Eu = !1, Du = null, Ou = null, ku = null, A
 	],
 	state() {
 		return {
+			labW: 200,
+			labH: 60,
 			lw: 220,
 			lh: 90,
 			sheen: -200,
@@ -10853,16 +12411,23 @@ var Cu = null, wu = null, Tu = null, Eu = !1, Du = null, Ou = null, ku = null, A
 			}, 40);
 		};
 		e.length < 2 || (n(), this.$setInterval(() => {
-			t = (t + 1) % e.length, this.showA ? this.picB = e[t].pic : this.picA = e[t].pic, this.showA = !this.showA, this.now = e[t].title, n();
+			window.LumioFast && window.LumioFast.asleep || (t = (t + 1) % e.length, this.showA ? this.picB = e[t].pic : this.picA = e[t].pic, this.showA = !this.showA, this.now = e[t].title, n());
 		}, 4200));
 	} },
-	methods: { fit(e) {
-		if (!e || !e.w || !e.h) return;
-		let t = Math.min(260 / e.w, 110 / e.h);
-		this.lw = Math.round(e.w * t), this.lh = Math.round(e.h * t);
-	} }
-}), zu = 424, Bu = Pu.Component("TileRow", {
-	components: { Tile: Ru },
+	methods: {
+		labFit(e) {
+			if (!e || !e.w || !e.h) return;
+			let t = Math.min(1, 370 / e.w);
+			this.labW = Math.round(e.w * t), this.labH = Math.round(e.h * t);
+		},
+		fit(e) {
+			if (!e || !e.w || !e.h) return;
+			let t = Math.min(260 / e.w, 110 / e.h);
+			this.lw = Math.round(e.w * t), this.lh = Math.round(e.h * t);
+		}
+	}
+}), Xd = 424, Zd = Iu.Component("TileRow", {
+	components: { Tile: Yd },
 	code: {
 		render: function(e, t, n, r, i, a, o) {
 			let s = [], c = /* @__PURE__ */ "parent.rotation.rich.w.h.x.y.z.zIndex.color.src.texture.image.map.frame.fit.rtt.mount.pivot.scale.show.alpha.rounded.border.shadow.shader.clipping.clipradius.overflow.font.size.maxwidth.maxheight.maxlines.textoverflow.letterspacing.lineheight.contain.align.content.placement.inspector-data.interactive".split("."), l = [], u = [], d = [], f = [], p = {}, m = [], h, g, _, v = !1, y = 0, b = [];
@@ -11000,647 +12565,17 @@ var Cu = null, wu = null, Tu = null, Eu = !1, Du = null, Ou = null, ku = null, A
 		"col"
 	],
 	computed: { offset() {
-		return this.col, this.items && this.items.length, 96 - Math.max(0, Math.min(this.col, this.items.length - 1)) * zu;
+		return this.col, this.items && this.items.length, 96 - Math.max(0, Math.min(this.col, this.items.length - 1)) * Xd;
 	} }
-}), Vu = (e) => {
-	try {
-		return (0, eval)(e);
-	} catch {
-		return;
-	}
-}, Z = new Proxy({}, { get: (e, t) => Vu(String(t)) }), Hu = [
-	["home", "home"],
-	["livetv", "livetv"],
-	["soccer", "soccer"],
-	["search", "search"],
-	["library", "library"],
-	["settings", null]
-];
-function Uu(e) {
-	e === "home" || e === "livetv" || (window.LumioFast && window.LumioFast.hide(), window.LumioTV && window.LumioTV.focusTab && window.LumioTV.focusTab(e)), location.hash = "#/" + e;
-}
-var Q = (e) => {
-	let t = Z.T;
-	return typeof t == "function" ? t(e) : e;
-};
-function Wu() {
-	let e = getComputedStyle(document.documentElement);
-	return {
-		bg: (e.getPropertyValue("--bg") || "#0B0B10").trim() || "#0B0B10",
-		accent: (e.getPropertyValue("--accent") || "#E11D48").trim() || "#E11D48"
-	};
-}
-var Gu = () => Z.IMG || "https://image.tmdb.org/t/p/", Ku = (e) => e.poster_path ? Gu() + "w342" + e.poster_path : "", qu = (e, t = "w1280") => e.backdrop_path ? Gu() + t + e.backdrop_path : "", Ju = (e) => Z.titleOf ? Z.titleOf(e) : e.title || e.name || "", Yu = (e) => String(e.release_date || e.first_air_date || "").slice(0, 4), Xu = (e) => {
-	try {
-		return Z.metaLine ? Z.metaLine(e) : Yu(e);
-	} catch {
-		return Yu(e);
-	}
-};
-function Zu(e, t, n) {
-	let r = e.media_type || t;
-	return {
-		k: r + "-" + e.id,
-		type: r,
-		id: e.id,
-		title: Ju(e),
-		year: Yu(e),
-		meta: Xu(Object.assign({ media_type: r }, e)),
-		vote: e.vote_average ? e.vote_average.toFixed(1) : "",
-		overview: e.overview || "",
-		poster: Ku(e),
-		backdrop: qu(e),
-		raw: e,
-		progress: n || 0
-	};
-}
-async function Qu() {
-	let e = Z.api, [t, n, r, i, a, o, s] = await Promise.all([
-		e.trending(),
-		e.list("movie", "popular"),
-		e.list("tv", "popular"),
-		e.list("movie", "now_playing"),
-		e.list("tv", "on_the_air"),
-		e.list("movie", "top_rated"),
-		e.list("tv", "top_rated")
-	]);
-	return {
-		hero: t.filter((e) => e.backdrop_path).slice(0, 8).map((e) => {
-			let t = Zu(e);
-			return t.big = Z.heroSrc ? Z.heroSrc(e, !0) : qu(e, "original"), t;
-		}),
-		rows: [
-			["Continue Watching", (Z.LIB || []).filter(Z.isContinue || (() => !1)).map((e) => Zu({
-				id: e.id,
-				media_type: e.type,
-				title: e.title,
-				poster_path: e.poster
-			}, e.type, Z.progressOf ? Z.progressOf(e) : 0))],
-			["Trending This Week", t.map((e) => Zu(e))],
-			["Popular Movies", n.map((e) => Zu(e, "movie"))],
-			["Popular Shows", r.map((e) => Zu(e, "tv"))],
-			["In Theaters", i.map((e) => Zu(e, "movie"))],
-			["Airing Now", a.map((e) => Zu(e, "tv"))],
-			["Top Rated Movies", o.map((e) => Zu(e, "movie"))],
-			["Top Rated Shows", s.map((e) => Zu(e, "tv"))]
-		].filter(([, e]) => e.length).map(([e, t]) => ({
-			title: Q(e),
-			items: t.slice(0, 20),
-			cont: e === "Continue Watching"
-		}))
-	};
-}
-async function $u(e) {
-	try {
-		let t = Z.logoPath ? await Z.logoPath(e.type, e.id) : null;
-		return t ? Gu() + "w500" + t : "";
-	} catch {
-		return "";
-	}
-}
-async function ed(e) {
-	try {
-		return await Z.api.details(e.type, e.id);
-	} catch {
-		return null;
-	}
-}
-var td = /* @__PURE__ */ new Map(), nd = (e) => {
-	try {
-		return Promise.resolve(e.toDataURL("image/png"));
-	} catch {
-		return Promise.resolve("");
-	}
-};
-function rd(e, t = 64, n = "#ffffff") {
-	let r = [
-		"i",
-		e,
-		t,
-		n
-	].join(":");
-	if (td.has(r)) return td.get(r);
-	let i = (Z.P || {})[e], a = document.createElement("canvas");
-	a.width = a.height = t;
-	let o = a.getContext("2d");
-	i && (o.scale(t / 24, t / 24), o.fillStyle = n, o.fill(new Path2D(i)));
-	let s = nd(a);
-	return td.set(r, s), s;
-}
-function id(e = 96) {
-	let t = Z.activeProfile ? Z.activeProfile() : null, n = [
-		"a",
-		t && t.id,
-		t && t.avatar,
-		t && t.avatarUrl,
-		e
-	].join(":");
-	if (td.has(n)) return td.get(n);
-	let r = new Promise((n) => {
-		let r = document.createElement("canvas");
-		r.width = r.height = e;
-		let i = r.getContext("2d"), a = () => nd(r).then(n);
-		if (t && t.avatarUrl) {
-			let n = new Image();
-			n.crossOrigin = "anonymous", n.onload = () => {
-				try {
-					i.drawImage(n, 0, 0, e, e);
-				} catch {}
-				a();
-			}, n.onerror = a, n.src = t.avatarUrl;
-			return;
-		}
-		let o = Z.AVATAR_MAP || {}, s = t && o[t.avatar] || (Z.AVATARS_ANIMATED || [])[0] || [
-			"",
-			"🙂",
-			"#3A2D8F",
-			"#120B3D"
-		], c = i.createLinearGradient(0, 0, e, e);
-		c.addColorStop(0, s[2]), c.addColorStop(1, s[3]), i.fillStyle = c, i.fillRect(0, 0, e, e), i.font = Math.round(e * .56) + "px sans-serif", i.textAlign = "center", i.textBaseline = "middle", i.fillText(s[1], e / 2, e / 2 + e * .04), a();
-	});
-	return td.set(n, r), r;
-}
-function ad(e, t = 96) {
-	let n = [
-		"e",
-		e,
-		t
-	].join(":");
-	if (td.has(n)) return td.get(n);
-	let r = document.createElement("canvas");
-	r.width = r.height = t;
-	let i = r.getContext("2d");
-	i.font = Math.round(t * .8) + "px sans-serif", i.textAlign = "center", i.textBaseline = "middle", i.fillText(e, t / 2, t / 2 + t * .05);
-	let a = nd(r);
-	return td.set(n, a), a;
-}
-var od = (e, t, n) => Object.assign({
-	k: e + ":" + t.key,
-	kind: e,
-	key: t.key,
-	href: "#/catalog/" + e + "/" + t.key,
-	grad: {
-		top: t.c1 || "#333344",
-		bottom: t.c2 || "#111118"
-	},
-	pic: "",
-	logo: "",
-	emoji: "",
-	sub: "",
-	logoOnly: !1
-}, n);
-async function sd() {
-	let e = await Promise.resolve(Z.loadServices ? Z.loadServices() : []).catch(() => []), t = (Z.S || {}).lang === "ar";
-	return [
-		["Streaming Services", (e || []).filter((e) => e.logo).map((e) => od("service", e, {
-			name: e.name,
-			sub: Q("Streaming now"),
-			logo: Gu() + "w154" + e.logo,
-			svc: e
-		}))],
-		["Discover", (Z.DISCOVER || []).map((e) => od("discover", e, {
-			name: Q(e.name),
-			sub: Q(e.sub || ""),
-			art: ["discover", e.key],
-			em: e.emoji,
-			scene: "fx_" + ((Z.DISCOVER_FX || {})[e.key] || "sheen")
-		}))],
-		["Franchises", (Z.FRANCHISES || []).map((e) => od("franchise", e, {
-			name: Q(e.name),
-			art: ["tile", e.key],
-			scene: "fx_" + e.fx
-		}))],
-		["Genres", (Z.GENRES || []).map((e) => od("genre", e, {
-			name: Q(e.name),
-			art: ["genres", e.key],
-			em: e.emoji,
-			scene: "fx_" + ((Z.GENRE_FX || {})[e.key] || "sheen")
-		}))],
-		["Production Studios", (Z.STUDIOS || []).map((e) => od("studio", e, {
-			name: e.name,
-			logoOnly: !0,
-			art: ["logo", e.key],
-			scene: "fx_" + e.fx
-		}))],
-		["Decades", (Z.DECADES || []).map((e) => od("decade", e, {
-			name: e.label,
-			sub: t ? Q(e.label) : "",
-			art: ["decades", e.key],
-			scene: "dec_" + e.key
-		}))]
-	].filter(([, e]) => e.length).map(([e, t]) => ({
-		title: Q(e),
-		items: t,
-		tiles: !0
-	}));
-}
-async function cd(e, t) {
-	let n = {};
-	t(await Promise.all(e.items.map(async (e) => {
-		let t = Object.assign({}, e, { k: e.k + "+" });
-		try {
-			if (e.em && (t.emoji = await ad(e.em)), e.svc) {
-				let n = e.svc, r = Z.SHOWCASE || {}, i = n.key + "|" + Z.serviceQuery(n);
-				t.shows = (await (r[i] || (r[i] = Z.serviceTop10(n).then((e) => Z.showcaseMix(e.tv.items, e.movie.items)))).catch(() => []) || []).map((e) => ({
-					pic: Gu() + "w780" + e.backdrop_path,
-					title: Q("Now") + ": " + Ju(e)
-				}));
-			}
-			if (e.art) {
-				let [r, i] = e.art;
-				if (r === "tile" || r === "logo") {
-					let e = Z.tileArt ? await Z.tileArt(i) : null;
-					e && (r === "logo" ? t.logo = Gu() + "w300" + e : t.pic = Gu() + "w780" + e);
-				} else {
-					n[r] = n[r] || (Z.rowArt ? Z.rowArt(r) : Promise.resolve({}));
-					let e = (await n[r])[i];
-					e && (t.pic = Gu() + "w780" + e);
-				}
-			}
-		} catch {}
-		return t;
-	})));
-}
-var ld = (e, t) => Object.assign(Zu(e, t), {
-	imdb: "",
-	rt: "",
-	rtFresh: !0
-});
-async function ud(e, t) {
-	let n = Z.catalogInfo ? Z.catalogInfo(e, t) : null;
-	if (!n) return null;
-	let r = Q, i = (Z.S || {}).lang === "ar";
-	if (n.service) {
-		let e = (await Promise.resolve(Z.loadServices()).catch(() => []) || []).find((e) => e.key === t) || n.service, r = Z.serviceQuery(e);
-		Object.assign(n, {
-			service: e,
-			mq: r,
-			tq: r
-		});
-	}
-	let a = n.service || n.studio ? n.title : r(n.title), o = n.studio ? `${r("Films from")} ${n.title}` : n.decade ? i ? `${r("The best films of the")} ${r(n.title)}` : `The best films of the ${n.title}` : n.service ? `${r("Streaming now on")} ${n.title}` : n.genre ? i ? `أفضل عناوين ${r(n.title)}` : n.sub : r(n.sub || ""), s = (n.sorts || Z.SORTS || []).map((e) => ({
-		k: e[0],
-		label: r(e[1]),
-		raw: e
-	})), c = n.mq != null && n.tq != null ? [{
-		k: "movie",
-		label: r("Movies")
-	}, {
-		k: "tv",
-		label: r("Shows")
-	}] : [], l = Promise.resolve("");
-	n.row && Z.rowArt ? l = Z.rowArt(n.row).then((e) => e && e[t] ? Gu() + "w1280" + e[t] : "").catch(() => "") : n.franchise && Z.tileArt && (l = Z.tileArt(n.franchise.key).then((e) => e ? Gu() + "w1280" + e : "").catch(() => ""));
-	let u = Promise.resolve("");
-	return n.service && n.service.logo ? u = Promise.resolve(Gu() + "w300" + n.service.logo) : n.studio && Z.tileArt && (u = Z.tileArt(n.studio.key).then((e) => e ? Gu() + "w500" + e : "").catch(() => "")), {
-		kind: e,
-		key: t,
-		info: n,
-		title: a,
-		sub: o,
-		types: c,
-		sorts: n.sortable ? s : [],
-		allSorts: n.sorts || Z.SORTS,
-		type: n.mq == null ? "tv" : "movie",
-		pic: l,
-		logo: u,
-		grad: {
-			top: n.c1 || "#333344",
-			bottom: n.c2 || "#0b0b10"
-		},
-		emoji: !n.genre && !n.service && n.emoji ? n.emoji : "",
-		scene: n.genre || n.scene ? n.scene || n.genre : ""
-	};
-}
-async function dd(e, t, n, r) {
-	return (await Z.catalogPage(e.kind, e.key, e.info, e.allSorts, t, n, r) || []).filter((e) => e.poster_path).map((e) => ld(e, e.media_type || t));
-}
-function fd(e, t) {
-	let n = e.info.service, r = Z.serviceQuery(n), i = Z.SORTS || [], a = [
-		"top-movie",
-		"top-tv",
-		"new-movie",
-		"new-tv",
-		"pop-movie",
-		"pop-tv"
-	], o = {
-		new: {
-			movie: "Newest movies on",
-			tv: "Newest series on"
-		},
-		pop: {
-			movie: "Popular movies on",
-			tv: "Popular series on"
-		}
-	}, s = (e, r, i, o) => t(a.indexOf(e), {
-		title: Q(r) + " " + n.name,
-		items: i.filter((e) => e.poster_path).slice(0, o ? 10 : 20).map((t, r) => Object.assign(ld(t, t.media_type || e.split("-")[1]), o ? {
-			rank: String(r + 1),
-			rankColor: n.c1
-		} : {}))
-	});
-	Z.serviceTop10 && Z.serviceTop10(n).then((e) => ["movie", "tv"].forEach((t) => s("top-" + t, Z.top10Label(t, e[t].source), e[t].items, !0))).catch(() => {});
-	let c = {
-		new: i.find((e) => e[0] === "new"),
-		pop: i.find((e) => e[0] === "popular")
-	};
-	for (let e of ["new", "pop"]) for (let t of ["movie", "tv"]) Z.api.discover(t, r, t === "movie" ? c[e][2] : c[e][3], 1).catch(() => []).then((n) => s(e + "-" + t, o[e][t], n, !1));
-}
-async function pd(e) {
-	if (!Z.scoresFor || !e.length) return e;
-	let t = e.map((e) => Z.scoreKey(e.type, e.id)), n = await Z.scoresFor(t).catch(() => ({}));
-	return e.map((e, r) => {
-		let i = n[t[r]];
-		if (!i) return e;
-		let a = typeof i.rt == "number" ? Math.round(Math.min(100, Math.max(0, i.rt))) : null;
-		return Object.assign({}, e, {
-			imdb: typeof i.imdb == "number" && i.imdb > 0 ? i.imdb.toFixed(1) : "",
-			rt: a == null ? "" : a + "%",
-			rtFresh: a == null || a >= 60
-		});
-	});
-}
-function md(e = 110, t = 92) {
-	let n = [
-		"l",
-		e,
-		t
-	].join(":");
-	if (td.has(n)) return td.get(n);
-	let r = document.createElement("canvas");
-	r.width = e * 2, r.height = t * 2;
-	let i = r.getContext("2d");
-	i.scale(2, 2);
-	let a = i.createLinearGradient(0, 8, 0, t);
-	a.addColorStop(0, "rgba(205,210,235,0.34)"), a.addColorStop(1, "rgba(205,210,235,0)"), i.fillStyle = a, i.beginPath(), i.moveTo(e * .3, 9), i.lineTo(e * .7, 9), i.lineTo(e * .94, t), i.lineTo(e * .06, t), i.closePath(), i.fill(), i.fillStyle = "#c3c8de", i.beginPath(), i.roundRect ? i.roundRect(e * .29, 7, e * .42, 4, 2) : i.rect(e * .29, 7, e * .42, 4), i.fill();
-	let o = nd(r);
-	return td.set(n, o), o;
-}
-function hd() {
-	let e = Z.S || {}, t = [], n = [
-		["#2563EB", "#0B1E45"],
-		["#9333EA", "#2A0B45"],
-		["#0D9488", "#052A26"],
-		["#EA580C", "#3A1505"]
-	], r = e.favs || [], i = e.recents || [];
-	return r.length && t.push({
-		k: "my:fav",
-		group: "",
-		label: Q("Favourites"),
-		em: "❤️",
-		c1: "#E11D48",
-		c2: "#3A0614",
-		count: String(r.length)
-	}), i.length && t.push({
-		k: "my:recent",
-		group: "",
-		label: Q("Recently watched"),
-		em: "🕘",
-		c1: "#0E7490",
-		c2: "#071A2E",
-		count: String(i.length)
-	}), (e.iptv || []).forEach((e, r) => t.push({
-		k: "src:" + e.id,
-		group: Q("My playlists"),
-		label: e.name,
-		em: e.kind === "xtream" ? "🔐" : "📃",
-		c1: n[r % 4][0],
-		c2: n[r % 4][1],
-		count: ""
-	})), t.push({
-		k: "add",
-		group: Q("My playlists"),
-		label: Q("Add playlist"),
-		em: "➕",
-		c1: "#2A2A34",
-		c2: "#15151B",
-		count: "M3U · Xtream"
-	}), (Z.TV_COUNTRIES || []).forEach((e) => t.push({
-		k: "free:" + e.key,
-		group: Q("Countries"),
-		label: Q(e.name),
-		em: e.emoji,
-		c1: e.c1,
-		c2: e.c2,
-		count: ""
-	})), (Z.TV_CATS || []).forEach((e) => t.push({
-		k: "free:" + e.key,
-		group: Q("Categories"),
-		label: Q(e.name),
-		em: e.emoji,
-		c1: e.c1,
-		c2: e.c2,
-		count: ""
-	})), t;
-}
-async function gd(e) {
-	let t = Z.S || {}, [n, r] = [e.slice(0, e.indexOf(":")), e.slice(e.indexOf(":") + 1)], i = [];
-	if (n === "my") i = ((r === "fav" ? t.favs : t.recents) || []).map(Z.savedToCh);
-	else if (n === "free") {
-		let e = [...Z.TV_COUNTRIES || [], ...Z.TV_CATS || []].find((e) => e.key === r);
-		i = e ? await Z.freeChannels(e) : [];
-	} else if (n === "src") {
-		let e = (t.iptv || []).find((e) => e.id === r);
-		i = e ? await Z.sourceChannels(e) : [];
-	}
-	let a = Z.cleanName || ((e) => e), o = i.map((e, t) => {
-		let n = a(e.name), r = Z.chNote ? Z.chNote(e.name) : "";
-		return {
-			k: t + ":" + e.url,
-			i: t,
-			name: n,
-			logo: e.logo || "",
-			groups: e.groups || [],
-			sub: [e.groups && e.groups[0], r].filter(Boolean).map((e) => Q(e)).join(" · "),
-			ini: n.replace(/[^\p{L}\p{N}]/gu, "").slice(0, 3).toUpperCase()
-		};
-	}), s = {};
-	o.forEach((e) => e.groups.forEach((e) => {
-		s[e] = (s[e] || 0) + 1;
-	}));
-	let c = Object.entries(s).sort((e, t) => t[1] - e[1]).slice(0, 30).map((e) => e[0]);
-	return {
-		raw: i,
-		chans: o,
-		groups: c
-	};
-}
-// src/Menu.js
-var _d = Pu.Component("Menu", {
-	code: {
-		render: function(e, t, n, r, i, a, o) {
-			let s = [], c = [], l = [], u = [], d = [], f = {}, p = [], m = [];
-			c[0] = {}, c[0].___wrapper = !0, s[0] = this.element({ parent: e || "root" }, t), c[0].x = 680, c[0].y = { transition: {
-				value: t.top,
-				duration: 300
-			} }, c[0].alpha = { transition: {
-				value: +!t.hidden,
-				duration: 250
-			} }, s[0].populate(c[0]), e = s[0], c[1] = {}, s[1] = this.element({ parent: e || "root" }, t), c[1].w = 560, c[1].h = 92, c[1].rounded = 46, c[1].color = "0x121218eb", c[1].border = "{w: 1, color: '0xffffff24'}", s[1].populate(c[1]), e = s[0], c[2] = {}, s[2] = this.element({ parent: e || "root" }, t), c[2].show = !!t.lampPic, c[2].x = { transition: {
-				value: t.at * 90,
-				duration: 260,
-				easing: "cubic-bezier(.2,.8,.2,1)"
-			} }, c[2].w = 110, c[2].h = 92, c[2].src = t.lampPic, s[2].populate(c[2]), e = s[0], d[3] = [], f[3] = [];
-			let h, g;
-			l[3] = (n = [], r, o) => {
-				let s = a(n), l = /* @__PURE__ */ new Set(), u = s.length, d = {};
-				for (h = d.from || 0, g = ("to" in d) ? d.to : s.length; u--;) {
-					let e = s[u];
-					u < g && u >= h && l.add("" + e.key);
-				}
-				let p = o.length;
-				for (; p--;) if (l.has(o[p]) === !1) {
-					let e = o[p];
-					r[3][e] && r[3][e].destroy(), r[3][e] = null, delete r[3][e], r[4][e] && r[4][e].$componentId !== void 0 && r[4][e] && r[4][e].destroy(), r[4][e] = null, delete r[4][e], r[5][e] && r[5][e].$componentId !== void 0 && r[5][e] && r[5][e].destroy(), r[5][e] = null, delete r[5][e];
-				}
-				o.length = 0;
-				let m = s.length;
-				t !== null && t[Symbol.for("removeEffects")](f[3]);
-				let _ = new Set(f[3]);
-				if (_.size > 0) {
-					let e = t?.[Symbol.for("effects")] || [], n = 0;
-					for (let t = 0; t < e.length; t++) _.has(e[t]) || (e[n++] = e[t]);
-					e.length = n;
-				}
-				f[3].length = 0;
-				for (let n = 0; n < m; n++) {
-					if (n < h || n >= g) continue;
-					let a = Object.create(t);
-					e = r[0], a.tab = s[n], a.i = n, a.key = "" + a.tab.key, o.push(a.key), e = r[0], r[3] === void 0 && (r[3] = {}), c[3] = {}, r[3][a.key] === void 0 && (r[3][a.key] = this.element({ parent: e || "root" }, t)), c[3].x = a.i * 90 + 10, c[3].y = 0, c[3].w = 90, c[3].h = 92, r[3][a.key].nodeId === void 0 && r[3][a.key].populate(c[3]), e = r[3][a.key], r[4] === void 0 && (r[4] = {}), c[4] = {}, r[4][a.key] === void 0 && (r[4][a.key] = this.element({ parent: e || "root" }, t)), c[4].show = !a.tab.avatar, c[4].x = 27, c[4].y = 28, c[4].w = 36, c[4].h = 36, c[4].src = a.tab.icon, c[4].alpha = a.i === a.at ? 1 : .6, c[4].scale = { transition: {
-						value: a.i === a.sel ? 1.15 : 1,
-						duration: 150
-					} }, r[4][a.key].nodeId === void 0 && r[4][a.key].populate(c[4]), e = r[3][a.key], r[5] === void 0 && (r[5] = {}), c[5] = {}, r[5][a.key] === void 0 && (r[5][a.key] = this.element({ parent: e || "root" }, t)), c[5].show = !!a.tab.avatar, c[5].x = 24, c[5].y = 25, c[5].w = 42, c[5].h = 42, c[5].rounded = 10, c[5].src = a.tab.avatar, c[5].border = "{w: 2, color: '0xffffff59'}", c[5].scale = { transition: {
-						value: a.i === a.sel ? 1.15 : 1,
-						duration: 150
-					} }, r[5][a.key].nodeId === void 0 && r[5][a.key].populate(c[5]);
-					let l = () => {
-						r[3][a.key].set("x", a.i * 90 + 10);
-					};
-					i(l, null), f[3].push(l), t[Symbol.for("effects")].push(l);
-					let u = () => {
-						r[4][a.key].set("show", !a.tab.avatar);
-					};
-					i(u, null), f[3].push(u), t[Symbol.for("effects")].push(u);
-					let d = () => {
-						r[4][a.key].set("src", a.tab.icon);
-					};
-					i(d, null), f[3].push(d), t[Symbol.for("effects")].push(d);
-					let p = () => {
-						r[5][a.key].set("show", !!a.tab.avatar);
-					};
-					i(p, null), f[3].push(p), t[Symbol.for("effects")].push(p);
-					let m = () => {
-						r[5][a.key].set("src", a.tab.avatar);
-					};
-					i(m, null), f[3].push(m), t[Symbol.for("effects")].push(m);
-				}
-				return f;
-			};
-			let _ = () => {
-				l[3](t.tabs, s, d[3]);
-			};
-			t[Symbol.for("effects")].push(_), i(_, ["tabs"]);
-			let v = () => {
-				t.at;
-				for (let e = 0; e < t.tabs.length; e++) {
-					if (e < h || e >= g) continue;
-					let n = {};
-					n.i = e, n.tab = t.tabs[e], n.key = n.tab.key, s[4][n.key].set("alpha", n.i === t.at ? 1 : .6);
-				}
-			};
-			t[Symbol.for("effects")].push(v), i(v);
-			let y = () => {
-				t.sel;
-				for (let e = 0; e < t.tabs.length; e++) {
-					if (e < h || e >= g) continue;
-					let n = {};
-					n.i = e, n.tab = t.tabs[e], n.key = n.tab.key, s[4][n.key].set("scale", { transition: {
-						value: n.i === t.sel ? 1.15 : 1,
-						duration: 150
-					} });
-				}
-			};
-			t[Symbol.for("effects")].push(y), i(y);
-			let b = () => {
-				t.sel;
-				for (let e = 0; e < t.tabs.length; e++) {
-					if (e < h || e >= g) continue;
-					let n = {};
-					n.i = e, n.tab = t.tabs[e], n.key = n.tab.key, s[5][n.key].set("scale", { transition: {
-						value: n.i === t.sel ? 1.15 : 1,
-						duration: 150
-					} });
-				}
-			};
-			return t[Symbol.for("effects")].push(b), i(b), {
-				elms: s,
-				cleanup: () => {
-					e = null, d[3].length = 0, _ = null, l[3]([], s, d[3]), l[3] = null, v = null, y = null, b = null, t = null, m.length = 0, s.length = 0, r.length = 0, c.length = 0, l.length = 0, u.length = 0, p.length = 0;
-				},
-				skips: p
-			};
-		},
-		effects: [
-			function(e, t, n, r, i, a, o) {
-				t[0].set("y", { transition: {
-					value: e.top,
-					duration: 300
-				} });
-			},
-			function(e, t, n, r, i, a, o) {
-				t[0].set("alpha", { transition: {
-					value: +!e.hidden,
-					duration: 250
-				} });
-			},
-			function(e, t, n, r, i, a, o) {
-				t[2].set("show", !!e.lampPic);
-			},
-			function(e, t, n, r, i, a, o) {
-				t[2].set("x", { transition: {
-					value: e.at * 90,
-					duration: 260,
-					easing: "cubic-bezier(.2,.8,.2,1)"
-				} });
-			},
-			function(e, t, n, r, i, a, o) {
-				t[2].set("src", e.lampPic);
-			}
-		],
-		context: {},
-		usesHoverState: !1
-	},
-	props: [
-		"at",
-		"sel",
-		"top",
-		"hidden"
-	],
-	state() {
-		return {
-			tabs: [],
-			lampPic: ""
-		};
-	},
-	hooks: { init() {
-		md().then((e) => this.lampPic = e), Promise.all(Hu.map(([e, t]) => t ? rd(t, 72) : id(96))).then((e) => {
-			this.tabs = Hu.map(([t, n], r) => ({
-				k: t,
-				key: t + ":" + e[r].length,
-				icon: n ? e[r] : "",
-				avatar: n ? "" : e[r]
-			}));
-		});
-	} }
-}), vd = 490, yd = 400, bd = 540, xd = 900, Sd = {
+}), Qd = 490, $d = 330, ef = 190, tf = 900, nf = {
 	shown: null,
 	restT: 0,
 	openT: 0,
 	tabT: 0
-}, Cd = (e, t) => (/^#[0-9a-f]{6}$/i.test(e) ? e : "#0b0b10") + t, wd = Pu.Component("Home", {
+}, rf = (e, t) => (/^#[0-9a-f]{6}$/i.test(e) ? e : "#0b0b10") + t, af = Iu.Component("Home", {
 	components: {
-		Row: Lu,
-		TileRow: Bu,
-		Menu: _d
+		Row: Jd,
+		TileRow: Zd
 	},
 	code: {
 		render: function(e, t, n, r, i, a, o) {
@@ -11655,6 +12590,9 @@ var _d = Pu.Component("Menu", {
 				value: t.zone === "rows" ? -230 : 0,
 				duration: 320,
 				easing: "cubic-bezier(.2,.8,.2,1)"
+			} }, l[6].alpha = { transition: {
+				value: t.zone === "rows" ? 0 : 1,
+				duration: 220
 			} }, s[6].populate(l[6]), v === !0 && --y, e = s[6], l[7] = {}, s[7] = this.element({ parent: e || "root" }, v === !0 ? _ : t), l[7].y = 330, l[7].src = t.logo, l[7].w = t.logoW, l[7].h = t.logoH, l[7].alpha = { transition: {
 				value: +!!t.logo,
 				duration: 250
@@ -11757,7 +12695,7 @@ var _d = Pu.Component("Menu", {
 				for (let o = 0; o < T; o++) {
 					if (o < D || o >= O) continue;
 					let x = Object.create(t);
-					if (e = s[22], x.row = f[o], x.index = o, x.key = "" + x.row.key, u.push(x.key), b[23] = n.components && n.components.Row || r.Row, b[23].prepare !== void 0 && b[23].prepare(), s[23] === void 0 && (s[23] = {}), l[23] = {}, s[23][x.key] === void 0 && (s[23][x.key] = this.element({ parent: e || "root" }, v === !0 ? _ : t)), l[23].holder = !0, l[23].interactive = b[23].needsInteractive, l[23].title = x.row.title, l[23].items = x.row.items, l[23].top = x.row.top, l[23].above = x.zone === "rows" && x.row.i < x.r, l[23].active = x.zone === "rows" && x.row.i === x.r, l[23].col = x.cols[x.row.i] || 0, l[23].open = x.open, l[23].wide = x.wide, l[23].logo = x.cardLogo, m[23] = [], b[23] !== void 0 && b[23][Symbol.for("config")].props !== void 0) {
+					if (e = s[22], x.row = f[o], x.index = o, x.key = "" + x.row.key, u.push(x.key), b[23] = n.components && n.components.Row || r.Row, b[23].prepare !== void 0 && b[23].prepare(), s[23] === void 0 && (s[23] = {}), l[23] = {}, s[23][x.key] === void 0 && (s[23][x.key] = this.element({ parent: e || "root" }, v === !0 ? _ : t)), l[23].holder = !0, l[23].interactive = b[23].needsInteractive, l[23].title = x.row.title, l[23].items = x.row.items, l[23].top = x.row.top + (x.open && x.zone === "rows" && x.row.i > x.r ? 130 : 0), l[23].above = !1, l[23].active = x.zone === "rows" && x.row.i === x.r, l[23].col = x.cols[x.row.i] || 0, l[23].open = x.open, l[23].wide = x.wide, l[23].logo = x.cardLogo, l[23].info = x.cardInfo, l[23].loop = !!x.row.loop, m[23] = [], b[23] !== void 0 && b[23][Symbol.for("config")].props !== void 0) {
 						let e = b[23][Symbol.for("config")].props;
 						Array.isArray(e) === !1 && (e = Object.keys(b[23][Symbol.for("config")].props));
 						for (let t = 0; t < e.length; t++) {
@@ -11766,7 +12704,7 @@ var _d = Pu.Component("Menu", {
 						}
 					}
 					if (s[23][x.key].nodeId === void 0 && (s[23][x.key].populate(l[23]), v === !0 && --y), s[24] === void 0 && (s[24] = {}), e = s[23][x.key], d[24] = {}, s[24][x.key] === void 0) {
-						if (g = x.row.title, Array.isArray(g) === !0 && (g = a(g).slice(0)), d[24].title = g, g = x.row.items, Array.isArray(g) === !0 && (g = a(g).slice(0)), d[24].items = g, g = x.row.top, Array.isArray(g) === !0 && (g = a(g).slice(0)), d[24].top = g, g = x.zone === "rows" && x.row.i < x.r, Array.isArray(g) === !0 && (g = a(g).slice(0)), d[24].above = g, g = x.zone === "rows" && x.row.i === x.r, Array.isArray(g) === !0 && (g = a(g).slice(0)), d[24].active = g, g = x.cols[x.row.i] || 0, Array.isArray(g) === !0 && (g = a(g).slice(0)), d[24].col = g, g = x.open, Array.isArray(g) === !0 && (g = a(g).slice(0)), d[24].open = g, g = x.wide, Array.isArray(g) === !0 && (g = a(g).slice(0)), d[24].wide = g, g = x.cardLogo, Array.isArray(g) === !0 && (g = a(g).slice(0)), d[24].logo = g, h = d[24].is || "Row", r[24], typeof h == "string") {
+						if (g = x.row.title, Array.isArray(g) === !0 && (g = a(g).slice(0)), d[24].title = g, g = x.row.items, Array.isArray(g) === !0 && (g = a(g).slice(0)), d[24].items = g, g = x.row.top + (x.open && x.zone === "rows" && x.row.i > x.r ? 130 : 0), Array.isArray(g) === !0 && (g = a(g).slice(0)), d[24].top = g, g = !1, Array.isArray(g) === !0 && (g = a(g).slice(0)), d[24].above = g, g = x.zone === "rows" && x.row.i === x.r, Array.isArray(g) === !0 && (g = a(g).slice(0)), d[24].active = g, g = x.cols[x.row.i] || 0, Array.isArray(g) === !0 && (g = a(g).slice(0)), d[24].col = g, g = x.open, Array.isArray(g) === !0 && (g = a(g).slice(0)), d[24].open = g, g = x.wide, Array.isArray(g) === !0 && (g = a(g).slice(0)), d[24].wide = g, g = x.cardLogo, Array.isArray(g) === !0 && (g = a(g).slice(0)), d[24].logo = g, g = x.cardInfo, Array.isArray(g) === !0 && (g = a(g).slice(0)), d[24].info = g, g = !!x.row.loop, Array.isArray(g) === !0 && (g = a(g).slice(0)), d[24].loop = g, h = d[24].is || "Row", r[24], typeof h == "string") {
 							if (r[24] = n.components && n.components[h] || r[h], !r[24]) throw Error("Component \"Row\" not found");
 						} else typeof h == "function" && h[Symbol.for("isComponent")] === !0 && (r[24] = h);
 						s[24][x.key] = r[24].call(null, { props: d[24] }, s[23][x.key], t), s[24][x.key][Symbol.for("slots")][0] ? (e = s[24][x.key][Symbol.for("slots")][0], _ = s[24][x.key], v = !0) : e = s[24][x.key][Symbol.for("children")][0];
@@ -11780,9 +12718,13 @@ var _d = Pu.Component("Menu", {
 					};
 					i(C, null), p[23].push(C), t[Symbol.for("effects")].push(C);
 					let w = () => {
-						(m === void 0 || m[23] === void 0 || m[23].indexOf("top") === -1) && s[23][x.key].set("top", x.row.top);
+						(m === void 0 || m[23] === void 0 || m[23].indexOf("above") === -1) && s[23][x.key].set("above", !1);
 					};
-					i(w, null), p[23].push(w), t[Symbol.for("effects")].push(w), s[24][x.key][Symbol.for("props")].title = x.row.title, s[24][x.key][Symbol.for("props")].items = x.row.items, s[24][x.key][Symbol.for("props")].top = x.row.top;
+					i(w, null), p[23].push(w), t[Symbol.for("effects")].push(w);
+					let T = () => {
+						(m === void 0 || m[23] === void 0 || m[23].indexOf("loop") === -1) && s[23][x.key].set("loop", !!x.row.loop);
+					};
+					i(T, null), p[23].push(T), t[Symbol.for("effects")].push(T), s[24][x.key][Symbol.for("props")].title = x.row.title, s[24][x.key][Symbol.for("props")].items = x.row.items, s[24][x.key][Symbol.for("props")].above = !1, s[24][x.key][Symbol.for("props")].loop = !!x.row.loop;
 				}
 				return p;
 			};
@@ -11791,11 +12733,11 @@ var _d = Pu.Component("Menu", {
 			};
 			t[Symbol.for("effects")].push(k), i(k, ["posterRows"]);
 			let A = () => {
-				t.r, t.zone;
+				t.r, t.zone, t.open;
 				for (let e = 0; e < t.posterRows.length; e++) {
 					if (e < D || e >= O) continue;
 					let n = {};
-					n.index = e, n.row = t.posterRows[e], n.key = n.row.key, (m === void 0 || m[23] === void 0 || m[23].indexOf("above") === -1) && s[23][n.key].set("above", t.zone === "rows" && n.row.i < t.r);
+					n.index = e, n.row = t.posterRows[e], n.key = n.row.key, (m === void 0 || m[23] === void 0 || m[23].indexOf("top") === -1) && s[23][n.key].set("top", n.row.top + (t.open && t.zone === "rows" && n.row.i > t.r ? 130 : 0));
 				}
 			};
 			t[Symbol.for("effects")].push(A), i(A);
@@ -11845,15 +12787,24 @@ var _d = Pu.Component("Menu", {
 			};
 			t[Symbol.for("effects")].push(F), i(F);
 			let I = () => {
-				t.r, t.zone;
+				t.cardInfo;
 				for (let e = 0; e < t.posterRows.length; e++) {
 					if (e < D || e >= O) continue;
 					let n = {};
-					n.index = e, n.row = t.posterRows[e], n.key = n.row.key, s[24][n.key][Symbol.for("props")].above = t.zone === "rows" && n.row.i < t.r;
+					n.index = e, n.row = t.posterRows[e], n.key = n.row.key, (m === void 0 || m[23] === void 0 || m[23].indexOf("info") === -1) && s[23][n.key].set("info", t.cardInfo);
 				}
 			};
 			t[Symbol.for("effects")].push(I), i(I);
 			let L = () => {
+				t.r, t.zone, t.open;
+				for (let e = 0; e < t.posterRows.length; e++) {
+					if (e < D || e >= O) continue;
+					let n = {};
+					n.index = e, n.row = t.posterRows[e], n.key = n.row.key, s[24][n.key][Symbol.for("props")].top = n.row.top + (t.open && t.zone === "rows" && n.row.i > t.r ? 130 : 0);
+				}
+			};
+			t[Symbol.for("effects")].push(L), i(L);
+			let ee = () => {
 				t.r, t.zone;
 				for (let e = 0; e < t.posterRows.length; e++) {
 					if (e < D || e >= O) continue;
@@ -11861,8 +12812,8 @@ var _d = Pu.Component("Menu", {
 					n.index = e, n.row = t.posterRows[e], n.key = n.row.key, s[24][n.key][Symbol.for("props")].active = t.zone === "rows" && n.row.i === t.r;
 				}
 			};
-			t[Symbol.for("effects")].push(L), i(L);
-			let ee = () => {
+			t[Symbol.for("effects")].push(ee), i(ee);
+			let te = () => {
 				t.cols;
 				for (let e = 0; e < t.posterRows.length; e++) {
 					if (e < D || e >= O) continue;
@@ -11870,8 +12821,8 @@ var _d = Pu.Component("Menu", {
 					n.index = e, n.row = t.posterRows[e], n.key = n.row.key, s[24][n.key][Symbol.for("props")].col = t.cols[n.row.i] || 0;
 				}
 			};
-			t[Symbol.for("effects")].push(ee), i(ee);
-			let te = () => {
+			t[Symbol.for("effects")].push(te), i(te);
+			let ne = () => {
 				t.open;
 				for (let e = 0; e < t.posterRows.length; e++) {
 					if (e < D || e >= O) continue;
@@ -11879,7 +12830,7 @@ var _d = Pu.Component("Menu", {
 					n.index = e, n.row = t.posterRows[e], n.key = n.row.key, s[24][n.key][Symbol.for("props")].open = t.open;
 				}
 			};
-			t[Symbol.for("effects")].push(te), i(te);
+			t[Symbol.for("effects")].push(ne), i(ne);
 			let R = () => {
 				t.wide;
 				for (let e = 0; e < t.posterRows.length; e++) {
@@ -11889,7 +12840,7 @@ var _d = Pu.Component("Menu", {
 				}
 			};
 			t[Symbol.for("effects")].push(R), i(R);
-			let z = () => {
+			let re = () => {
 				t.cardLogo;
 				for (let e = 0; e < t.posterRows.length; e++) {
 					if (e < D || e >= O) continue;
@@ -11897,13 +12848,22 @@ var _d = Pu.Component("Menu", {
 					n.index = e, n.row = t.posterRows[e], n.key = n.row.key, s[24][n.key][Symbol.for("props")].logo = t.cardLogo;
 				}
 			};
-			t[Symbol.for("effects")].push(z), i(z), e = s[22], f[25] = [], p[25] = [];
-			let ne, re;
+			t[Symbol.for("effects")].push(re), i(re);
+			let ie = () => {
+				t.cardInfo;
+				for (let e = 0; e < t.posterRows.length; e++) {
+					if (e < D || e >= O) continue;
+					let n = {};
+					n.index = e, n.row = t.posterRows[e], n.key = n.row.key, s[24][n.key][Symbol.for("props")].info = t.cardInfo;
+				}
+			};
+			t[Symbol.for("effects")].push(ie), i(ie), e = s[22], f[25] = [], p[25] = [];
+			let ae, oe;
 			u[25] = (o = [], s, u) => {
 				let f = a(o), x = /* @__PURE__ */ new Set(), S = f.length, C = {};
-				for (ne = C.from || 0, re = ("to" in C) ? C.to : f.length; S--;) {
+				for (ae = C.from || 0, oe = ("to" in C) ? C.to : f.length; S--;) {
 					let e = f[S];
-					S < re && S >= ne && x.add("" + e.key);
+					S < oe && S >= ae && x.add("" + e.key);
 				}
 				let w = u.length;
 				for (; w--;) if (x.has(u[w]) === !1) {
@@ -11921,9 +12881,9 @@ var _d = Pu.Component("Menu", {
 				}
 				p[25].length = 0;
 				for (let o = 0; o < T; o++) {
-					if (o < ne || o >= re) continue;
+					if (o < ae || o >= oe) continue;
 					let x = Object.create(t);
-					if (e = s[22], x.row = f[o], x.index = o, x.key = "" + x.row.key, u.push(x.key), b[25] = n.components && n.components.TileRow || r.TileRow, b[25].prepare !== void 0 && b[25].prepare(), s[25] === void 0 && (s[25] = {}), l[25] = {}, s[25][x.key] === void 0 && (s[25][x.key] = this.element({ parent: e || "root" }, v === !0 ? _ : t)), l[25].holder = !0, l[25].interactive = b[25].needsInteractive, l[25].title = x.row.title, l[25].items = x.row.items, l[25].top = x.row.top, l[25].above = x.zone === "rows" && x.row.i < x.r, l[25].active = x.zone === "rows" && x.row.i === x.r, l[25].col = x.cols[x.row.i] || 0, m[25] = [], b[25] !== void 0 && b[25][Symbol.for("config")].props !== void 0) {
+					if (e = s[22], x.row = f[o], x.index = o, x.key = "" + x.row.key, u.push(x.key), b[25] = n.components && n.components.TileRow || r.TileRow, b[25].prepare !== void 0 && b[25].prepare(), s[25] === void 0 && (s[25] = {}), l[25] = {}, s[25][x.key] === void 0 && (s[25][x.key] = this.element({ parent: e || "root" }, v === !0 ? _ : t)), l[25].holder = !0, l[25].interactive = b[25].needsInteractive, l[25].title = x.row.title, l[25].items = x.row.items, l[25].top = x.row.top + (x.open && x.zone === "rows" && x.row.i > x.r ? 130 : 0), l[25].above = !1, l[25].active = x.zone === "rows" && x.row.i === x.r, l[25].col = x.cols[x.row.i] || 0, m[25] = [], b[25] !== void 0 && b[25][Symbol.for("config")].props !== void 0) {
 						let e = b[25][Symbol.for("config")].props;
 						Array.isArray(e) === !1 && (e = Object.keys(b[25][Symbol.for("config")].props));
 						for (let t = 0; t < e.length; t++) {
@@ -11932,7 +12892,7 @@ var _d = Pu.Component("Menu", {
 						}
 					}
 					if (s[25][x.key].nodeId === void 0 && (s[25][x.key].populate(l[25]), v === !0 && --y), s[26] === void 0 && (s[26] = {}), e = s[25][x.key], d[26] = {}, s[26][x.key] === void 0) {
-						if (g = x.row.title, Array.isArray(g) === !0 && (g = a(g).slice(0)), d[26].title = g, g = x.row.items, Array.isArray(g) === !0 && (g = a(g).slice(0)), d[26].items = g, g = x.row.top, Array.isArray(g) === !0 && (g = a(g).slice(0)), d[26].top = g, g = x.zone === "rows" && x.row.i < x.r, Array.isArray(g) === !0 && (g = a(g).slice(0)), d[26].above = g, g = x.zone === "rows" && x.row.i === x.r, Array.isArray(g) === !0 && (g = a(g).slice(0)), d[26].active = g, g = x.cols[x.row.i] || 0, Array.isArray(g) === !0 && (g = a(g).slice(0)), d[26].col = g, h = d[26].is || "TileRow", r[26], typeof h == "string") {
+						if (g = x.row.title, Array.isArray(g) === !0 && (g = a(g).slice(0)), d[26].title = g, g = x.row.items, Array.isArray(g) === !0 && (g = a(g).slice(0)), d[26].items = g, g = x.row.top + (x.open && x.zone === "rows" && x.row.i > x.r ? 130 : 0), Array.isArray(g) === !0 && (g = a(g).slice(0)), d[26].top = g, g = !1, Array.isArray(g) === !0 && (g = a(g).slice(0)), d[26].above = g, g = x.zone === "rows" && x.row.i === x.r, Array.isArray(g) === !0 && (g = a(g).slice(0)), d[26].active = g, g = x.cols[x.row.i] || 0, Array.isArray(g) === !0 && (g = a(g).slice(0)), d[26].col = g, h = d[26].is || "TileRow", r[26], typeof h == "string") {
 							if (r[26] = n.components && n.components[h] || r[h], !r[26]) throw Error("Component \"TileRow\" not found");
 						} else typeof h == "function" && h[Symbol.for("isComponent")] === !0 && (r[26] = h);
 						s[26][x.key] = r[26].call(null, { props: d[26] }, s[25][x.key], t), s[26][x.key][Symbol.for("slots")][0] ? (e = s[26][x.key][Symbol.for("slots")][0], _ = s[26][x.key], v = !0) : e = s[26][x.key][Symbol.for("children")][0];
@@ -11946,84 +12906,76 @@ var _d = Pu.Component("Menu", {
 					};
 					i(C, null), p[25].push(C), t[Symbol.for("effects")].push(C);
 					let w = () => {
-						(m === void 0 || m[25] === void 0 || m[25].indexOf("top") === -1) && s[25][x.key].set("top", x.row.top);
+						(m === void 0 || m[25] === void 0 || m[25].indexOf("above") === -1) && s[25][x.key].set("above", !1);
 					};
-					i(w, null), p[25].push(w), t[Symbol.for("effects")].push(w), s[26][x.key][Symbol.for("props")].title = x.row.title, s[26][x.key][Symbol.for("props")].items = x.row.items, s[26][x.key][Symbol.for("props")].top = x.row.top;
+					i(w, null), p[25].push(w), t[Symbol.for("effects")].push(w), s[26][x.key][Symbol.for("props")].title = x.row.title, s[26][x.key][Symbol.for("props")].items = x.row.items, s[26][x.key][Symbol.for("props")].above = !1;
 				}
 				return p;
 			};
-			let ie = () => {
+			let z = () => {
 				u[25](t.cardRows, s, f[25]);
 			};
-			t[Symbol.for("effects")].push(ie), i(ie, ["cardRows"]);
-			let ae = () => {
-				t.r, t.zone;
-				for (let e = 0; e < t.cardRows.length; e++) {
-					if (e < ne || e >= re) continue;
-					let n = {};
-					n.index = e, n.row = t.cardRows[e], n.key = n.row.key, (m === void 0 || m[25] === void 0 || m[25].indexOf("above") === -1) && s[25][n.key].set("above", t.zone === "rows" && n.row.i < t.r);
-				}
-			};
-			t[Symbol.for("effects")].push(ae), i(ae);
-			let B = () => {
-				t.r, t.zone;
-				for (let e = 0; e < t.cardRows.length; e++) {
-					if (e < ne || e >= re) continue;
-					let n = {};
-					n.index = e, n.row = t.cardRows[e], n.key = n.row.key, (m === void 0 || m[25] === void 0 || m[25].indexOf("active") === -1) && s[25][n.key].set("active", t.zone === "rows" && n.row.i === t.r);
-				}
-			};
-			t[Symbol.for("effects")].push(B), i(B);
-			let oe = () => {
-				t.cols;
-				for (let e = 0; e < t.cardRows.length; e++) {
-					if (e < ne || e >= re) continue;
-					let n = {};
-					n.index = e, n.row = t.cardRows[e], n.key = n.row.key, (m === void 0 || m[25] === void 0 || m[25].indexOf("col") === -1) && s[25][n.key].set("col", t.cols[n.row.i] || 0);
-				}
-			};
-			t[Symbol.for("effects")].push(oe), i(oe);
+			t[Symbol.for("effects")].push(z), i(z, ["cardRows"]);
 			let se = () => {
-				t.r, t.zone;
+				t.r, t.zone, t.open;
 				for (let e = 0; e < t.cardRows.length; e++) {
-					if (e < ne || e >= re) continue;
+					if (e < ae || e >= oe) continue;
 					let n = {};
-					n.index = e, n.row = t.cardRows[e], n.key = n.row.key, s[26][n.key][Symbol.for("props")].above = t.zone === "rows" && n.row.i < t.r;
+					n.index = e, n.row = t.cardRows[e], n.key = n.row.key, (m === void 0 || m[25] === void 0 || m[25].indexOf("top") === -1) && s[25][n.key].set("top", n.row.top + (t.open && t.zone === "rows" && n.row.i > t.r ? 130 : 0));
 				}
 			};
 			t[Symbol.for("effects")].push(se), i(se);
 			let ce = () => {
 				t.r, t.zone;
 				for (let e = 0; e < t.cardRows.length; e++) {
-					if (e < ne || e >= re) continue;
+					if (e < ae || e >= oe) continue;
+					let n = {};
+					n.index = e, n.row = t.cardRows[e], n.key = n.row.key, (m === void 0 || m[25] === void 0 || m[25].indexOf("active") === -1) && s[25][n.key].set("active", t.zone === "rows" && n.row.i === t.r);
+				}
+			};
+			t[Symbol.for("effects")].push(ce), i(ce);
+			let le = () => {
+				t.cols;
+				for (let e = 0; e < t.cardRows.length; e++) {
+					if (e < ae || e >= oe) continue;
+					let n = {};
+					n.index = e, n.row = t.cardRows[e], n.key = n.row.key, (m === void 0 || m[25] === void 0 || m[25].indexOf("col") === -1) && s[25][n.key].set("col", t.cols[n.row.i] || 0);
+				}
+			};
+			t[Symbol.for("effects")].push(le), i(le);
+			let B = () => {
+				t.r, t.zone, t.open;
+				for (let e = 0; e < t.cardRows.length; e++) {
+					if (e < ae || e >= oe) continue;
+					let n = {};
+					n.index = e, n.row = t.cardRows[e], n.key = n.row.key, s[26][n.key][Symbol.for("props")].top = n.row.top + (t.open && t.zone === "rows" && n.row.i > t.r ? 130 : 0);
+				}
+			};
+			t[Symbol.for("effects")].push(B), i(B);
+			let V = () => {
+				t.r, t.zone;
+				for (let e = 0; e < t.cardRows.length; e++) {
+					if (e < ae || e >= oe) continue;
 					let n = {};
 					n.index = e, n.row = t.cardRows[e], n.key = n.row.key, s[26][n.key][Symbol.for("props")].active = t.zone === "rows" && n.row.i === t.r;
 				}
 			};
-			t[Symbol.for("effects")].push(ce), i(ce);
-			let V = () => {
+			t[Symbol.for("effects")].push(V), i(V);
+			let H = () => {
 				t.cols;
 				for (let e = 0; e < t.cardRows.length; e++) {
-					if (e < ne || e >= re) continue;
+					if (e < ae || e >= oe) continue;
 					let n = {};
 					n.index = e, n.row = t.cardRows[e], n.key = n.row.key, s[26][n.key][Symbol.for("props")].col = t.cols[n.row.i] || 0;
 				}
 			};
-			if (t[Symbol.for("effects")].push(V), i(V), b[27] = n.components && n.components.Menu || r.Menu, b[27].prepare !== void 0 && b[27].prepare(), e = s[0], l[27] = {}, s[27] = this.element({ parent: e || "root" }, v === !0 ? _ : t), l[27].holder = !0, l[27].interactive = b[27].needsInteractive, l[27].at = t.lampAt, l[27].sel = t.zone === "menu" ? t.mi : -1, l[27].top = t.zone === "rows" ? -140 : 30, l[27].hidden = t.zone === "rows", m[27] = [], b[27] !== void 0 && b[27][Symbol.for("config")].props !== void 0) {
-				let e = b[27][Symbol.for("config")].props;
-				Array.isArray(e) === !1 && (e = Object.keys(b[27][Symbol.for("config")].props));
-				for (let t = 0; t < e.length; t++) {
-					let n = e[t];
-					c.indexOf(n) === -1 && (delete l[27][n], m[27].push(n));
-				}
-			}
-			if (s[27].populate(l[27]), v === !0 && --y, e = s[27], d[28] = {}, g = t.lampAt, Array.isArray(g) === !0 && (g = a(g).slice(0)), d[28].at = g, g = t.zone === "menu" ? t.mi : -1, Array.isArray(g) === !0 && (g = a(g).slice(0)), d[28].sel = g, g = t.zone === "rows" ? -140 : 30, Array.isArray(g) === !0 && (g = a(g).slice(0)), d[28].top = g, g = t.zone === "rows", Array.isArray(g) === !0 && (g = a(g).slice(0)), d[28].hidden = g, h = d[28].is || "Menu", r[28], typeof h == "string") {
-				if (r[28] = n.components && n.components[h] || r[h], !r[28]) throw Error("Component \"Menu\" not found");
-			} else typeof h == "function" && h[Symbol.for("isComponent")] === !0 && (r[28] = h);
-			return s[28] = r[28].call(null, { props: d[28] }, s[27], t), s[28][Symbol.for("slots")][0] ? (e = s[28][Symbol.for("slots")][0], _ = s[28], v = !0) : e = s[28][Symbol.for("children")][0], v === !0 && y === 0 && (v = !1), {
+			return t[Symbol.for("effects")].push(H), i(H), e = s[0], l[27] = {}, s[27] = this.element({ parent: e || "root" }, v === !0 ? _ : t), l[27].x = 96, l[27].y = 638, l[27].alpha = { transition: {
+				value: t.open && t.zone === "rows" ? 1 : 0,
+				duration: 250
+			} }, s[27].populate(l[27]), v === !0 && --y, e = s[27], l[28] = {}, s[28] = this.element({ parent: e || "root" }, v === !0 ? _ : t), l[28].content = t.cardInfo, l[28].size = 22, l[28].maxwidth = 600, l[28].maxlines = 1, l[28].font = "lumio", l[28].color = "0xd8d8e2ff", l[28].__textnode = !0, s[28].populate(l[28]), v === !0 && --y, e = s[27], l[29] = {}, s[29] = this.element({ parent: e || "root" }, v === !0 ? _ : t), l[29].content = t.cardAbout, l[29].y = 34, l[29].size = 21, l[29].maxwidth = 600, l[29].maxlines = 2, l[29].font = "lumio", l[29].color = "0xb4b4c4ff", l[29].__textnode = !0, s[29].populate(l[29]), v === !0 && --y, {
 				elms: s,
 				cleanup: () => {
-					g = null, _ = null, e = null, f[21].length = 0, C = null, u[21]([], s, f[21]), u[21] = null, w = null, T = null, E = null, f[23].length = 0, b[23] = null, d[24] = null, r[24] = null, k = null, u[23]([], s, f[23]), u[23] = null, A = null, j = null, M = null, N = null, P = null, F = null, I = null, L = null, ee = null, te = null, R = null, z = null, f[25].length = 0, b[25] = null, d[26] = null, r[26] = null, ie = null, u[25]([], s, f[25]), u[25] = null, ae = null, B = null, oe = null, se = null, ce = null, V = null, b[27] = null, d[28] = null, r[28] = null, t = null, b.length = 0, s.length = 0, r.length = 0, l.length = 0, u.length = 0, d.length = 0, m.length = 0;
+					g = null, _ = null, e = null, f[21].length = 0, C = null, u[21]([], s, f[21]), u[21] = null, w = null, T = null, E = null, f[23].length = 0, b[23] = null, d[24] = null, r[24] = null, k = null, u[23]([], s, f[23]), u[23] = null, A = null, j = null, M = null, N = null, P = null, F = null, I = null, L = null, ee = null, te = null, ne = null, R = null, re = null, ie = null, f[25].length = 0, b[25] = null, d[26] = null, r[26] = null, z = null, u[25]([], s, f[25]), u[25] = null, se = null, ce = null, le = null, B = null, V = null, H = null, t = null, b.length = 0, s.length = 0, r.length = 0, l.length = 0, u.length = 0, d.length = 0, m.length = 0;
 				},
 				skips: m
 			};
@@ -12061,6 +13013,12 @@ var _d = Pu.Component("Menu", {
 					value: e.zone === "rows" ? -230 : 0,
 					duration: 320,
 					easing: "cubic-bezier(.2,.8,.2,1)"
+				} });
+			},
+			function(e, t, n, r, i, a, o) {
+				t[6].set("alpha", { transition: {
+					value: e.zone === "rows" ? 0 : 1,
+					duration: 220
 				} });
 			},
 			function(e, t, n, r, i, a, o) {
@@ -12152,47 +13110,35 @@ var _d = Pu.Component("Menu", {
 				} });
 			},
 			function(e, t, n, r, i, a, o) {
-				(a === void 0 || a[27] === void 0 || a[27].indexOf("at") === -1) && t[27].set("at", e.lampAt);
+				t[27].set("alpha", { transition: {
+					value: e.open && e.zone === "rows" ? 1 : 0,
+					duration: 250
+				} });
 			},
 			function(e, t, n, r, i, a, o) {
-				(a === void 0 || a[27] === void 0 || a[27].indexOf("sel") === -1) && t[27].set("sel", e.zone === "menu" ? e.mi : -1);
+				t[28].set("content", e.cardInfo);
 			},
 			function(e, t, n, r, i, a, o) {
-				(a === void 0 || a[27] === void 0 || a[27].indexOf("top") === -1) && t[27].set("top", e.zone === "rows" ? -140 : 30);
-			},
-			function(e, t, n, r, i, a, o) {
-				(a === void 0 || a[27] === void 0 || a[27].indexOf("hidden") === -1) && t[27].set("hidden", e.zone === "rows");
-			},
-			function(e, t, n, r, i, a, o) {
-				t[28][Symbol.for("props")].at = e.lampAt;
-			},
-			function(e, t, n, r, i, a, o) {
-				t[28][Symbol.for("props")].sel = e.zone === "menu" ? e.mi : -1;
-			},
-			function(e, t, n, r, i, a, o) {
-				t[28][Symbol.for("props")].top = e.zone === "rows" ? -140 : 30;
-			},
-			function(e, t, n, r, i, a, o) {
-				t[28][Symbol.for("props")].hidden = e.zone === "rows";
+				t[29].set("content", e.cardAbout);
 			}
 		],
 		context: {},
 		usesHoverState: !1
 	},
 	state() {
-		let { bg: e, accent: t } = Wu();
+		let { bg: e, accent: t } = Vu();
 		return {
 			bg: e,
 			accent: t,
 			shadeLeft: {
-				left: Cd(e, "f0"),
-				right: Cd(e, "00")
+				left: rf(e, "f0"),
+				right: rf(e, "00")
 			},
 			shadeBottom: {
-				top: Cd(e, "00"),
-				bottom: Cd(e, "ff")
+				top: rf(e, "00"),
+				bottom: rf(e, "ff")
 			},
-			lampTop: Cd(t, "80"),
+			lampTop: rf(t, "80"),
 			zone: "hero",
 			mi: 0,
 			hb: 0,
@@ -12221,19 +13167,21 @@ var _d = Pu.Component("Menu", {
 			open: !1,
 			wide: "",
 			cardLogo: "",
+			cardInfo: "",
+			cardAbout: "",
 			icPlayDark: "",
 			icInfo: "",
 			icInfoDark: "",
 			lampPic: "",
-			tPlay: Q("Play"),
-			tDetails: Q("Details")
+			tPlay: X("Play"),
+			tDetails: X("Details")
 		};
 	},
 	computed: {
 		rowsY() {
 			this.rows, this.r, this.zone;
 			let e = this.rows[this.r];
-			return this.zone === "rows" ? bd - (e ? e.top : 0) : xd;
+			return this.zone === "rows" ? ef - (e ? e.top : 0) : tf;
 		},
 		playBorder() {
 			return this.zone, this.hb, this.accent, this.zone === "hero" && this.hb === 0 ? {
@@ -12255,6 +13203,9 @@ var _d = Pu.Component("Menu", {
 		}
 	},
 	watch: {
+		zone(e) {
+			window.LumioFast && window.LumioFast.page === "home" && window.LumioFast.nav(e !== "rows");
+		},
 		rowsY() {
 			this.fx();
 		},
@@ -12263,40 +13214,46 @@ var _d = Pu.Component("Menu", {
 		},
 		rows() {
 			this.fx();
+		},
+		open() {
+			this.fx();
 		}
 	},
 	hooks: { async init() {
-		window.LumioFast && (window.LumioFast.home = this), rd("play", 64, "#000000").then((e) => this.icPlayDark = e), rd("info", 64, "#ffffff").then((e) => this.icInfo = e), rd("info", 64, "#000000").then((e) => this.icInfoDark = e), rd("star", 64, "#F5C518").then((e) => this.icStar = e);
-		let { hero: e, rows: t } = await Qu();
-		this.hero = e, this.dots = e.map((e) => e.k), this.lay(t), sd().then((e) => {
+		window.LumioFast && (window.LumioFast.home = this), Z("play", 64, "#000000").then((e) => this.icPlayDark = e), Z("info", 64, "#ffffff").then((e) => this.icInfo = e), Z("info", 64, "#000000").then((e) => this.icInfoDark = e), Z("star", 64, "#F5C518").then((e) => this.icStar = e);
+		let { hero: e, rows: t } = await Xu();
+		this.hero = e, this.dots = e.map((e) => e.k), this.lay(t), this.scoreRows(t), dd().then((e) => {
 			if (!e.length) return;
 			let t = this.rows[0] && this.rows[0].cont ? 1 : 0, n = this.rows.slice();
 			n.splice(t, 0, ...e);
 			let r = this.zone === "rows" && this.rows[this.r] ? this.rows[this.r].title : null;
-			this.lay(n), r && (this.r = Math.max(0, this.rows.findIndex((e) => e.title === r))), e.forEach((e) => cd(e, (t) => {
+			this.lay(n), r && (this.r = Math.max(0, this.rows.findIndex((e) => e.title === r))), e.forEach((e) => fd(e, (t) => {
 				this.lay(this.rows.map((n) => n.title === e.title ? Object.assign({}, n, { items: t }) : n));
 			}));
 		}), this.slide(0), this.$setInterval(() => {
-			this.zone === "menu" && window.LumioFast && window.LumioFast.active && window.LumioFast.page === "home" && this.slide((this.hi + 1) % this.hero.length);
+			this.zone === "menu" && window.LumioFast && window.LumioFast.active && window.LumioFast.page === "home" && !window.LumioFast.asleep && this.slide((this.hi + 1) % this.hero.length);
 		}, 7e3);
 	} },
 	methods: {
 		fx() {
-			if (!window.LumioFast || !window.LumioFast.tileScenes) return;
+			if (!window.LumioFast || !window.LumioFast.tileScenes || window.LumioFast.page !== "home") return;
 			let e = [];
 			this.rows.forEach((t) => {
 				if (!t.tiles) return;
-				let n = this.rowsY + t.top + 60;
-				if (n > 1080 || n + 225 < 0 || this.zone === "rows" && t.i < this.r) return;
+				let n = this.rowsY + t.top + 60 + (this.open && this.zone === "rows" && t.i > this.r ? 130 : 0);
+				if (n > 1080 || n + 225 < 0) return;
 				let r = Math.max(0, Math.min(this.cols[t.i] || 0, t.items.length - 1));
 				t.items.forEach((t, i) => {
 					let a = 96 + (i - r) * 424;
 					t.scene && a + 400 > 0 && a < 1920 && e.push({
-						k: t.kind + ":" + t.key,
+						k: t.kind + ":" + t.key + (t.label ? "+" : ""),
 						scene: t.scene,
 						x: a,
 						y: n,
-						i
+						i,
+						label: t.label,
+						name: t.logoOnly ? "" : t.name,
+						sub: t.sub
 					});
 				});
 			}), window.LumioFast.tileScenes(e);
@@ -12308,7 +13265,7 @@ var _d = Pu.Component("Menu", {
 					top: t,
 					key: e.title + "|" + ((e.items[0] || {}).k || "")
 				});
-				return t += e.tiles ? yd : vd, r;
+				return t += e.tiles ? $d : Qd, r;
 			}), i = r.map((e) => n.includes(e.title) && this.cols[n.indexOf(e.title)] || 0);
 			this.rows = r, this.cols = i, this.posterRows = r.filter((e) => !e.tiles), this.cardRows = r.filter((e) => e.tiles);
 		},
@@ -12323,8 +13280,8 @@ var _d = Pu.Component("Menu", {
 			}
 		},
 		show(e, t, n) {
-			Sd.shown = e, t && (this.showA ? this.bgB = t : this.bgA = t, this.showA = !this.showA), n || (this.title = e.title, this.meta = e.meta, this.vote = e.vote, this.story = e.overview, this.logo = "", $u(e).then((t) => {
-				Sd.shown === e && (this.logo = t);
+			nf.shown = e, t && (this.showA ? this.bgB = t : this.bgA = t, this.showA = !this.showA), n || (this.title = e.title, this.meta = e.meta, this.vote = e.vote, this.story = e.overview, this.logo = "", Zu(e).then((t) => {
+				nf.shown === e && (this.logo = t);
 			}));
 		},
 		metaLoaded(e) {
@@ -12335,57 +13292,84 @@ var _d = Pu.Component("Menu", {
 			let t = Math.min(640 / e.w, 170 / e.h);
 			this.logoW = Math.round(e.w * t), this.logoH = Math.round(e.h * t);
 		},
+		hold() {
+			let e = this.zone === "rows" ? this.current() : this.zone === "hero" ? this.hero[this.hi] : null;
+			e && !e.kind && window.LumioFast && window.LumioFast.holdMenu(e);
+		},
+		async refresh() {
+			let { rows: e } = await Xu(), t = this.rows.filter((e) => e.tiles), n = this.rows[this.r] && this.rows[this.r].title, r = e.slice(), i = r[0] && r[0].cont ? 1 : 0;
+			r.splice(i, 0, ...t), this.lay(r), this.scoreRows(e);
+			let a = this.rows.findIndex((e) => e.title === n);
+			this.r = a >= 0 ? a : Math.min(this.r, this.rows.length - 1);
+		},
+		scoreRows(e) {
+			e.forEach((e) => {
+				e.items.length && _d(e.items).then((t) => {
+					let n = t.map((e) => Object.assign(e, { k: e.k + "*" }));
+					this.lay(this.rows.map((t) => t.title === e.title && !t.tiles ? Object.assign({}, t, { items: n }) : t));
+				}).catch(() => {});
+			});
+		},
 		current() {
-			let e = this.rows[this.r];
-			return e && e.items[this.cols[this.r] || 0];
+			let e = this.rows[this.r], t = this.cols[this.r] || 0;
+			return e && e.items[e.loop ? Ju(t, e.items.length) : t];
 		},
 		rested() {
-			this.open = !1, this.wide = "", this.cardLogo = "", window.LumioFast && window.LumioFast.trailerOff(), clearTimeout(Sd.restT), clearTimeout(Sd.openT);
+			this.open = !1, this.wide = "", this.cardLogo = "", this.cardInfo = "", this.cardAbout = "", window.LumioFast && window.LumioFast.trailerOff(), clearTimeout(nf.restT), clearTimeout(nf.openT);
 			let e = this.current();
-			e && (e.kind ? (Sd.shown = e, this.logo = "", this.title = e.name, this.meta = e.sub || "", this.vote = "", this.story = "", Sd.restT = setTimeout(() => {
+			e && (e.kind ? (nf.shown = e, this.logo = "", this.title = e.name, this.meta = e.sub || "", this.vote = "", this.story = "", nf.restT = setTimeout(() => {
 				this.current() === e && e.pic && this.show(e, e.pic.replace("/w780/", "/w1280/"), !0);
-			}, 220)) : (this.title = e.title, this.meta = e.meta, this.vote = e.vote, this.story = e.overview, Sd.restT = setTimeout(() => {
-				this.current() === e && (e.backdrop ? this.show(e, e.backdrop) : ed(e).then((t) => {
-					t && this.current() === e && (e.overview = e.overview || t.overview || "", this.show(e, qu(t)));
+			}, 220)) : (this.title = e.title, this.meta = e.meta, this.vote = e.vote, this.story = e.overview, nf.restT = setTimeout(() => {
+				this.current() === e && (e.backdrop ? this.show(e, e.backdrop) : Qu(e).then((t) => {
+					t && this.current() === e && (e.overview = e.overview || t.overview || "", this.show(e, Wu(t)));
 				}));
-			}, 220), Sd.openT = setTimeout(() => {
-				this.current() === e && (this.wide = e.backdrop ? e.backdrop.replace("/w1280/", "/w780/") : "", this.open = !0, $u(e).then((t) => {
-					this.current() === e && this.open && (this.cardLogo = t);
-				}), window.LumioFast && window.LumioFast.trailerFor(e, () => this.current() === e && this.open && this.zone === "rows"));
-			}, 900), e.type === "movie" && typeof Z.prewarm == "function" && Z.prewarm(e.type, e.id, void 0, void 0, !0)));
+			}, 220), nf.openT = setTimeout(() => {
+				od(e, () => this.current() === e && this.zone === "rows", (e) => {
+					"open" in e && (this.wide = e.wide, this.cardLogo = e.logo, this.cardAbout = e.about, this.open = !0), "info" in e && (this.cardInfo = e.info);
+				}, {
+					x: 96,
+					y: 250
+				});
+			}, 900), e.type === "movie" && typeof Y.prewarm == "function" && Y.prewarm(e.type, e.id, void 0, void 0, !0)));
 		},
 		setCol(e) {
 			let t = this.cols.slice();
 			t[this.r] = e, this.cols = t, this.rested();
 		},
 		go(e) {
-			window.LumioFast.trailerOff(), /^#\/catalog\//.test(e) || window.LumioFast.hide(), location.hash = e;
+			window.LumioFast.trailerOff(), /^#\/(catalog|details)\//.test(e) || window.LumioFast.hide(), location.hash = e;
 		},
 		openTitle(e) {
 			e && this.go("#/details/" + e.type + "/" + e.id);
 		},
 		menuGo(e) {
-			e && Uu(Hu[e][0]);
+			e && Bu(zu[e][0]);
 		},
 		moveTab(e) {
-			let t = Math.max(0, Math.min(Hu.length - 1, this.mi + e));
-			t !== this.mi && (this.mi = t, clearTimeout(Sd.tabT), t && (Sd.tabT = setTimeout(() => {
+			let t = Math.max(0, Math.min(zu.length - 1, this.mi + e));
+			t !== this.mi && (this.mi = t, clearTimeout(nf.tabT), t && (nf.tabT = setTimeout(() => {
 				this.zone === "menu" && this.mi === t && this.menuGo(t);
 			}, 320)));
 		},
 		arrive(e) {
-			e && (this.zone = "menu", this.mi = 0), this.$focus();
+			e ? (this.zone = "menu", this.mi = 0) : this.zone === "menu" && (this.zone = "hero"), this.$focus(), window.LumioFast && window.LumioFast.nav(this.zone !== "rows");
+		},
+		toMenu() {
+			this.zone = "menu", window.LumioFast.toMenu("home");
+		},
+		fromMenu() {
+			this.zone = "hero";
 		},
 		toHero() {
-			this.zone = "hero", this.open = !1, window.LumioFast && window.LumioFast.trailerOff(), clearTimeout(Sd.restT), clearTimeout(Sd.openT), this.slide(this.hi);
+			this.zone = "hero", this.open = !1, window.LumioFast && window.LumioFast.trailerOff(), clearTimeout(nf.restT), clearTimeout(nf.openT), this.slide(this.hi);
 		}
 	},
 	input: {
 		up() {
-			this.zone === "rows" ? this.r > 0 ? (this.r--, this.rested()) : this.toHero() : this.zone === "hero" && (this.zone = "menu", this.mi = 0);
+			this.zone === "rows" ? this.r > 0 ? (this.r--, this.rested()) : this.toHero() : this.zone === "hero" && this.toMenu();
 		},
 		down() {
-			this.zone === "menu" ? (this.zone = "hero", clearTimeout(Sd.tabT)) : this.zone === "hero" ? this.rows.length && (this.zone = "rows", this.rested()) : this.r < this.rows.length - 1 && (this.r++, this.rested());
+			this.zone === "menu" ? (this.zone = "hero", clearTimeout(nf.tabT)) : this.zone === "hero" ? this.rows.length && (this.zone = "rows", this.rested()) : this.r < this.rows.length - 1 && (this.r++, this.rested());
 		},
 		left() {
 			if (this.zone === "menu") return this.moveTab(-1);
@@ -12393,8 +13377,8 @@ var _d = Pu.Component("Menu", {
 				this.hb > 0 ? this.hb-- : this.slide((this.hi - 1 + this.hero.length) % this.hero.length);
 				return;
 			}
-			let e = this.cols[this.r] || 0;
-			e > 0 && this.setCol(e - 1);
+			let e = this.cols[this.r] || 0, t = this.rows[this.r];
+			(t && t.loop ? Ju(e, t.items.length) > 0 : e > 0) && this.setCol(e - 1);
 		},
 		right() {
 			if (this.zone === "menu") return this.moveTab(1);
@@ -12403,14 +13387,14 @@ var _d = Pu.Component("Menu", {
 				return;
 			}
 			let e = this.cols[this.r] || 0, t = this.rows[this.r];
-			t && e < t.items.length - 1 && this.setCol(e + 1);
+			t && (t.loop || e < t.items.length - 1) && this.setCol(e + 1);
 		},
 		enter() {
 			if (this.zone === "menu") return this.menuGo(this.mi);
 			if (this.zone === "hero") {
 				let e = this.hero[this.hi];
 				if (!e) return;
-				this.hb === 0 && typeof Z.quickPlay == "function" ? Z.quickPlay(e.type, e.id) : this.openTitle(e);
+				this.hb === 0 && typeof Y.quickPlay == "function" ? Y.quickPlay(e.type, e.id) : this.openTitle(e);
 				return;
 			}
 			let e = this.current();
@@ -12422,10 +13406,11 @@ var _d = Pu.Component("Menu", {
 			this.zone === "menu" ? this.zone = "hero" : window.LumioTV && LumioTV.exit && LumioTV.exit();
 		}
 	}
-}), Td = 7, Ed = 430, Dd = 640, Od = 490, kd = 1040, Ad = (e, t) => (/^#[0-9a-f]{6}$/i.test(e) ? e : "#0b0b10") + t, jd = (e) => 44 + Math.round(String(e).length * 15.5), Md = 0, Nd = Pu.Component("Catalog", {
+}), of = 7, sf = 430, cf = 640, lf = 490, uf = 330, df = 1040, ff = (e, t) => (/^#[0-9a-f]{6}$/i.test(e) ? e : "#0b0b10") + t, pf = (e) => String(e).length === 1 ? 52 : 44 + Math.round(String(e).length * 15.5), mf = 0, hf = 0, gf = null, _f = Iu.Component("Catalog", {
 	components: {
-		Poster: Fu,
-		Row: Lu
+		Poster: Lu,
+		Row: Jd,
+		TileRow: Zd
 	},
 	code: {
 		render: function(e, t, n, r, i, a, o) {
@@ -12468,7 +13453,7 @@ var _d = Pu.Component("Menu", {
 				value: t.ph ? 140 : 156,
 				duration: 2400,
 				easing: "ease-in-out"
-			} }, l[12].w = 132, l[12].h = 132, l[12].rounded = 30, l[12].src = t.logo, s[12].populate(l[12]), v === !0 && --y, e = s[11], l[13] = {}, s[13] = this.element({ parent: e || "root" }, v === !0 ? _ : t), l[13].show = !(!t.logo || t.square), l[13].y = 290 - t.logoH, l[13].w = t.logoW, l[13].h = t.logoH, l[13].src = t.logo, l[13]["@loaded"] = t.logoLoaded && t.logoLoaded.bind(t), s[13].populate(l[13]), v === !0 && --y, e = s[11], l[14] = {}, s[14] = this.element({ parent: e || "root" }, v === !0 ? _ : t), l[14].show = !!t.emojiPic, l[14].y = 196, l[14].w = 96, l[14].h = 96, l[14].src = t.emojiPic, s[14].populate(l[14]), v === !0 && --y, e = s[11], l[15] = {}, s[15] = this.element({ parent: e || "root" }, v === !0 ? _ : t), l[15].content = t.title, l[15].y = 306, l[15].size = 84, l[15].maxwidth = 1500, l[15].maxlines = 1, l[15].font = "lumio", l[15].color = "0xffffffff", l[15].__textnode = !0, s[15].populate(l[15]), v === !0 && --y, e = s[11], l[16] = {}, s[16] = this.element({ parent: e || "root" }, v === !0 ? _ : t), l[16].content = t.sub, l[16].y = 414, l[16].size = 30, l[16].maxwidth = 1400, l[16].maxlines = 1, l[16].font = "lumio", l[16].color = "0xe6e6eeff", l[16].__textnode = !0, s[16].populate(l[16]), v === !0 && --y, e = s[10], l[17] = {}, s[17] = this.element({ parent: e || "root" }, v === !0 ? _ : t), l[17].x = 96, l[17].y = 486, s[17].populate(l[17]), v === !0 && --y, e = s[17], f[18] = [], p[18] = [];
+			} }, l[12].w = 132, l[12].h = 132, l[12].rounded = 30, l[12].src = t.logo, s[12].populate(l[12]), v === !0 && --y, e = s[11], l[13] = {}, s[13] = this.element({ parent: e || "root" }, v === !0 ? _ : t), l[13].show = !(!t.logo || t.square), l[13].y = 290 - t.logoH, l[13].w = t.logoW, l[13].h = t.logoH, l[13].src = t.logo, l[13]["@loaded"] = t.logoLoaded && t.logoLoaded.bind(t), s[13].populate(l[13]), v === !0 && --y, e = s[11], l[14] = {}, s[14] = this.element({ parent: e || "root" }, v === !0 ? _ : t), l[14].show = !!t.emojiPic, l[14].y = 196, l[14].w = 96, l[14].h = 96, l[14].src = t.emojiPic, s[14].populate(l[14]), v === !0 && --y, e = s[11], l[15] = {}, s[15] = this.element({ parent: e || "root" }, v === !0 ? _ : t), l[15].content = t.title, l[15].y = t.headY, l[15].size = t.mode === "catalog" ? 84 : 64, l[15].maxwidth = 1500, l[15].maxlines = 1, l[15].font = "lumio", l[15].color = t.hint ? "0xffffff70" : "0xffffffff", l[15].__textnode = !0, s[15].populate(l[15]), v === !0 && --y, e = s[11], l[16] = {}, s[16] = this.element({ parent: e || "root" }, v === !0 ? _ : t), l[16].content = t.sub, l[16].y = t.headY + 108, l[16].size = 30, l[16].maxwidth = 1400, l[16].maxlines = 1, l[16].font = "lumio", l[16].color = "0xe6e6eeff", l[16].__textnode = !0, s[16].populate(l[16]), v === !0 && --y, e = s[10], l[17] = {}, s[17] = this.element({ parent: e || "root" }, v === !0 ? _ : t), l[17].x = 96, l[17].y = t.chipsY, s[17].populate(l[17]), v === !0 && --y, e = s[17], f[18] = [], p[18] = [];
 			let x, S;
 			u[18] = (n = [], r, o) => {
 				let s = a(n), c = /* @__PURE__ */ new Set(), u = s.length, d = {};
@@ -12494,7 +13479,7 @@ var _d = Pu.Component("Menu", {
 				for (let n = 0; n < m; n++) {
 					if (n < x || n >= S) continue;
 					let a = Object.create(t);
-					e = r[17], a.ch = s[n], a.i = n, a.key = "" + a.ch.k, o.push(a.key), e = r[17], r[18] === void 0 && (r[18] = {}), l[18] = {}, r[18][a.key] === void 0 && (r[18][a.key] = this.element({ parent: e || "root" }, v === !0 ? _ : t)), l[18].x = a.ch.x, l[18].y = a.ch.row * 70, l[18].w = a.ch.w, l[18].h = 56, l[18].rounded = 28, l[18].color = a.ch.focused ? "0xffffffff" : a.ch.on ? a.accent : "0xffffff26", r[18][a.key].nodeId === void 0 && (r[18][a.key].populate(l[18]), v === !0 && --y), e = r[18][a.key], r[19] === void 0 && (r[19] = {}), l[19] = {}, r[19][a.key] === void 0 && (r[19][a.key] = this.element({ parent: e || "root" }, v === !0 ? _ : t)), l[19].content = a.ch.label, l[19].x = 22, l[19].y = 13, l[19].size = 26, l[19].font = "lumio", l[19].color = a.ch.focused ? "0x000000ff" : "0xffffffff", l[19].__textnode = !0, r[19][a.key].nodeId === void 0 && (r[19][a.key].populate(l[19]), v === !0 && --y);
+					e = r[17], a.ch = s[n], a.i = n, a.key = "" + a.ch.k, o.push(a.key), e = r[17], r[18] === void 0 && (r[18] = {}), l[18] = {}, r[18][a.key] === void 0 && (r[18][a.key] = this.element({ parent: e || "root" }, v === !0 ? _ : t)), l[18].x = a.ch.x, l[18].y = a.ch.row * 70, l[18].w = a.ch.w, l[18].h = 56, l[18].rounded = 28, l[18].color = a.ch.focused ? "0xffffffff" : a.ch.on ? a.accent : "0xffffff26", r[18][a.key].nodeId === void 0 && (r[18][a.key].populate(l[18]), v === !0 && --y), e = r[18][a.key], r[19] === void 0 && (r[19] = {}), l[19] = {}, r[19][a.key] === void 0 && (r[19][a.key] = this.element({ parent: e || "root" }, v === !0 ? _ : t)), l[19].content = a.ch.label, l[19].x = a.ch.tx, l[19].y = 13, l[19].size = 26, l[19].font = "lumio", l[19].color = a.ch.focused ? "0x000000ff" : "0xffffffff", l[19].__textnode = !0, r[19][a.key].nodeId === void 0 && (r[19][a.key].populate(l[19]), v === !0 && --y);
 					let c = () => {
 						r[18][a.key].set("x", a.ch.x);
 					};
@@ -12512,7 +13497,7 @@ var _d = Pu.Component("Menu", {
 					};
 					i(f, null), p[18].push(f), t[Symbol.for("effects")].push(f);
 					let m = () => {
-						r[19][a.key].set("x", 22);
+						r[19][a.key].set("x", a.ch.tx);
 					};
 					i(m, null), p[18].push(m), t[Symbol.for("effects")].push(m);
 					let h = () => {
@@ -12560,7 +13545,7 @@ var _d = Pu.Component("Menu", {
 				for (let o = 0; o < D; o++) {
 					if (o < T || o >= E) continue;
 					let x = Object.create(t);
-					if (e = s[20], x.item = f[o], x.index = o, x.key = "" + x.item.k, u.push(x.key), e = s[20], s[21] === void 0 && (s[21] = {}), l[21] = {}, s[21][x.key] === void 0 && (s[21][x.key] = this.element({ parent: e || "root" }, v === !0 ? _ : t)), l[21].y = Math.floor(x.index / 7) * 430, s[21][x.key].nodeId === void 0 && (s[21][x.key].populate(l[21]), v === !0 && --y), b[22] = n.components && n.components.Poster || r.Poster, b[22].prepare !== void 0 && b[22].prepare(), e = s[21][x.key], s[22] === void 0 && (s[22] = {}), l[22] = {}, s[22][x.key] === void 0 && (s[22][x.key] = this.element({ parent: e || "root" }, v === !0 ? _ : t)), l[22].holder = !0, l[22].interactive = b[22].needsInteractive, l[22].item = x.item, l[22].left = x.index % 7 * 244, l[22].focused = x.zone === "grid" && x.index === x.gi, l[22].open = !1, l[22].wide = "", l[22].logo = "", m[22] = [], b[22] !== void 0 && b[22][Symbol.for("config")].props !== void 0) {
+					if (e = s[20], x.item = f[o], x.index = o, x.key = "" + x.item.k, u.push(x.key), e = s[20], s[21] === void 0 && (s[21] = {}), l[21] = {}, s[21][x.key] === void 0 && (s[21][x.key] = this.element({ parent: e || "root" }, v === !0 ? _ : t)), l[21].y = Math.floor(x.index / 7) * 430, l[21].zIndex = x.index === x.gi ? 5 : 1, s[21][x.key].nodeId === void 0 && (s[21][x.key].populate(l[21]), v === !0 && --y), b[22] = n.components && n.components.Poster || r.Poster, b[22].prepare !== void 0 && b[22].prepare(), e = s[21][x.key], s[22] === void 0 && (s[22] = {}), l[22] = {}, s[22][x.key] === void 0 && (s[22][x.key] = this.element({ parent: e || "root" }, v === !0 ? _ : t)), l[22].holder = !0, l[22].interactive = b[22].needsInteractive, l[22].item = x.item, l[22].left = x.index % 7 * 244 - (x.cardOpen && x.index === x.gi && x.index % 7 >= 5 ? 367 : 0), l[22].focused = x.zone === "grid" && x.index === x.gi, l[22].open = x.cardOpen && x.zone === "grid" && x.index === x.gi, l[22].bare = !0, l[22].wide = x.index === x.gi ? x.wide : "", l[22].logo = x.index === x.gi ? x.cardLogo : "", m[22] = [], b[22] !== void 0 && b[22][Symbol.for("config")].props !== void 0) {
 						let e = b[22][Symbol.for("config")].props;
 						Array.isArray(e) === !1 && (e = Object.keys(b[22][Symbol.for("config")].props));
 						for (let t = 0; t < e.length; t++) {
@@ -12569,7 +13554,7 @@ var _d = Pu.Component("Menu", {
 						}
 					}
 					if (s[22][x.key].nodeId === void 0 && (s[22][x.key].populate(l[22]), v === !0 && --y), s[23] === void 0 && (s[23] = {}), e = s[22][x.key], d[23] = {}, s[23][x.key] === void 0) {
-						if (g = x.item, Array.isArray(g) === !0 && (g = a(g).slice(0)), d[23].item = g, g = x.index % 7 * 244, Array.isArray(g) === !0 && (g = a(g).slice(0)), d[23].left = g, g = x.zone === "grid" && x.index === x.gi, Array.isArray(g) === !0 && (g = a(g).slice(0)), d[23].focused = g, g = !1, Array.isArray(g) === !0 && (g = a(g).slice(0)), d[23].open = g, d[23].wide = "", d[23].logo = "", h = d[23].is || "Poster", r[23], typeof h == "string") {
+						if (g = x.item, Array.isArray(g) === !0 && (g = a(g).slice(0)), d[23].item = g, g = x.index % 7 * 244 - (x.cardOpen && x.index === x.gi && x.index % 7 >= 5 ? 367 : 0), Array.isArray(g) === !0 && (g = a(g).slice(0)), d[23].left = g, g = x.zone === "grid" && x.index === x.gi, Array.isArray(g) === !0 && (g = a(g).slice(0)), d[23].focused = g, g = x.cardOpen && x.zone === "grid" && x.index === x.gi, Array.isArray(g) === !0 && (g = a(g).slice(0)), d[23].open = g, g = !0, Array.isArray(g) === !0 && (g = a(g).slice(0)), d[23].bare = g, g = x.index === x.gi ? x.wide : "", Array.isArray(g) === !0 && (g = a(g).slice(0)), d[23].wide = g, g = x.index === x.gi ? x.cardLogo : "", Array.isArray(g) === !0 && (g = a(g).slice(0)), d[23].logo = g, h = d[23].is || "Poster", r[23], typeof h == "string") {
 							if (r[23] = n.components && n.components[h] || r[h], !r[23]) throw Error("Component \"Poster\" not found");
 						} else typeof h == "function" && h[Symbol.for("isComponent")] === !0 && (r[23] = h);
 						s[23][x.key] = r[23].call(null, { props: d[23] }, s[22][x.key], t), s[23][x.key][Symbol.for("slots")][0] ? (e = s[23][x.key][Symbol.for("slots")][0], _ = s[23][x.key], v = !0) : e = s[23][x.key][Symbol.for("children")][0];
@@ -12579,13 +13564,9 @@ var _d = Pu.Component("Menu", {
 					};
 					i(S, null), p[21].push(S), t[Symbol.for("effects")].push(S);
 					let C = () => {
-						(m === void 0 || m[22] === void 0 || m[22].indexOf("left") === -1) && s[22][x.key].set("left", x.index % 7 * 244);
+						(m === void 0 || m[22] === void 0 || m[22].indexOf("bare") === -1) && s[22][x.key].set("bare", !0);
 					};
-					i(C, null), p[21].push(C), t[Symbol.for("effects")].push(C);
-					let w = () => {
-						(m === void 0 || m[22] === void 0 || m[22].indexOf("open") === -1) && s[22][x.key].set("open", !1);
-					};
-					i(w, null), p[21].push(w), t[Symbol.for("effects")].push(w), s[23][x.key][Symbol.for("props")].left = x.index % 7 * 244, s[23][x.key][Symbol.for("props")].open = !1;
+					i(C, null), p[21].push(C), t[Symbol.for("effects")].push(C), s[23][x.key][Symbol.for("props")].bare = !0;
 				}
 				return p;
 			};
@@ -12594,6 +13575,15 @@ var _d = Pu.Component("Menu", {
 			};
 			t[Symbol.for("effects")].push(D), i(D, ["items"]);
 			let O = () => {
+				t.gi;
+				for (let e = 0; e < t.items.length; e++) {
+					if (e < T || e >= E) continue;
+					let n = {};
+					n.index = e, n.item = t.items[e], n.key = n.item.k, s[21][n.key].set("zIndex", n.index === t.gi ? 5 : 1);
+				}
+			};
+			t[Symbol.for("effects")].push(O), i(O);
+			let k = () => {
 				t.item;
 				for (let e = 0; e < t.items.length; e++) {
 					if (e < T || e >= E) continue;
@@ -12601,22 +13591,13 @@ var _d = Pu.Component("Menu", {
 					n.index = e, n.item = t.items[e], n.key = n.item.k, (m === void 0 || m[22] === void 0 || m[22].indexOf("item") === -1) && s[22][n.key].set("item", n.item);
 				}
 			};
-			t[Symbol.for("effects")].push(O), i(O);
-			let k = () => {
-				t.gi, t.zone;
-				for (let e = 0; e < t.items.length; e++) {
-					if (e < T || e >= E) continue;
-					let n = {};
-					n.index = e, n.item = t.items[e], n.key = n.item.k, (m === void 0 || m[22] === void 0 || m[22].indexOf("focused") === -1) && s[22][n.key].set("focused", t.zone === "grid" && n.index === t.gi);
-				}
-			};
 			t[Symbol.for("effects")].push(k), i(k);
 			let A = () => {
-				t.item;
+				t.gi, t.cardOpen;
 				for (let e = 0; e < t.items.length; e++) {
 					if (e < T || e >= E) continue;
 					let n = {};
-					n.index = e, n.item = t.items[e], n.key = n.item.k, s[23][n.key][Symbol.for("props")].item = n.item;
+					n.index = e, n.item = t.items[e], n.key = n.item.k, (m === void 0 || m[22] === void 0 || m[22].indexOf("left") === -1) && s[22][n.key].set("left", n.index % 7 * 244 - (t.cardOpen && n.index === t.gi && n.index % 7 >= 5 ? 367 : 0));
 				}
 			};
 			t[Symbol.for("effects")].push(A), i(A);
@@ -12625,16 +13606,97 @@ var _d = Pu.Component("Menu", {
 				for (let e = 0; e < t.items.length; e++) {
 					if (e < T || e >= E) continue;
 					let n = {};
+					n.index = e, n.item = t.items[e], n.key = n.item.k, (m === void 0 || m[22] === void 0 || m[22].indexOf("focused") === -1) && s[22][n.key].set("focused", t.zone === "grid" && n.index === t.gi);
+				}
+			};
+			t[Symbol.for("effects")].push(j), i(j);
+			let M = () => {
+				t.gi, t.zone, t.cardOpen;
+				for (let e = 0; e < t.items.length; e++) {
+					if (e < T || e >= E) continue;
+					let n = {};
+					n.index = e, n.item = t.items[e], n.key = n.item.k, (m === void 0 || m[22] === void 0 || m[22].indexOf("open") === -1) && s[22][n.key].set("open", t.cardOpen && t.zone === "grid" && n.index === t.gi);
+				}
+			};
+			t[Symbol.for("effects")].push(M), i(M);
+			let N = () => {
+				t.wide, t.gi;
+				for (let e = 0; e < t.items.length; e++) {
+					if (e < T || e >= E) continue;
+					let n = {};
+					n.index = e, n.item = t.items[e], n.key = n.item.k, (m === void 0 || m[22] === void 0 || m[22].indexOf("wide") === -1) && s[22][n.key].set("wide", n.index === t.gi ? t.wide : "");
+				}
+			};
+			t[Symbol.for("effects")].push(N), i(N);
+			let P = () => {
+				t.cardLogo, t.gi;
+				for (let e = 0; e < t.items.length; e++) {
+					if (e < T || e >= E) continue;
+					let n = {};
+					n.index = e, n.item = t.items[e], n.key = n.item.k, (m === void 0 || m[22] === void 0 || m[22].indexOf("logo") === -1) && s[22][n.key].set("logo", n.index === t.gi ? t.cardLogo : "");
+				}
+			};
+			t[Symbol.for("effects")].push(P), i(P);
+			let F = () => {
+				t.item;
+				for (let e = 0; e < t.items.length; e++) {
+					if (e < T || e >= E) continue;
+					let n = {};
+					n.index = e, n.item = t.items[e], n.key = n.item.k, s[23][n.key][Symbol.for("props")].item = n.item;
+				}
+			};
+			t[Symbol.for("effects")].push(F), i(F);
+			let I = () => {
+				t.gi, t.cardOpen;
+				for (let e = 0; e < t.items.length; e++) {
+					if (e < T || e >= E) continue;
+					let n = {};
+					n.index = e, n.item = t.items[e], n.key = n.item.k, s[23][n.key][Symbol.for("props")].left = n.index % 7 * 244 - (t.cardOpen && n.index === t.gi && n.index % 7 >= 5 ? 367 : 0);
+				}
+			};
+			t[Symbol.for("effects")].push(I), i(I);
+			let L = () => {
+				t.gi, t.zone;
+				for (let e = 0; e < t.items.length; e++) {
+					if (e < T || e >= E) continue;
+					let n = {};
 					n.index = e, n.item = t.items[e], n.key = n.item.k, s[23][n.key][Symbol.for("props")].focused = t.zone === "grid" && n.index === t.gi;
 				}
 			};
-			t[Symbol.for("effects")].push(j), i(j), e = s[20], l[24] = {}, s[24] = this.element({ parent: e || "root" }, v === !0 ? _ : t), l[24].show = !!t.empty, l[24].content = t.empty, l[24].y = 40, l[24].size = 30, l[24].font = "lumio", l[24].color = "0xd0d0dcff", l[24].__textnode = !0, s[24].populate(l[24]), v === !0 && --y, e = s[10], l[25] = {}, s[25] = this.element({ parent: e || "root" }, v === !0 ? _ : t), l[25].show = !!t.rowsMode, l[25].y = t.gridAt, s[25].populate(l[25]), v === !0 && --y, e = s[25], f[26] = [], p[26] = [];
-			let M, N;
+			t[Symbol.for("effects")].push(L), i(L);
+			let ee = () => {
+				t.gi, t.zone, t.cardOpen;
+				for (let e = 0; e < t.items.length; e++) {
+					if (e < T || e >= E) continue;
+					let n = {};
+					n.index = e, n.item = t.items[e], n.key = n.item.k, s[23][n.key][Symbol.for("props")].open = t.cardOpen && t.zone === "grid" && n.index === t.gi;
+				}
+			};
+			t[Symbol.for("effects")].push(ee), i(ee);
+			let te = () => {
+				t.wide, t.gi;
+				for (let e = 0; e < t.items.length; e++) {
+					if (e < T || e >= E) continue;
+					let n = {};
+					n.index = e, n.item = t.items[e], n.key = n.item.k, s[23][n.key][Symbol.for("props")].wide = n.index === t.gi ? t.wide : "";
+				}
+			};
+			t[Symbol.for("effects")].push(te), i(te);
+			let ne = () => {
+				t.cardLogo, t.gi;
+				for (let e = 0; e < t.items.length; e++) {
+					if (e < T || e >= E) continue;
+					let n = {};
+					n.index = e, n.item = t.items[e], n.key = n.item.k, s[23][n.key][Symbol.for("props")].logo = n.index === t.gi ? t.cardLogo : "";
+				}
+			};
+			t[Symbol.for("effects")].push(ne), i(ne), e = s[20], l[24] = {}, s[24] = this.element({ parent: e || "root" }, v === !0 ? _ : t), l[24].show = !!t.empty, l[24].content = t.empty, l[24].y = 40, l[24].size = 30, l[24].font = "lumio", l[24].color = "0xd0d0dcff", l[24].__textnode = !0, s[24].populate(l[24]), v === !0 && --y, e = s[10], l[25] = {}, s[25] = this.element({ parent: e || "root" }, v === !0 ? _ : t), l[25].show = !!t.rowsMode, l[25].y = t.gridAt, s[25].populate(l[25]), v === !0 && --y, e = s[25], f[26] = [], p[26] = [];
+			let R, re;
 			u[26] = (o = [], s, u) => {
 				let f = a(o), x = /* @__PURE__ */ new Set(), S = f.length, C = {};
-				for (M = C.from || 0, N = ("to" in C) ? C.to : f.length; S--;) {
+				for (R = C.from || 0, re = ("to" in C) ? C.to : f.length; S--;) {
 					let e = f[S];
-					S < N && S >= M && x.add("" + e.key);
+					S < re && S >= R && x.add("" + e.key);
 				}
 				let w = u.length;
 				for (; w--;) if (x.has(u[w]) === !1) {
@@ -12652,9 +13714,9 @@ var _d = Pu.Component("Menu", {
 				}
 				p[26].length = 0;
 				for (let o = 0; o < T; o++) {
-					if (o < M || o >= N) continue;
+					if (o < R || o >= re) continue;
 					let x = Object.create(t);
-					if (e = s[25], x.row = f[o], x.index = o, x.key = "" + x.row.key, u.push(x.key), b[26] = n.components && n.components.Row || r.Row, b[26].prepare !== void 0 && b[26].prepare(), s[26] === void 0 && (s[26] = {}), l[26] = {}, s[26][x.key] === void 0 && (s[26][x.key] = this.element({ parent: e || "root" }, v === !0 ? _ : t)), l[26].holder = !0, l[26].interactive = b[26].needsInteractive, l[26].title = x.row.title, l[26].items = x.row.items, l[26].top = x.row.top, l[26].above = x.zone === "rows" && x.row.i < x.r, l[26].active = x.zone === "rows" && x.row.i === x.r, l[26].col = x.cols[x.row.i] || 0, l[26].open = !1, l[26].wide = "", l[26].logo = "", m[26] = [], b[26] !== void 0 && b[26][Symbol.for("config")].props !== void 0) {
+					if (e = s[25], x.row = f[o], x.index = o, x.key = "" + x.row.key, u.push(x.key), b[26] = n.components && n.components.TileRow || r.TileRow, b[26].prepare !== void 0 && b[26].prepare(), s[26] === void 0 && (s[26] = {}), l[26] = {}, s[26][x.key] === void 0 && (s[26][x.key] = this.element({ parent: e || "root" }, v === !0 ? _ : t)), l[26].holder = !0, l[26].interactive = b[26].needsInteractive, l[26].title = x.row.title, l[26].items = x.row.items, l[26].top = x.row.top + (x.cardOpen && x.zone === "rows" && x.row.i > x.r ? 130 : 0), l[26].above = !1, l[26].active = x.zone === "rows" && x.row.i === x.r, l[26].col = x.cols[x.row.i] || 0, m[26] = [], b[26] !== void 0 && b[26][Symbol.for("config")].props !== void 0) {
 						let e = b[26][Symbol.for("config")].props;
 						Array.isArray(e) === !1 && (e = Object.keys(b[26][Symbol.for("config")].props));
 						for (let t = 0; t < e.length; t++) {
@@ -12663,8 +13725,8 @@ var _d = Pu.Component("Menu", {
 						}
 					}
 					if (s[26][x.key].nodeId === void 0 && (s[26][x.key].populate(l[26]), v === !0 && --y), s[27] === void 0 && (s[27] = {}), e = s[26][x.key], d[27] = {}, s[27][x.key] === void 0) {
-						if (g = x.row.title, Array.isArray(g) === !0 && (g = a(g).slice(0)), d[27].title = g, g = x.row.items, Array.isArray(g) === !0 && (g = a(g).slice(0)), d[27].items = g, g = x.row.top, Array.isArray(g) === !0 && (g = a(g).slice(0)), d[27].top = g, g = x.zone === "rows" && x.row.i < x.r, Array.isArray(g) === !0 && (g = a(g).slice(0)), d[27].above = g, g = x.zone === "rows" && x.row.i === x.r, Array.isArray(g) === !0 && (g = a(g).slice(0)), d[27].active = g, g = x.cols[x.row.i] || 0, Array.isArray(g) === !0 && (g = a(g).slice(0)), d[27].col = g, g = !1, Array.isArray(g) === !0 && (g = a(g).slice(0)), d[27].open = g, d[27].wide = "", d[27].logo = "", h = d[27].is || "Row", r[27], typeof h == "string") {
-							if (r[27] = n.components && n.components[h] || r[h], !r[27]) throw Error("Component \"Row\" not found");
+						if (g = x.row.title, Array.isArray(g) === !0 && (g = a(g).slice(0)), d[27].title = g, g = x.row.items, Array.isArray(g) === !0 && (g = a(g).slice(0)), d[27].items = g, g = x.row.top + (x.cardOpen && x.zone === "rows" && x.row.i > x.r ? 130 : 0), Array.isArray(g) === !0 && (g = a(g).slice(0)), d[27].top = g, g = !1, Array.isArray(g) === !0 && (g = a(g).slice(0)), d[27].above = g, g = x.zone === "rows" && x.row.i === x.r, Array.isArray(g) === !0 && (g = a(g).slice(0)), d[27].active = g, g = x.cols[x.row.i] || 0, Array.isArray(g) === !0 && (g = a(g).slice(0)), d[27].col = g, h = d[27].is || "TileRow", r[27], typeof h == "string") {
+							if (r[27] = n.components && n.components[h] || r[h], !r[27]) throw Error("Component \"TileRow\" not found");
 						} else typeof h == "function" && h[Symbol.for("isComponent")] === !0 && (r[27] = h);
 						s[27][x.key] = r[27].call(null, { props: d[27] }, s[26][x.key], t), s[27][x.key][Symbol.for("slots")][0] ? (e = s[27][x.key][Symbol.for("slots")][0], _ = s[27][x.key], v = !0) : e = s[27][x.key][Symbol.for("children")][0];
 					}
@@ -12677,77 +13739,264 @@ var _d = Pu.Component("Menu", {
 					};
 					i(C, null), p[26].push(C), t[Symbol.for("effects")].push(C);
 					let w = () => {
-						(m === void 0 || m[26] === void 0 || m[26].indexOf("top") === -1) && s[26][x.key].set("top", x.row.top);
+						(m === void 0 || m[26] === void 0 || m[26].indexOf("above") === -1) && s[26][x.key].set("above", !1);
 					};
-					i(w, null), p[26].push(w), t[Symbol.for("effects")].push(w);
-					let T = () => {
-						(m === void 0 || m[26] === void 0 || m[26].indexOf("open") === -1) && s[26][x.key].set("open", !1);
-					};
-					i(T, null), p[26].push(T), t[Symbol.for("effects")].push(T), s[27][x.key][Symbol.for("props")].title = x.row.title, s[27][x.key][Symbol.for("props")].items = x.row.items, s[27][x.key][Symbol.for("props")].top = x.row.top, s[27][x.key][Symbol.for("props")].open = !1;
+					i(w, null), p[26].push(w), t[Symbol.for("effects")].push(w), s[27][x.key][Symbol.for("props")].title = x.row.title, s[27][x.key][Symbol.for("props")].items = x.row.items, s[27][x.key][Symbol.for("props")].above = !1;
 				}
 				return p;
 			};
-			let P = () => {
-				u[26](t.rows, s, f[26]);
+			let ie = () => {
+				u[26](t.cardRows, s, f[26]);
 			};
-			t[Symbol.for("effects")].push(P), i(P, ["rows"]);
-			let F = () => {
-				t.r, t.zone;
-				for (let e = 0; e < t.rows.length; e++) {
-					if (e < M || e >= N) continue;
+			t[Symbol.for("effects")].push(ie), i(ie, ["cardRows"]);
+			let ae = () => {
+				t.r, t.zone, t.cardOpen;
+				for (let e = 0; e < t.cardRows.length; e++) {
+					if (e < R || e >= re) continue;
 					let n = {};
-					n.index = e, n.row = t.rows[e], n.key = n.row.key, (m === void 0 || m[26] === void 0 || m[26].indexOf("above") === -1) && s[26][n.key].set("above", t.zone === "rows" && n.row.i < t.r);
+					n.index = e, n.row = t.cardRows[e], n.key = n.row.key, (m === void 0 || m[26] === void 0 || m[26].indexOf("top") === -1) && s[26][n.key].set("top", n.row.top + (t.cardOpen && t.zone === "rows" && n.row.i > t.r ? 130 : 0));
 				}
 			};
-			t[Symbol.for("effects")].push(F), i(F);
-			let I = () => {
+			t[Symbol.for("effects")].push(ae), i(ae);
+			let oe = () => {
 				t.r, t.zone;
-				for (let e = 0; e < t.rows.length; e++) {
-					if (e < M || e >= N) continue;
+				for (let e = 0; e < t.cardRows.length; e++) {
+					if (e < R || e >= re) continue;
 					let n = {};
-					n.index = e, n.row = t.rows[e], n.key = n.row.key, (m === void 0 || m[26] === void 0 || m[26].indexOf("active") === -1) && s[26][n.key].set("active", t.zone === "rows" && n.row.i === t.r);
+					n.index = e, n.row = t.cardRows[e], n.key = n.row.key, (m === void 0 || m[26] === void 0 || m[26].indexOf("active") === -1) && s[26][n.key].set("active", t.zone === "rows" && n.row.i === t.r);
 				}
 			};
-			t[Symbol.for("effects")].push(I), i(I);
-			let L = () => {
+			t[Symbol.for("effects")].push(oe), i(oe);
+			let z = () => {
 				t.cols;
-				for (let e = 0; e < t.rows.length; e++) {
-					if (e < M || e >= N) continue;
+				for (let e = 0; e < t.cardRows.length; e++) {
+					if (e < R || e >= re) continue;
 					let n = {};
-					n.index = e, n.row = t.rows[e], n.key = n.row.key, (m === void 0 || m[26] === void 0 || m[26].indexOf("col") === -1) && s[26][n.key].set("col", t.cols[n.row.i] || 0);
+					n.index = e, n.row = t.cardRows[e], n.key = n.row.key, (m === void 0 || m[26] === void 0 || m[26].indexOf("col") === -1) && s[26][n.key].set("col", t.cols[n.row.i] || 0);
 				}
 			};
-			t[Symbol.for("effects")].push(L), i(L);
-			let ee = () => {
+			t[Symbol.for("effects")].push(z), i(z);
+			let se = () => {
+				t.r, t.zone, t.cardOpen;
+				for (let e = 0; e < t.cardRows.length; e++) {
+					if (e < R || e >= re) continue;
+					let n = {};
+					n.index = e, n.row = t.cardRows[e], n.key = n.row.key, s[27][n.key][Symbol.for("props")].top = n.row.top + (t.cardOpen && t.zone === "rows" && n.row.i > t.r ? 130 : 0);
+				}
+			};
+			t[Symbol.for("effects")].push(se), i(se);
+			let ce = () => {
 				t.r, t.zone;
-				for (let e = 0; e < t.rows.length; e++) {
-					if (e < M || e >= N) continue;
+				for (let e = 0; e < t.cardRows.length; e++) {
+					if (e < R || e >= re) continue;
 					let n = {};
-					n.index = e, n.row = t.rows[e], n.key = n.row.key, s[27][n.key][Symbol.for("props")].above = t.zone === "rows" && n.row.i < t.r;
+					n.index = e, n.row = t.cardRows[e], n.key = n.row.key, s[27][n.key][Symbol.for("props")].active = t.zone === "rows" && n.row.i === t.r;
 				}
 			};
-			t[Symbol.for("effects")].push(ee), i(ee);
-			let te = () => {
-				t.r, t.zone;
-				for (let e = 0; e < t.rows.length; e++) {
-					if (e < M || e >= N) continue;
-					let n = {};
-					n.index = e, n.row = t.rows[e], n.key = n.row.key, s[27][n.key][Symbol.for("props")].active = t.zone === "rows" && n.row.i === t.r;
-				}
-			};
-			t[Symbol.for("effects")].push(te), i(te);
-			let R = () => {
+			t[Symbol.for("effects")].push(ce), i(ce);
+			let le = () => {
 				t.cols;
-				for (let e = 0; e < t.rows.length; e++) {
-					if (e < M || e >= N) continue;
+				for (let e = 0; e < t.cardRows.length; e++) {
+					if (e < R || e >= re) continue;
 					let n = {};
-					n.index = e, n.row = t.rows[e], n.key = n.row.key, s[27][n.key][Symbol.for("props")].col = t.cols[n.row.i] || 0;
+					n.index = e, n.row = t.cardRows[e], n.key = n.row.key, s[27][n.key][Symbol.for("props")].col = t.cols[n.row.i] || 0;
 				}
 			};
-			return t[Symbol.for("effects")].push(R), i(R), {
+			t[Symbol.for("effects")].push(le), i(le), e = s[25], f[28] = [], p[28] = [];
+			let B, V;
+			u[28] = (o = [], s, u) => {
+				let f = a(o), x = /* @__PURE__ */ new Set(), S = f.length, C = {};
+				for (B = C.from || 0, V = ("to" in C) ? C.to : f.length; S--;) {
+					let e = f[S];
+					S < V && S >= B && x.add("" + e.key);
+				}
+				let w = u.length;
+				for (; w--;) if (x.has(u[w]) === !1) {
+					let e = u[w];
+					s[28][e] && s[28][e].destroy(), s[28][e] = null, delete s[28][e], s[29][e] && s[29][e].$componentId !== void 0 && s[29][e] && s[29][e].destroy(), s[29][e] = null, delete s[29][e];
+				}
+				u.length = 0;
+				let T = f.length;
+				t !== null && t[Symbol.for("removeEffects")](p[28]);
+				let E = new Set(p[28]);
+				if (E.size > 0) {
+					let e = t?.[Symbol.for("effects")] || [], n = 0;
+					for (let t = 0; t < e.length; t++) E.has(e[t]) || (e[n++] = e[t]);
+					e.length = n;
+				}
+				p[28].length = 0;
+				for (let o = 0; o < T; o++) {
+					if (o < B || o >= V) continue;
+					let x = Object.create(t);
+					if (e = s[25], x.row = f[o], x.index = o, x.key = "" + x.row.key, u.push(x.key), b[28] = n.components && n.components.Row || r.Row, b[28].prepare !== void 0 && b[28].prepare(), s[28] === void 0 && (s[28] = {}), l[28] = {}, s[28][x.key] === void 0 && (s[28][x.key] = this.element({ parent: e || "root" }, v === !0 ? _ : t)), l[28].holder = !0, l[28].interactive = b[28].needsInteractive, l[28].title = x.row.title, l[28].items = x.row.items, l[28].top = x.row.top + (x.cardOpen && x.zone === "rows" && x.row.i > x.r ? 130 : 0), l[28].above = !1, l[28].active = x.zone === "rows" && x.row.i === x.r, l[28].col = x.cols[x.row.i] || 0, l[28].open = x.cardOpen, l[28].wide = x.wide, l[28].logo = x.cardLogo, l[28].info = x.cardInfo, l[28].loop = !!x.row.loop, m[28] = [], b[28] !== void 0 && b[28][Symbol.for("config")].props !== void 0) {
+						let e = b[28][Symbol.for("config")].props;
+						Array.isArray(e) === !1 && (e = Object.keys(b[28][Symbol.for("config")].props));
+						for (let t = 0; t < e.length; t++) {
+							let n = e[t];
+							c.indexOf(n) === -1 && (delete l[28][n], m[28].push(n));
+						}
+					}
+					if (s[28][x.key].nodeId === void 0 && (s[28][x.key].populate(l[28]), v === !0 && --y), s[29] === void 0 && (s[29] = {}), e = s[28][x.key], d[29] = {}, s[29][x.key] === void 0) {
+						if (g = x.row.title, Array.isArray(g) === !0 && (g = a(g).slice(0)), d[29].title = g, g = x.row.items, Array.isArray(g) === !0 && (g = a(g).slice(0)), d[29].items = g, g = x.row.top + (x.cardOpen && x.zone === "rows" && x.row.i > x.r ? 130 : 0), Array.isArray(g) === !0 && (g = a(g).slice(0)), d[29].top = g, g = !1, Array.isArray(g) === !0 && (g = a(g).slice(0)), d[29].above = g, g = x.zone === "rows" && x.row.i === x.r, Array.isArray(g) === !0 && (g = a(g).slice(0)), d[29].active = g, g = x.cols[x.row.i] || 0, Array.isArray(g) === !0 && (g = a(g).slice(0)), d[29].col = g, g = x.cardOpen, Array.isArray(g) === !0 && (g = a(g).slice(0)), d[29].open = g, g = x.wide, Array.isArray(g) === !0 && (g = a(g).slice(0)), d[29].wide = g, g = x.cardLogo, Array.isArray(g) === !0 && (g = a(g).slice(0)), d[29].logo = g, g = x.cardInfo, Array.isArray(g) === !0 && (g = a(g).slice(0)), d[29].info = g, g = !!x.row.loop, Array.isArray(g) === !0 && (g = a(g).slice(0)), d[29].loop = g, h = d[29].is || "Row", r[29], typeof h == "string") {
+							if (r[29] = n.components && n.components[h] || r[h], !r[29]) throw Error("Component \"Row\" not found");
+						} else typeof h == "function" && h[Symbol.for("isComponent")] === !0 && (r[29] = h);
+						s[29][x.key] = r[29].call(null, { props: d[29] }, s[28][x.key], t), s[29][x.key][Symbol.for("slots")][0] ? (e = s[29][x.key][Symbol.for("slots")][0], _ = s[29][x.key], v = !0) : e = s[29][x.key][Symbol.for("children")][0];
+					}
+					let S = () => {
+						(m === void 0 || m[28] === void 0 || m[28].indexOf("title") === -1) && s[28][x.key].set("title", x.row.title);
+					};
+					i(S, null), p[28].push(S), t[Symbol.for("effects")].push(S);
+					let C = () => {
+						(m === void 0 || m[28] === void 0 || m[28].indexOf("items") === -1) && s[28][x.key].set("items", x.row.items);
+					};
+					i(C, null), p[28].push(C), t[Symbol.for("effects")].push(C);
+					let w = () => {
+						(m === void 0 || m[28] === void 0 || m[28].indexOf("above") === -1) && s[28][x.key].set("above", !1);
+					};
+					i(w, null), p[28].push(w), t[Symbol.for("effects")].push(w);
+					let T = () => {
+						(m === void 0 || m[28] === void 0 || m[28].indexOf("loop") === -1) && s[28][x.key].set("loop", !!x.row.loop);
+					};
+					i(T, null), p[28].push(T), t[Symbol.for("effects")].push(T), s[29][x.key][Symbol.for("props")].title = x.row.title, s[29][x.key][Symbol.for("props")].items = x.row.items, s[29][x.key][Symbol.for("props")].above = !1, s[29][x.key][Symbol.for("props")].loop = !!x.row.loop;
+				}
+				return p;
+			};
+			let H = () => {
+				u[28](t.posterRows, s, f[28]);
+			};
+			t[Symbol.for("effects")].push(H), i(H, ["posterRows"]);
+			let ue = () => {
+				t.r, t.zone, t.cardOpen;
+				for (let e = 0; e < t.posterRows.length; e++) {
+					if (e < B || e >= V) continue;
+					let n = {};
+					n.index = e, n.row = t.posterRows[e], n.key = n.row.key, (m === void 0 || m[28] === void 0 || m[28].indexOf("top") === -1) && s[28][n.key].set("top", n.row.top + (t.cardOpen && t.zone === "rows" && n.row.i > t.r ? 130 : 0));
+				}
+			};
+			t[Symbol.for("effects")].push(ue), i(ue);
+			let de = () => {
+				t.r, t.zone;
+				for (let e = 0; e < t.posterRows.length; e++) {
+					if (e < B || e >= V) continue;
+					let n = {};
+					n.index = e, n.row = t.posterRows[e], n.key = n.row.key, (m === void 0 || m[28] === void 0 || m[28].indexOf("active") === -1) && s[28][n.key].set("active", t.zone === "rows" && n.row.i === t.r);
+				}
+			};
+			t[Symbol.for("effects")].push(de), i(de);
+			let fe = () => {
+				t.cols;
+				for (let e = 0; e < t.posterRows.length; e++) {
+					if (e < B || e >= V) continue;
+					let n = {};
+					n.index = e, n.row = t.posterRows[e], n.key = n.row.key, (m === void 0 || m[28] === void 0 || m[28].indexOf("col") === -1) && s[28][n.key].set("col", t.cols[n.row.i] || 0);
+				}
+			};
+			t[Symbol.for("effects")].push(fe), i(fe);
+			let pe = () => {
+				t.cardOpen;
+				for (let e = 0; e < t.posterRows.length; e++) {
+					if (e < B || e >= V) continue;
+					let n = {};
+					n.index = e, n.row = t.posterRows[e], n.key = n.row.key, (m === void 0 || m[28] === void 0 || m[28].indexOf("open") === -1) && s[28][n.key].set("open", t.cardOpen);
+				}
+			};
+			t[Symbol.for("effects")].push(pe), i(pe);
+			let me = () => {
+				t.wide;
+				for (let e = 0; e < t.posterRows.length; e++) {
+					if (e < B || e >= V) continue;
+					let n = {};
+					n.index = e, n.row = t.posterRows[e], n.key = n.row.key, (m === void 0 || m[28] === void 0 || m[28].indexOf("wide") === -1) && s[28][n.key].set("wide", t.wide);
+				}
+			};
+			t[Symbol.for("effects")].push(me), i(me);
+			let U = () => {
+				t.cardLogo;
+				for (let e = 0; e < t.posterRows.length; e++) {
+					if (e < B || e >= V) continue;
+					let n = {};
+					n.index = e, n.row = t.posterRows[e], n.key = n.row.key, (m === void 0 || m[28] === void 0 || m[28].indexOf("logo") === -1) && s[28][n.key].set("logo", t.cardLogo);
+				}
+			};
+			t[Symbol.for("effects")].push(U), i(U);
+			let he = () => {
+				t.cardInfo;
+				for (let e = 0; e < t.posterRows.length; e++) {
+					if (e < B || e >= V) continue;
+					let n = {};
+					n.index = e, n.row = t.posterRows[e], n.key = n.row.key, (m === void 0 || m[28] === void 0 || m[28].indexOf("info") === -1) && s[28][n.key].set("info", t.cardInfo);
+				}
+			};
+			t[Symbol.for("effects")].push(he), i(he);
+			let ge = () => {
+				t.r, t.zone, t.cardOpen;
+				for (let e = 0; e < t.posterRows.length; e++) {
+					if (e < B || e >= V) continue;
+					let n = {};
+					n.index = e, n.row = t.posterRows[e], n.key = n.row.key, s[29][n.key][Symbol.for("props")].top = n.row.top + (t.cardOpen && t.zone === "rows" && n.row.i > t.r ? 130 : 0);
+				}
+			};
+			t[Symbol.for("effects")].push(ge), i(ge);
+			let W = () => {
+				t.r, t.zone;
+				for (let e = 0; e < t.posterRows.length; e++) {
+					if (e < B || e >= V) continue;
+					let n = {};
+					n.index = e, n.row = t.posterRows[e], n.key = n.row.key, s[29][n.key][Symbol.for("props")].active = t.zone === "rows" && n.row.i === t.r;
+				}
+			};
+			t[Symbol.for("effects")].push(W), i(W);
+			let _e = () => {
+				t.cols;
+				for (let e = 0; e < t.posterRows.length; e++) {
+					if (e < B || e >= V) continue;
+					let n = {};
+					n.index = e, n.row = t.posterRows[e], n.key = n.row.key, s[29][n.key][Symbol.for("props")].col = t.cols[n.row.i] || 0;
+				}
+			};
+			t[Symbol.for("effects")].push(_e), i(_e);
+			let ve = () => {
+				t.cardOpen;
+				for (let e = 0; e < t.posterRows.length; e++) {
+					if (e < B || e >= V) continue;
+					let n = {};
+					n.index = e, n.row = t.posterRows[e], n.key = n.row.key, s[29][n.key][Symbol.for("props")].open = t.cardOpen;
+				}
+			};
+			t[Symbol.for("effects")].push(ve), i(ve);
+			let ye = () => {
+				t.wide;
+				for (let e = 0; e < t.posterRows.length; e++) {
+					if (e < B || e >= V) continue;
+					let n = {};
+					n.index = e, n.row = t.posterRows[e], n.key = n.row.key, s[29][n.key][Symbol.for("props")].wide = t.wide;
+				}
+			};
+			t[Symbol.for("effects")].push(ye), i(ye);
+			let be = () => {
+				t.cardLogo;
+				for (let e = 0; e < t.posterRows.length; e++) {
+					if (e < B || e >= V) continue;
+					let n = {};
+					n.index = e, n.row = t.posterRows[e], n.key = n.row.key, s[29][n.key][Symbol.for("props")].logo = t.cardLogo;
+				}
+			};
+			t[Symbol.for("effects")].push(be), i(be);
+			let xe = () => {
+				t.cardInfo;
+				for (let e = 0; e < t.posterRows.length; e++) {
+					if (e < B || e >= V) continue;
+					let n = {};
+					n.index = e, n.row = t.posterRows[e], n.key = n.row.key, s[29][n.key][Symbol.for("props")].info = t.cardInfo;
+				}
+			};
+			return t[Symbol.for("effects")].push(xe), i(xe), e = s[0], l[30] = {}, s[30] = this.element({ parent: e || "root" }, v === !0 ? _ : t), l[30].x = t.infoX, l[30].y = t.infoY, l[30].alpha = { transition: {
+				value: t.cardOpen && t.zone === "rows" ? 1 : 0,
+				duration: 250
+			} }, s[30].populate(l[30]), v === !0 && --y, e = s[30], l[31] = {}, s[31] = this.element({ parent: e || "root" }, v === !0 ? _ : t), l[31].content = t.cardInfo, l[31].size = 22, l[31].maxwidth = 600, l[31].maxlines = 1, l[31].font = "lumio", l[31].color = "0xd8d8e2ff", l[31].__textnode = !0, s[31].populate(l[31]), v === !0 && --y, e = s[30], l[32] = {}, s[32] = this.element({ parent: e || "root" }, v === !0 ? _ : t), l[32].content = t.cardAbout, l[32].y = 34, l[32].size = 21, l[32].maxwidth = 600, l[32].maxlines = 2, l[32].font = "lumio", l[32].color = "0xb4b4c4ff", l[32].__textnode = !0, s[32].populate(l[32]), v === !0 && --y, {
 				elms: s,
 				cleanup: () => {
-					g = null, _ = null, e = null, f[18].length = 0, C = null, u[18]([], s, f[18]), u[18] = null, w = null, f[21].length = 0, b[22] = null, d[23] = null, r[23] = null, D = null, u[21]([], s, f[21]), u[21] = null, O = null, k = null, A = null, j = null, f[26].length = 0, b[26] = null, d[27] = null, r[27] = null, P = null, u[26]([], s, f[26]), u[26] = null, F = null, I = null, L = null, ee = null, te = null, R = null, t = null, b.length = 0, s.length = 0, r.length = 0, l.length = 0, u.length = 0, d.length = 0, m.length = 0;
+					g = null, _ = null, e = null, f[18].length = 0, C = null, u[18]([], s, f[18]), u[18] = null, w = null, f[21].length = 0, b[22] = null, d[23] = null, r[23] = null, D = null, u[21]([], s, f[21]), u[21] = null, O = null, k = null, A = null, j = null, M = null, N = null, P = null, F = null, I = null, L = null, ee = null, te = null, ne = null, f[26].length = 0, b[26] = null, d[27] = null, r[27] = null, ie = null, u[26]([], s, f[26]), u[26] = null, ae = null, oe = null, z = null, se = null, ce = null, le = null, f[28].length = 0, b[28] = null, d[29] = null, r[29] = null, H = null, u[28]([], s, f[28]), u[28] = null, ue = null, de = null, fe = null, pe = null, me = null, U = null, he = null, ge = null, W = null, _e = null, ve = null, ye = null, be = null, xe = null, t = null, b.length = 0, s.length = 0, r.length = 0, l.length = 0, u.length = 0, d.length = 0, m.length = 0;
 				},
 				skips: m
 			};
@@ -12873,7 +14122,22 @@ var _d = Pu.Component("Menu", {
 				t[15].set("content", e.title);
 			},
 			function(e, t, n, r, i, a, o) {
+				t[15].set("y", e.headY);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[15].set("size", e.mode === "catalog" ? 84 : 64);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[15].set("color", e.hint ? "0xffffff70" : "0xffffffff");
+			},
+			function(e, t, n, r, i, a, o) {
 				t[16].set("content", e.sub);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[16].set("y", e.headY + 108);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[17].set("y", e.chipsY);
 			},
 			function(e, t, n, r, i, a, o) {
 				t[20].set("show", !e.rowsMode);
@@ -12892,23 +14156,41 @@ var _d = Pu.Component("Menu", {
 			},
 			function(e, t, n, r, i, a, o) {
 				t[25].set("y", e.gridAt);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[30].set("x", e.infoX);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[30].set("y", e.infoY);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[30].set("alpha", { transition: {
+					value: e.cardOpen && e.zone === "rows" ? 1 : 0,
+					duration: 250
+				} });
+			},
+			function(e, t, n, r, i, a, o) {
+				t[31].set("content", e.cardInfo);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[32].set("content", e.cardAbout);
 			}
 		],
 		context: {},
 		usesHoverState: !1
 	},
 	state() {
-		let { bg: e, accent: t } = Wu();
+		let { bg: e, accent: t } = Vu();
 		return {
 			bg: e,
 			accent: t,
 			shadeLeft: {
-				left: Ad(e, "e6"),
-				right: Ad(e, "00")
+				left: ff(e, "e6"),
+				right: ff(e, "00")
 			},
 			shadeBottom: {
-				top: Ad(e, "00"),
-				bottom: Ad(e, "ff")
+				top: ff(e, "00"),
+				bottom: ff(e, "ff")
 			},
 			c1: "#000000",
 			c2: "#000000",
@@ -12925,8 +14207,17 @@ var _d = Pu.Component("Menu", {
 			chips: [],
 			items: [],
 			rows: [],
+			posterRows: [],
+			cardRows: [],
 			rowsMode: !1,
 			empty: "",
+			mode: "catalog",
+			q: "",
+			arabic: !1,
+			libTab: "watchlist",
+			hint: !1,
+			headY: 306,
+			chipsY: 486,
 			zone: "grid",
 			gi: 0,
 			cr: 0,
@@ -12935,16 +14226,29 @@ var _d = Pu.Component("Menu", {
 			cols: [],
 			c: null,
 			lines: [],
+			cardOpen: !1,
+			wide: "",
+			cardLogo: "",
+			cardInfo: "",
+			cardAbout: "",
+			infoX: 96,
+			infoY: 0,
+			openT: 0,
 			type: "movie",
 			sort: "",
 			page: 0,
 			loading: !1,
 			end: !1,
-			gridAt: Dd
+			gridAt: cf
 		};
 	},
 	computed: { scrollY() {
-		return this.zone, this.gridAt, this.r, this.gi, this.zone === "chips" ? 0 : this.zone === "rows" ? Math.min(0, kd - (this.gridAt + this.r * Od + 470)) : Math.min(0, kd - (this.gridAt + (Math.floor(this.gi / Td) + 1) * Ed));
+		if (this.zone, this.rows, this.r, this.gridAt, this.gi, this.zone === "chips" || this.zone === "menu") return 0;
+		if (this.zone === "rows") {
+			let e = this.rows[this.r];
+			return e ? Math.min(0, df - (this.gridAt + e.top + (e.tiles ? 300 : 470))) : 0;
+		}
+		return Math.min(0, df - (this.gridAt + (Math.floor(this.gi / of) + 1) * sf));
 	} },
 	hooks: { ready() {
 		this.$setInterval(() => {
@@ -12953,13 +14257,31 @@ var _d = Pu.Component("Menu", {
 			this.ph = !0;
 		}, 100);
 	} },
-	watch: { scrollY(e) {
-		window.LumioFast && window.LumioFast.sceneShow(e > -120);
-	} },
+	watch: {
+		gi() {
+			this.rest();
+		},
+		r() {
+			this.rest();
+		},
+		cols() {
+			this.rest();
+		},
+		zone(e) {
+			this.rest(), this.mode !== "catalog" && window.LumioFast && window.LumioFast.page === "catalog" && window.LumioFast.nav(e === "menu" || e === "chips");
+		},
+		scrollY(e) {
+			window.LumioFast && window.LumioFast.sceneShow(e > -120), this.fx();
+		},
+		rows() {
+			this.fx();
+		}
+	},
 	methods: {
-		async open(e, t) {
-			let n = ++Md;
-			Object.assign(this, {
+		fresh(e) {
+			return Object.assign(this, {
+				mode: e,
+				hint: !1,
 				title: "",
 				sub: "",
 				pic: "",
@@ -12968,6 +14290,8 @@ var _d = Pu.Component("Menu", {
 				chips: [],
 				items: [],
 				rows: [],
+				posterRows: [],
+				cardRows: [],
 				empty: "",
 				zone: "grid",
 				gi: 0,
@@ -12976,90 +14300,207 @@ var _d = Pu.Component("Menu", {
 				page: 0,
 				end: !1,
 				loading: !1,
-				dim: 1
-			});
-			let r = await ud(e, t);
-			if (n === Md) {
+				dim: 1,
+				square: !1,
+				rowsMode: !1
+			}), Object.assign(this, e === "catalog" ? {
+				headY: 306,
+				chipsY: 486
+			} : {
+				headY: 160,
+				chipsY: 262
+			}), window.LumioFast && window.LumioFast.tileScenes([], "cat"), ++mf;
+		},
+		async open(e, t) {
+			let n = this.fresh("catalog"), r = await md(e, t);
+			if (n === mf) {
 				if (!r) history.back();
-				else if (this.c = r, this.c1 = r.grad.top, this.c2 = r.grad.bottom, this.title = r.title, this.sub = r.sub, this.type = r.type, this.sort = r.sorts.length ? r.sorts[0].k : (r.allSorts[0] || [""])[0], this.rowsMode = !!r.info.service, this.square = !!r.info.service, this.gridAt = !r.info.service && (r.types.length || r.sorts.length) ? Dd : 500, this.drawChips(), window.LumioFast && (window.LumioFast.scene(r.scene), window.LumioFast.sceneShow(!0)), r.pic.then((e) => {
-					n === Md && e && (this.pic = e);
+				else if (this.c = r, this.lines = [], this.c1 = r.grad.top, this.c2 = r.grad.bottom, this.title = r.title, this.sub = r.sub, this.type = r.type, this.sort = r.sorts.length ? r.sorts[0].k : (r.allSorts[0] || [""])[0], this.rowsMode = !!r.info.service, this.square = !!r.info.service, this.gridAt = !r.info.service && (r.types.length || r.sorts.length) ? cf : 500, this.drawChips(), window.LumioFast && (window.LumioFast.scene(r.scene), window.LumioFast.sceneShow(!0)), r.pic.then((e) => {
+					n === mf && e && (this.pic = e);
 				}), r.logo.then((e) => {
-					n === Md && e && (this.logo = e);
-				}), r.emoji && ad(r.emoji, 128).then((e) => {
-					n === Md && (this.emojiPic = e);
+					n === mf && e && (this.logo = e);
+				}), r.emoji && ld(r.emoji, 128).then((e) => {
+					n === mf && (this.emojiPic = e);
 				}), this.rowsMode) {
 					this.zone = "rows";
 					let e = [];
-					fd(r, (t, r) => {
-						n === Md && (r.items.length && (e[t] = r), this.layRows(e.filter(Boolean)), pd(r.items).then((i) => {
-							n === Md && (e[t] = Object.assign({}, r, { items: i.map((e) => Object.assign(e, { k: e.k + "*" })) }), this.layRows(e.filter(Boolean)));
+					gd(r, (t, r) => {
+						n === mf && (r.items.length && (e[t] = r), this.layRows(e.filter(Boolean)), _d(r.items).then((i) => {
+							n === mf && (e[t] = Object.assign({}, r, { items: i.map((e) => Object.assign(e, { k: e.k + "*" })) }), this.layRows(e.filter(Boolean)));
 						}));
 					});
 				} else this.more();
 			}
+		},
+		openSearch(e) {
+			this.fresh("search"), this.c = null, this.c1 = this.accent, this.c2 = this.bg, this.gridAt = 432, this.zone = e ? "menu" : "chips", this.cr = 0, this.drawChips(), this.typed(0);
+		},
+		openLibrary(e, t) {
+			this.fresh("library"), this.c = null, this.c1 = this.accent, this.c2 = this.bg, this.title = X("Library"), this.libTab = Cd().some((t) => t.k === e) ? e : "watchlist", this.gridAt = 362, this.cr = 0, this.cc = [Cd().findIndex((e) => e.k === this.libTab), 0], this.zone = t ? "menu" : "chips", this.drawChips(), this.libLoad();
+		},
+		async libLoad() {
+			let e = mf, t = this.libTab;
+			if (this.items = [], this.rows = [], this.posterRows = [], this.gi = 0, this.r = 0, this.empty = "", t === "upcoming") {
+				this.rowsMode = !0, this.empty = X("Loading…");
+				let n = await Ed().catch(() => []);
+				if (e !== mf || t !== this.libTab) return;
+				this.layRows(n), this.empty = n.length ? "" : X("Nothing coming up yet");
+				return;
+			}
+			this.rowsMode = !1;
+			let n = Td(t);
+			this.items = n, this.empty = n.length ? "" : X("Nothing here yet"), _d(n).then((n) => {
+				if (e !== mf || t !== this.libTab) return;
+				let r = new Map(n.filter((e) => e.imdb || e.rt).map((e) => [e.k, Object.assign(e, { k: e.k + "*" })]));
+				r.size && (this.items = this.items.map((e) => r.get(e.k) || e));
+			});
+		},
+		typed(e) {
+			this.hint = !this.q, this.title = this.q ? this.q + "▏" : X("Search movies & shows"), clearTimeout(hf), hf = setTimeout(async () => {
+				let e = mf, t = this.q.trim();
+				if (t.length < 2) {
+					this.rowsMode = !0, this.items = [], this.empty = "", gf ||= dd().then((e) => Promise.all(e.map((e) => new Promise((t) => fd(e, (n) => t(Object.assign({}, e, { items: n })))))));
+					let t = await gf;
+					e === mf && this.mode === "search" && this.q.trim().length < 2 && this.layRows(t);
+					return;
+				}
+				window.LumioFast && window.LumioFast.tileScenes([], "cat"), this.rowsMode = !1, this.rows = [], this.posterRows = [], this.cardRows = [], this.gi = 0;
+				let n = await bd(t);
+				e === mf && t === this.q.trim() && (this.items = n, this.empty = n.length ? "" : X("No results"), _d(n).then((n) => {
+					if (e !== mf || t !== this.q.trim()) return;
+					let r = new Map(n.filter((e) => e.imdb || e.rt).map((e) => [e.k, Object.assign(e, { k: e.k + "*" })]));
+					r.size && (this.items = this.items.map((e) => r.get(e.k) || e));
+				}));
+			}, e);
+		},
+		key(e) {
+			e.swap ? (this.arabic = !this.arabic, this.drawChips()) : (this.q = e.clear ? "" : e.del ? this.q.slice(0, -1) : (this.q + e.ch).slice(0, 60), this.typed(350));
+		},
+		fx() {
+			if (!window.LumioFast || !window.LumioFast.tileScenes) return;
+			let e = [];
+			window.LumioFast.page === "catalog" && this.rowsMode && this.rows.forEach((t) => {
+				if (!t.tiles) return;
+				let n = this.scrollY + this.gridAt + t.top + 60;
+				if (n > 1080 || n + 225 < 0) return;
+				let r = Math.max(0, Math.min(this.cols[t.i] || 0, t.items.length - 1));
+				t.items.forEach((t, i) => {
+					let a = 96 + (i - r) * 424;
+					t.scene && a + 400 > 0 && a < 1920 && e.push({
+						k: t.kind + ":" + t.key + (t.label ? "+" : ""),
+						scene: t.scene,
+						x: a,
+						y: n,
+						i,
+						label: t.label,
+						name: t.logoOnly ? "" : t.name,
+						sub: t.sub
+					});
+				});
+			}), window.LumioFast.tileScenes(e, "cat");
+		},
+		toMenu() {
+			this.zone = "menu", this.drawChips(), window.LumioFast.toMenu(this.mode);
+		},
+		fromMenu() {
+			this.cr = 0, this.setZone("chips");
 		},
 		logoLoaded(e) {
 			if (!e || !e.w || !e.h) return;
 			let t = Math.min(520 / e.w, 130 / e.h);
 			this.logoW = Math.round(e.w * t), this.logoH = Math.round(e.h * t);
 		},
+		rest() {
+			if (this.cardOpen = !1, this.wide = "", this.cardLogo = "", this.cardInfo = "", this.cardAbout = "", window.LumioFast && window.LumioFast.trailerOff(), clearTimeout(this.openT), this.zone !== "grid" && this.zone !== "rows") return;
+			let e = this.current();
+			if (!e || e.kind) return;
+			let t = mf, n = this.gi, r = this.r;
+			this.openT = setTimeout(() => {
+				let i = () => t === mf && this.current() === e && this.gi === n && this.r === r && (this.zone === "grid" || this.zone === "rows") && window.LumioFast.page === "catalog";
+				if (!i()) return;
+				let a;
+				if (this.zone === "grid") {
+					let e = n % 7;
+					a = {
+						x: 96 + e * 244 - (e >= 5 ? 367 : 0),
+						y: this.scrollY + this.gridAt + Math.floor(n / 7) * 430
+					};
+				} else {
+					let t = this.rows[r];
+					a = {
+						x: 96 + (e.rank ? 120 : 0),
+						y: this.scrollY + this.gridAt + (t ? t.top : 0) + 60
+					};
+				}
+				od(e, i, (e) => {
+					"open" in e && (this.wide = e.wide, this.cardLogo = e.logo, this.cardAbout = e.about, this.infoX = a.x, this.infoY = a.y + 388, this.cardOpen = !0), "info" in e && (this.cardInfo = e.info);
+				}, a);
+			}, 900);
+		},
 		layRows(e) {
-			let t = this.rows.map((e) => e.title);
-			this.rows = e.map((e, t) => Object.assign({}, e, {
-				i: t,
-				top: t * Od,
-				key: e.title + "|" + ((e.items[0] || {}).k || "")
-			})), this.cols = this.rows.map((e) => t.includes(e.title) && this.cols[t.indexOf(e.title)] || 0), this.r >= this.rows.length && (this.r = Math.max(0, this.rows.length - 1));
+			let t = this.rows.map((e) => e.title), n = 0;
+			this.rows = e.map((e, t) => {
+				let r = Object.assign({}, e, {
+					i: t,
+					top: n,
+					key: e.title + "|" + ((e.items[0] || {}).k || "")
+				});
+				return n += e.tiles ? uf : lf, r;
+			}), this.posterRows = this.rows.filter((e) => !e.tiles), this.cardRows = this.rows.filter((e) => e.tiles), this.cols = this.rows.map((e) => t.includes(e.title) && this.cols[t.indexOf(e.title)] || 0), this.r >= this.rows.length && (this.r = Math.max(0, this.rows.length - 1));
 		},
 		drawChips() {
 			let e = this.c, t = [];
-			if (e.info.service) {
-				this.lines = [], this.chips = [];
-				return;
-			}
-			e.types.length && t.push(e.types.map((e) => ({
+			if (this.mode === "search" ? t = xd(this.arabic) : this.mode === "library" && (t = [Cd().map((e) => ({
+				...e,
+				on: e.k === this.libTab
+			}))]), this.mode !== "catalog") return this.lay(t);
+			e.info.service ? (this.lines = [], this.chips = []) : (e.types.length && t.push(e.types.map((e) => ({
 				...e,
 				on: e.k === this.type
 			}))), e.sorts.length && t.push(e.sorts.map((e) => ({
 				...e,
 				on: e.k === this.sort
-			}))), this.lines = t;
-			let n = [];
-			t.forEach((e, t) => {
-				let r = 0;
-				e.forEach((e, i) => {
-					let a = jd(e.label), o = this.zone === "chips" && this.cr === t && (this.cc[t] || 0) === i;
-					n.push({
+			}))), this.lay(t));
+		},
+		lay(e) {
+			this.lines = e;
+			let t = [], n = this.mode === "search" ? 8 : 14;
+			e.forEach((e, r) => {
+				let i = 0;
+				e.forEach((a, o) => {
+					let s = pf(a.label), c = String(a.label).length === 1, l = this.zone === "chips" && this.cr === r && Math.min(this.cc[r] || 0, e.length - 1) === o;
+					t.push({
 						k: [
-							t,
-							e.k,
-							o,
-							e.on
+							r,
+							a.k,
+							l,
+							!!a.on
 						].join(":"),
-						label: e.label,
-						x: r,
-						w: a,
-						row: t,
-						on: e.on,
-						focused: o
-					}), r += a + 14;
+						label: a.label,
+						x: i,
+						w: s,
+						tx: c ? 17 : 22,
+						row: r,
+						on: !!a.on,
+						focused: l
+					}), i += s + n;
 				});
-			}), this.chips = n;
+			}), this.chips = t;
 		},
 		async more() {
 			if (this.loading || this.end || !this.c) return;
-			let e = Md, t = this.type, n = this.sort, r = this.page + 1;
+			let e = mf, t = this.type, n = this.sort, r = this.page + 1;
 			this.loading = !0;
-			let i = await dd(this.c, t, n, r).catch(() => []);
-			if (e !== Md || t !== this.type || n !== this.sort) return;
+			let i = await hd(this.c, t, n, r).catch(() => []);
+			if (e !== mf || t !== this.type || n !== this.sort) return;
 			this.loading = !1, this.page = r;
 			let a = new Set(this.items.map((e) => e.type + e.id)), o = i.filter((e) => !a.has(e.type + e.id));
 			if (this.items = this.items.concat(o), this.end = !i.length || this.c.key === "foryou" || r >= 40 || this.c.info.franchise && this.c.info.franchise.cols.length > 0, this.empty = this.items.length ? "" : "Nothing here — try another type or sort.", !this.pic) {
 				let e = this.items.find((e) => e.backdrop);
 				e && (this.pic = e.backdrop);
 			}
-			pd(o).then((r) => {
-				if (e !== Md || t !== this.type || n !== this.sort) return;
+			_d(o).then((r) => {
+				if (e !== mf || t !== this.type || n !== this.sort) return;
 				let i = new Map(r.filter((e) => e.imdb || e.rt).map((e) => [e.k, Object.assign(e, { k: e.k + "*" })]));
 				i.size && (this.items = this.items.map((e) => i.get(e.k) || e));
 			});
@@ -13068,12 +14509,16 @@ var _d = Pu.Component("Menu", {
 			this.items = [], this.page = 0, this.end = !1, this.loading = !1, this.gi = 0, this.more();
 		},
 		go(e) {
-			window.LumioFast.hide(), location.hash = e;
+			/^#\/(catalog|details)\//.test(e) || window.LumioFast.hide(), location.hash = e;
+		},
+		hold() {
+			let e = this.zone === "grid" || this.zone === "rows" ? this.current() : null;
+			e && !e.kind && window.LumioFast && window.LumioFast.holdMenu(e);
 		},
 		current() {
 			if (this.zone === "rows") {
-				let e = this.rows[this.r];
-				return e && e.items[this.cols[this.r] || 0];
+				let e = this.rows[this.r], t = this.cols[this.r] || 0;
+				return e && e.items[e.loop ? Ju(t, e.items.length) : t];
 			}
 			return this.items[this.gi];
 		},
@@ -13083,7 +14528,7 @@ var _d = Pu.Component("Menu", {
 	},
 	input: {
 		up() {
-			this.zone === "chips" ? this.cr > 0 && (this.cr--, this.drawChips()) : this.zone === "rows" ? this.r > 0 ? this.r-- : this.lines.length && (this.cr = this.lines.length - 1, this.setZone("chips")) : this.gi >= Td ? this.gi -= Td : this.lines.length && (this.cr = this.lines.length - 1, this.setZone("chips"));
+			this.zone === "chips" ? this.cr > 0 ? (this.cr--, this.drawChips()) : this.mode !== "catalog" && this.toMenu() : this.zone === "rows" ? this.r > 0 ? this.r-- : this.lines.length && (this.cr = this.lines.length - 1, this.setZone("chips")) : this.gi >= of ? this.gi -= of : this.lines.length && (this.cr = this.lines.length - 1, this.setZone("chips"));
 		},
 		down() {
 			if (this.zone === "chips") {
@@ -13095,325 +14540,322 @@ var _d = Pu.Component("Menu", {
 				return;
 			}
 			let e = this.items.length;
-			this.gi + Td < e ? this.gi += Td : Math.floor(this.gi / Td) < Math.floor((e - 1) / Td) && (this.gi = e - 1), Math.floor(this.gi / Td) >= Math.floor((e - 1) / Td) - 2 && this.more();
+			this.gi + of < e ? this.gi += of : Math.floor(this.gi / of) < Math.floor((e - 1) / of) && (this.gi = e - 1), Math.floor(this.gi / of) >= Math.floor((e - 1) / of) - 2 && this.more();
 		},
 		left() {
 			if (this.zone === "chips") {
-				let e = this.cc[this.cr] || 0;
+				let e = Math.min(this.cc[this.cr] || 0, this.lines[this.cr].length - 1);
 				e > 0 && (this.cc = Object.assign([], this.cc, { [this.cr]: e - 1 }), this.drawChips());
 			} else if (this.zone === "rows") {
-				let e = this.cols[this.r] || 0;
-				e > 0 && (this.cols = Object.assign([], this.cols, { [this.r]: e - 1 }));
-			} else this.gi % Td > 0 && this.gi--;
+				let e = this.cols[this.r] || 0, t = this.rows[this.r];
+				(t && t.loop ? Ju(e, t.items.length) > 0 : e > 0) && (this.cols = Object.assign([], this.cols, { [this.r]: e - 1 }));
+			} else this.gi % of > 0 && this.gi--;
 		},
 		right() {
 			if (this.zone === "chips") {
-				let e = this.cc[this.cr] || 0;
+				let e = Math.min(this.cc[this.cr] || 0, this.lines[this.cr].length - 1);
 				e < this.lines[this.cr].length - 1 && (this.cc = Object.assign([], this.cc, { [this.cr]: e + 1 }), this.drawChips());
 			} else if (this.zone === "rows") {
 				let e = this.cols[this.r] || 0, t = this.rows[this.r];
-				t && e < t.items.length - 1 && (this.cols = Object.assign([], this.cols, { [this.r]: e + 1 }));
-			} else this.gi % Td < 6 && this.gi + 1 < this.items.length && this.gi++;
+				t && (t.loop || e < t.items.length - 1) && (this.cols = Object.assign([], this.cols, { [this.r]: e + 1 }));
+			} else this.gi % of < 6 && this.gi + 1 < this.items.length && this.gi++;
 		},
 		enter() {
 			if (this.zone === "chips") {
-				let e = this.lines[this.cr][this.cc[this.cr] || 0];
-				if (!e) return;
+				let e = this.lines[this.cr] || [], t = e[Math.min(this.cc[this.cr] || 0, e.length - 1)];
+				if (!t) return;
+				if (this.mode === "search") return this.key(t);
+				if (this.mode === "library") {
+					if (t.k === this.libTab) return;
+					this.libTab = t.k, history.replaceState(null, "", "#/library/" + t.k), this.drawChips(), this.libLoad();
+					return;
+				}
 				if (this.c.types.length && this.cr === 0) {
-					if (this.type === e.k) return;
-					this.type = e.k;
+					if (this.type === t.k) return;
+					this.type = t.k;
 				} else {
-					if (this.sort === e.k) return;
-					this.sort = e.k;
+					if (this.sort === t.k) return;
+					this.sort = t.k;
 				}
 				if (this.drawChips(), this.rowsMode) return;
 				this.reload();
 				return;
 			}
 			let e = this.current();
-			e && this.go("#/details/" + e.type + "/" + e.id);
+			if (e) {
+				if (e.kind) return this.go(e.href);
+				this.go("#/details/" + e.type + "/" + e.id);
+			}
 		},
 		back() {
-			window.LumioFast.hide(), history.back();
+			this.mode === "catalog" ? (window.LumioFast.hide(), history.back()) : this.zone === "chips" ? this.toMenu() : (this.cr = 0, this.setZone("chips"));
 		}
 	}
-}), Pd = 72, Fd = 50, Id = 104, Ld = 14, Rd = (e, t) => (/^#[0-9a-f]{6}$/i.test(e) ? e : "#0b0b10") + t, zd = 0, Bd = 0, Vd = 0, Hd = Pu.Component("LiveTv", {
-	components: { Menu: _d },
+}), vf = 72, yf = 50, bf = 104, xf = 14, Sf = (e, t) => (/^#[0-9a-f]{6}$/i.test(e) ? e : "#0b0b10") + t, Cf = 0, wf = 0, Tf = 0, Ef = Iu.Component("LiveTv", {
 	code: {
 		render: function(e, t, n, r, i, a, o) {
-			let s = [], c = /* @__PURE__ */ "parent.rotation.rich.w.h.x.y.z.zIndex.color.src.texture.image.map.frame.fit.rtt.mount.pivot.scale.show.alpha.rounded.border.shadow.shader.clipping.clipradius.overflow.font.size.maxwidth.maxheight.maxlines.textoverflow.letterspacing.lineheight.contain.align.content.placement.inspector-data.interactive".split("."), l = [], u = [], d = [], f = [], p = {}, m = [], h, g, _, v = !1, y = 0, b = [];
-			if (l[0] = {}, l[0].___wrapper = !0, s[0] = this.element({ parent: e || "root" }, v === !0 ? _ : t), l[0].w = 1920, l[0].h = 1080, l[0].color = t.bg, s[0].populate(l[0]), v === !0 && --y, e = s[0], l[1] = {}, s[1] = this.element({ parent: e || "root" }, v === !0 ? _ : t), l[1].w = 1920, l[1].h = 700, l[1].color = {
+			let s = [], c = [], l = [], u = [], d = [], f = {}, p = [], m = [];
+			c[0] = {}, c[0].___wrapper = !0, s[0] = this.element({ parent: e || "root" }, t), c[0].w = 1920, c[0].h = 1080, c[0].color = t.bg, s[0].populate(c[0]), e = s[0], c[1] = {}, s[1] = this.element({ parent: e || "root" }, t), c[1].w = 1920, c[1].h = 700, c[1].color = {
 				top: t.glowTop,
 				bottom: t.glowBottom
-			}, s[1].populate(l[1]), v === !0 && --y, b[2] = n.components && n.components.Menu || r.Menu, b[2].prepare !== void 0 && b[2].prepare(), e = s[0], l[2] = {}, s[2] = this.element({ parent: e || "root" }, v === !0 ? _ : t), l[2].holder = !0, l[2].interactive = b[2].needsInteractive, l[2].at = 1, l[2].sel = t.zone === "menu" ? t.mi : -1, l[2].top = t.open ? -140 : 30, l[2].hidden = t.open, m[2] = [], b[2] !== void 0 && b[2][Symbol.for("config")].props !== void 0) {
-				let e = b[2][Symbol.for("config")].props;
-				Array.isArray(e) === !1 && (e = Object.keys(b[2][Symbol.for("config")].props));
-				for (let t = 0; t < e.length; t++) {
-					let n = e[t];
-					c.indexOf(n) === -1 && (delete l[2][n], m[2].push(n));
-				}
-			}
-			if (s[2].populate(l[2]), v === !0 && --y, e = s[2], d[3] = {}, d[3].at = 1, g = t.zone === "menu" ? t.mi : -1, Array.isArray(g) === !0 && (g = a(g).slice(0)), d[3].sel = g, g = t.open ? -140 : 30, Array.isArray(g) === !0 && (g = a(g).slice(0)), d[3].top = g, g = t.open, Array.isArray(g) === !0 && (g = a(g).slice(0)), d[3].hidden = g, h = d[3].is || "Menu", r[3], typeof h == "string") {
-				if (r[3] = n.components && n.components[h] || r[h], !r[3]) throw Error("Component \"Menu\" not found");
-			} else typeof h == "function" && h[Symbol.for("isComponent")] === !0 && (r[3] = h);
-			s[3] = r[3].call(null, { props: d[3] }, s[2], t), s[3][Symbol.for("slots")][0] ? (e = s[3][Symbol.for("slots")][0], _ = s[3], v = !0) : e = s[3][Symbol.for("children")][0], v === !0 && y === 0 && (v = !1), e = s[0], l[4] = {}, s[4] = this.element({ parent: e || "root" }, v === !0 ? _ : t), l[4].x = { transition: {
+			}, s[1].populate(c[1]), e = s[0], c[2] = {}, s[2] = this.element({ parent: e || "root" }, t), c[2].x = { transition: {
 				value: t.open ? -560 : 48,
 				duration: 260,
 				easing: "cubic-bezier(.2,.8,.2,1)"
-			} }, l[4].y = 150, l[4].w = 520, l[4].h = 900, l[4].rounded = 32, l[4].color = "{top: '0x1c1c24d0', bottom: '0x14141a70'}", l[4].border = "{w: 1, color: '0xffffff22'}", l[4].clipping = !0, s[4].populate(l[4]), v === !0 && --y, e = s[4], l[5] = {}, s[5] = this.element({ parent: e || "root" }, v === !0 ? _ : t), l[5].y = { transition: {
+			} }, c[2].y = 150, c[2].w = 520, c[2].h = 900, c[2].rounded = 32, c[2].color = "{top: '0x1c1c24d0', bottom: '0x14141a70'}", c[2].border = "{w: 1, color: '0xffffff22'}", c[2].clipping = !0, s[2].populate(c[2]), e = s[2], c[3] = {}, s[3] = this.element({ parent: e || "root" }, t), c[3].y = { transition: {
 				value: t.sideY,
 				duration: 220,
 				easing: "cubic-bezier(.2,.8,.2,1)"
-			} }, s[5].populate(l[5]), v === !0 && --y, e = s[5], f[6] = [], p[6] = [];
-			let x, S;
-			u[6] = (n = [], r, o) => {
-				let s = a(n), c = /* @__PURE__ */ new Set(), u = s.length, d = {};
-				for (x = d.from || 0, S = ("to" in d) ? d.to : s.length; u--;) {
+			} }, s[3].populate(c[3]), e = s[3], d[4] = [], f[4] = [];
+			let h, g;
+			l[4] = (n = [], r, o) => {
+				let s = a(n), l = /* @__PURE__ */ new Set(), u = s.length, d = {};
+				for (h = d.from || 0, g = ("to" in d) ? d.to : s.length; u--;) {
 					let e = s[u];
-					u < S && u >= x && c.add("" + e.key);
+					u < g && u >= h && l.add("" + e.key);
 				}
-				let f = o.length;
-				for (; f--;) if (c.has(o[f]) === !1) {
-					let e = o[f];
-					r[6][e] && r[6][e].destroy(), r[6][e] = null, delete r[6][e], r[7][e] && r[7][e].$componentId !== void 0 && r[7][e] && r[7][e].destroy(), r[7][e] = null, delete r[7][e], r[8][e] && r[8][e].$componentId !== void 0 && r[8][e] && r[8][e].destroy(), r[8][e] = null, delete r[8][e], r[9][e] && r[9][e].$componentId !== void 0 && r[9][e] && r[9][e].destroy(), r[9][e] = null, delete r[9][e], r[10][e] && r[10][e].$componentId !== void 0 && r[10][e] && r[10][e].destroy(), r[10][e] = null, delete r[10][e], r[11][e] && r[11][e].$componentId !== void 0 && r[11][e] && r[11][e].destroy(), r[11][e] = null, delete r[11][e], r[12][e] && r[12][e].$componentId !== void 0 && r[12][e] && r[12][e].destroy(), r[12][e] = null, delete r[12][e];
+				let p = o.length;
+				for (; p--;) if (l.has(o[p]) === !1) {
+					let e = o[p];
+					r[4][e] && r[4][e].destroy(), r[4][e] = null, delete r[4][e], r[5][e] && r[5][e].$componentId !== void 0 && r[5][e] && r[5][e].destroy(), r[5][e] = null, delete r[5][e], r[6][e] && r[6][e].$componentId !== void 0 && r[6][e] && r[6][e].destroy(), r[6][e] = null, delete r[6][e], r[7][e] && r[7][e].$componentId !== void 0 && r[7][e] && r[7][e].destroy(), r[7][e] = null, delete r[7][e], r[8][e] && r[8][e].$componentId !== void 0 && r[8][e] && r[8][e].destroy(), r[8][e] = null, delete r[8][e], r[9][e] && r[9][e].$componentId !== void 0 && r[9][e] && r[9][e].destroy(), r[9][e] = null, delete r[9][e], r[10][e] && r[10][e].$componentId !== void 0 && r[10][e] && r[10][e].destroy(), r[10][e] = null, delete r[10][e];
 				}
 				o.length = 0;
 				let m = s.length;
-				t !== null && t[Symbol.for("removeEffects")](p[6]);
-				let h = new Set(p[6]);
-				if (h.size > 0) {
+				t !== null && t[Symbol.for("removeEffects")](f[4]);
+				let _ = new Set(f[4]);
+				if (_.size > 0) {
 					let e = t?.[Symbol.for("effects")] || [], n = 0;
-					for (let t = 0; t < e.length; t++) h.has(e[t]) || (e[n++] = e[t]);
+					for (let t = 0; t < e.length; t++) _.has(e[t]) || (e[n++] = e[t]);
 					e.length = n;
 				}
-				p[6].length = 0;
+				f[4].length = 0;
 				for (let n = 0; n < m; n++) {
-					if (n < x || n >= S) continue;
+					if (n < h || n >= g) continue;
 					let a = Object.create(t);
-					e = r[5], a.e = s[n], a.i = n, a.key = "" + a.e.key, o.push(a.key), e = r[5], r[6] === void 0 && (r[6] = {}), l[6] = {}, r[6][a.key] === void 0 && (r[6][a.key] = this.element({ parent: e || "root" }, v === !0 ? _ : t)), l[6].y = a.e.y, r[6][a.key].nodeId === void 0 && (r[6][a.key].populate(l[6]), v === !0 && --y), e = r[6][a.key], r[7] === void 0 && (r[7] = {}), l[7] = {}, r[7][a.key] === void 0 && (r[7][a.key] = this.element({ parent: e || "root" }, v === !0 ? _ : t)), l[7].show = !!a.e.head, l[7].content = a.e.head, l[7].x = 26, l[7].y = 16, l[7].size = 22, l[7].font = "lumio", l[7].color = "0x9a9aaaff", l[7].__textnode = !0, r[7][a.key].nodeId === void 0 && (r[7][a.key].populate(l[7]), v === !0 && --y), e = r[6][a.key], r[8] === void 0 && (r[8] = {}), l[8] = {}, r[8][a.key] === void 0 && (r[8][a.key] = this.element({ parent: e || "root" }, v === !0 ? _ : t)), l[8].show = !a.e.head, l[8].x = 12, l[8].w = 496, l[8].h = 66, l[8].rounded = 18, l[8].color = a.e.focused ? "0xffffffff" : a.e.on ? a.accentSoft : "0x00000000", r[8][a.key].nodeId === void 0 && (r[8][a.key].populate(l[8]), v === !0 && --y), e = r[8][a.key], r[9] === void 0 && (r[9] = {}), l[9] = {}, r[9][a.key] === void 0 && (r[9][a.key] = this.element({ parent: e || "root" }, v === !0 ? _ : t)), l[9].x = 12, l[9].y = 11, l[9].w = 64, l[9].h = 44, l[9].rounded = 11, l[9].color = {
+					e = r[3], a.e = s[n], a.i = n, a.key = "" + a.e.key, o.push(a.key), e = r[3], r[4] === void 0 && (r[4] = {}), c[4] = {}, r[4][a.key] === void 0 && (r[4][a.key] = this.element({ parent: e || "root" }, t)), c[4].y = a.e.y, r[4][a.key].nodeId === void 0 && r[4][a.key].populate(c[4]), e = r[4][a.key], r[5] === void 0 && (r[5] = {}), c[5] = {}, r[5][a.key] === void 0 && (r[5][a.key] = this.element({ parent: e || "root" }, t)), c[5].show = !!a.e.head, c[5].content = a.e.head, c[5].x = 26, c[5].y = 16, c[5].size = 22, c[5].font = "lumio", c[5].color = "0x9a9aaaff", c[5].__textnode = !0, r[5][a.key].nodeId === void 0 && r[5][a.key].populate(c[5]), e = r[4][a.key], r[6] === void 0 && (r[6] = {}), c[6] = {}, r[6][a.key] === void 0 && (r[6][a.key] = this.element({ parent: e || "root" }, t)), c[6].show = !a.e.head, c[6].x = 12, c[6].w = 496, c[6].h = 66, c[6].rounded = 18, c[6].color = a.e.focused ? "0xffffffff" : a.e.on ? a.accentSoft : "0x00000000", r[6][a.key].nodeId === void 0 && r[6][a.key].populate(c[6]), e = r[6][a.key], r[7] === void 0 && (r[7] = {}), c[7] = {}, r[7][a.key] === void 0 && (r[7][a.key] = this.element({ parent: e || "root" }, t)), c[7].x = 12, c[7].y = 11, c[7].w = 64, c[7].h = 44, c[7].rounded = 11, c[7].color = {
 						left: a.e.c1,
 						right: a.e.c2
-					}, r[9][a.key].nodeId === void 0 && (r[9][a.key].populate(l[9]), v === !0 && --y), e = r[9][a.key], r[10] === void 0 && (r[10] = {}), l[10] = {}, r[10][a.key] === void 0 && (r[10][a.key] = this.element({ parent: e || "root" }, v === !0 ? _ : t)), l[10].x = 14, l[10].y = 4, l[10].w = 36, l[10].h = 36, l[10].src = a.e.pic, r[10][a.key].nodeId === void 0 && (r[10][a.key].populate(l[10]), v === !0 && --y), e = r[8][a.key], r[11] === void 0 && (r[11] = {}), l[11] = {}, r[11][a.key] === void 0 && (r[11][a.key] = this.element({ parent: e || "root" }, v === !0 ? _ : t)), l[11].content = a.e.label, l[11].x = 92, l[11].y = 20, l[11].size = 26, l[11].maxwidth = 300, l[11].maxlines = 1, l[11].font = "lumio", l[11].color = a.e.focused ? "0x000000ff" : "0xffffffff", l[11].__textnode = !0, r[11][a.key].nodeId === void 0 && (r[11][a.key].populate(l[11]), v === !0 && --y), e = r[8][a.key], r[12] === void 0 && (r[12] = {}), l[12] = {}, r[12][a.key] === void 0 && (r[12][a.key] = this.element({ parent: e || "root" }, v === !0 ? _ : t)), l[12].content = a.e.count, l[12].x = 350, l[12].y = 24, l[12].size = 19, l[12].maxwidth = 134, l[12].maxlines = 1, l[12].align = "right", l[12].font = "lumio", l[12].color = a.e.focused ? "0x00000099" : "0x9a9aaaff", l[12].__textnode = !0, r[12][a.key].nodeId === void 0 && (r[12][a.key].populate(l[12]), v === !0 && --y);
-					let c = () => {
-						r[6][a.key].set("y", a.e.y);
+					}, r[7][a.key].nodeId === void 0 && r[7][a.key].populate(c[7]), e = r[7][a.key], r[8] === void 0 && (r[8] = {}), c[8] = {}, r[8][a.key] === void 0 && (r[8][a.key] = this.element({ parent: e || "root" }, t)), c[8].x = 14, c[8].y = 4, c[8].w = 36, c[8].h = 36, c[8].src = a.e.pic, r[8][a.key].nodeId === void 0 && r[8][a.key].populate(c[8]), e = r[6][a.key], r[9] === void 0 && (r[9] = {}), c[9] = {}, r[9][a.key] === void 0 && (r[9][a.key] = this.element({ parent: e || "root" }, t)), c[9].content = a.e.label, c[9].x = 92, c[9].y = 20, c[9].size = 26, c[9].maxwidth = 300, c[9].maxlines = 1, c[9].font = "lumio", c[9].color = a.e.focused ? "0x000000ff" : "0xffffffff", c[9].__textnode = !0, r[9][a.key].nodeId === void 0 && r[9][a.key].populate(c[9]), e = r[6][a.key], r[10] === void 0 && (r[10] = {}), c[10] = {}, r[10][a.key] === void 0 && (r[10][a.key] = this.element({ parent: e || "root" }, t)), c[10].content = a.e.count, c[10].x = 350, c[10].y = 24, c[10].size = 19, c[10].maxwidth = 134, c[10].maxlines = 1, c[10].align = "right", c[10].font = "lumio", c[10].color = a.e.focused ? "0x00000099" : "0x9a9aaaff", c[10].__textnode = !0, r[10][a.key].nodeId === void 0 && r[10][a.key].populate(c[10]);
+					let l = () => {
+						r[4][a.key].set("y", a.e.y);
 					};
-					i(c, null), p[6].push(c), t[Symbol.for("effects")].push(c);
+					i(l, null), f[4].push(l), t[Symbol.for("effects")].push(l);
 					let u = () => {
-						r[7][a.key].set("show", !!a.e.head);
+						r[5][a.key].set("show", !!a.e.head);
 					};
-					i(u, null), p[6].push(u), t[Symbol.for("effects")].push(u);
+					i(u, null), f[4].push(u), t[Symbol.for("effects")].push(u);
 					let d = () => {
-						r[7][a.key].set("content", a.e.head);
+						r[5][a.key].set("content", a.e.head);
 					};
-					i(d, null), p[6].push(d), t[Symbol.for("effects")].push(d);
-					let f = () => {
-						r[8][a.key].set("show", !a.e.head);
+					i(d, null), f[4].push(d), t[Symbol.for("effects")].push(d);
+					let p = () => {
+						r[6][a.key].set("show", !a.e.head);
 					};
-					i(f, null), p[6].push(f), t[Symbol.for("effects")].push(f);
+					i(p, null), f[4].push(p), t[Symbol.for("effects")].push(p);
 					let m = () => {
-						r[9][a.key].set("color", {
+						r[7][a.key].set("color", {
 							left: a.e.c1,
 							right: a.e.c2
 						});
 					};
-					i(m, null), p[6].push(m), t[Symbol.for("effects")].push(m);
-					let h = () => {
-						r[10][a.key].set("src", a.e.pic);
+					i(m, null), f[4].push(m), t[Symbol.for("effects")].push(m);
+					let _ = () => {
+						r[8][a.key].set("src", a.e.pic);
 					};
-					i(h, null), p[6].push(h), t[Symbol.for("effects")].push(h);
-					let g = () => {
-						r[11][a.key].set("content", a.e.label);
+					i(_, null), f[4].push(_), t[Symbol.for("effects")].push(_);
+					let v = () => {
+						r[9][a.key].set("content", a.e.label);
 					};
-					i(g, null), p[6].push(g), t[Symbol.for("effects")].push(g);
+					i(v, null), f[4].push(v), t[Symbol.for("effects")].push(v);
+					let y = () => {
+						r[9][a.key].set("color", a.e.focused ? "0x000000ff" : "0xffffffff");
+					};
+					i(y, null), f[4].push(y), t[Symbol.for("effects")].push(y);
 					let b = () => {
-						r[11][a.key].set("color", a.e.focused ? "0x000000ff" : "0xffffffff");
+						r[10][a.key].set("content", a.e.count);
 					};
-					i(b, null), p[6].push(b), t[Symbol.for("effects")].push(b);
-					let C = () => {
-						r[12][a.key].set("content", a.e.count);
+					i(b, null), f[4].push(b), t[Symbol.for("effects")].push(b);
+					let x = () => {
+						r[10][a.key].set("color", a.e.focused ? "0x00000099" : "0x9a9aaaff");
 					};
-					i(C, null), p[6].push(C), t[Symbol.for("effects")].push(C);
-					let w = () => {
-						r[12][a.key].set("color", a.e.focused ? "0x00000099" : "0x9a9aaaff");
-					};
-					i(w, null), p[6].push(w), t[Symbol.for("effects")].push(w);
+					i(x, null), f[4].push(x), t[Symbol.for("effects")].push(x);
 				}
-				return p;
+				return f;
 			};
-			let C = () => {
-				u[6](t.side, s, f[6]);
+			let _ = () => {
+				l[4](t.side, s, d[4]);
 			};
-			t[Symbol.for("effects")].push(C), i(C, ["side"]);
-			let w = () => {
+			t[Symbol.for("effects")].push(_), i(_, ["side"]);
+			let v = () => {
 				t.accentSoft;
 				for (let e = 0; e < t.side.length; e++) {
-					if (e < x || e >= S) continue;
+					if (e < h || e >= g) continue;
 					let n = {};
-					n.i = e, n.e = t.side[e], n.key = n.e.key, s[8][n.key].set("color", n.e.focused ? "0xffffffff" : n.e.on ? t.accentSoft : "0x00000000");
+					n.i = e, n.e = t.side[e], n.key = n.e.key, s[6][n.key].set("color", n.e.focused ? "0xffffffff" : n.e.on ? t.accentSoft : "0x00000000");
 				}
 			};
-			t[Symbol.for("effects")].push(w), i(w), e = s[0], l[13] = {}, s[13] = this.element({ parent: e || "root" }, v === !0 ? _ : t), l[13].x = { transition: {
+			t[Symbol.for("effects")].push(v), i(v), e = s[0], c[11] = {}, s[11] = this.element({ parent: e || "root" }, t), c[11].x = { transition: {
 				value: t.open ? 96 : 620,
 				duration: 260,
 				easing: "cubic-bezier(.2,.8,.2,1)"
-			} }, s[13].populate(l[13]), v === !0 && --y, e = s[13], l[14] = {}, s[14] = this.element({ parent: e || "root" }, v === !0 ? _ : t), l[14].y = t.open ? 60 : 160, s[14].populate(l[14]), v === !0 && --y, e = s[14], l[15] = {}, s[15] = this.element({ parent: e || "root" }, v === !0 ? _ : t), l[15].content = t.title, l[15].size = 56, l[15].maxwidth = 1200, l[15].maxlines = 1, l[15].font = "lumio", l[15].color = "0xffffffff", l[15].__textnode = !0, s[15].populate(l[15]), v === !0 && --y, e = s[14], l[16] = {}, s[16] = this.element({ parent: e || "root" }, v === !0 ? _ : t), l[16].content = t.count, l[16].y = 74, l[16].size = 24, l[16].font = "lumio", l[16].color = "0xb4b4c4ff", l[16].__textnode = !0, s[16].populate(l[16]), v === !0 && --y, e = s[13], l[17] = {}, s[17] = this.element({ parent: e || "root" }, v === !0 ? _ : t), l[17].y = t.open ? 180 : 280, l[17].clipping = !0, l[17].w = t.open ? 1728 : 1240, l[17].h = 64, s[17].populate(l[17]), v === !0 && --y, e = s[17], l[18] = {}, s[18] = this.element({ parent: e || "root" }, v === !0 ? _ : t), l[18].x = { transition: {
+			} }, s[11].populate(c[11]), e = s[11], c[12] = {}, s[12] = this.element({ parent: e || "root" }, t), c[12].y = t.open ? 60 : 160, s[12].populate(c[12]), e = s[12], c[13] = {}, s[13] = this.element({ parent: e || "root" }, t), c[13].content = t.title, c[13].size = 56, c[13].maxwidth = 1200, c[13].maxlines = 1, c[13].font = "lumio", c[13].color = "0xffffffff", c[13].__textnode = !0, s[13].populate(c[13]), e = s[12], c[14] = {}, s[14] = this.element({ parent: e || "root" }, t), c[14].content = t.count, c[14].y = 74, c[14].size = 24, c[14].font = "lumio", c[14].color = "0xb4b4c4ff", c[14].__textnode = !0, s[14].populate(c[14]), e = s[11], c[15] = {}, s[15] = this.element({ parent: e || "root" }, t), c[15].y = t.open ? 180 : 280, c[15].clipping = !0, c[15].w = t.open ? 1728 : 1240, c[15].h = 64, s[15].populate(c[15]), e = s[15], c[16] = {}, s[16] = this.element({ parent: e || "root" }, t), c[16].x = { transition: {
 				value: t.chipsX,
 				duration: 220
-			} }, s[18].populate(l[18]), v === !0 && --y, e = s[18], f[19] = [], p[19] = [];
-			let T, E;
-			u[19] = (n = [], r, o) => {
-				let s = a(n), c = /* @__PURE__ */ new Set(), u = s.length, d = {};
-				for (T = d.from || 0, E = ("to" in d) ? d.to : s.length; u--;) {
+			} }, s[16].populate(c[16]), e = s[16], d[17] = [], f[17] = [];
+			let y, b;
+			l[17] = (n = [], r, o) => {
+				let s = a(n), l = /* @__PURE__ */ new Set(), u = s.length, d = {};
+				for (y = d.from || 0, b = ("to" in d) ? d.to : s.length; u--;) {
 					let e = s[u];
-					u < E && u >= T && c.add("" + e.key);
+					u < b && u >= y && l.add("" + e.key);
 				}
-				let f = o.length;
-				for (; f--;) if (c.has(o[f]) === !1) {
-					let e = o[f];
-					r[19][e] && r[19][e].destroy(), r[19][e] = null, delete r[19][e], r[20][e] && r[20][e].$componentId !== void 0 && r[20][e] && r[20][e].destroy(), r[20][e] = null, delete r[20][e];
+				let p = o.length;
+				for (; p--;) if (l.has(o[p]) === !1) {
+					let e = o[p];
+					r[17][e] && r[17][e].destroy(), r[17][e] = null, delete r[17][e], r[18][e] && r[18][e].$componentId !== void 0 && r[18][e] && r[18][e].destroy(), r[18][e] = null, delete r[18][e];
 				}
 				o.length = 0;
 				let m = s.length;
-				t !== null && t[Symbol.for("removeEffects")](p[19]);
-				let h = new Set(p[19]);
+				t !== null && t[Symbol.for("removeEffects")](f[17]);
+				let h = new Set(f[17]);
 				if (h.size > 0) {
 					let e = t?.[Symbol.for("effects")] || [], n = 0;
 					for (let t = 0; t < e.length; t++) h.has(e[t]) || (e[n++] = e[t]);
 					e.length = n;
 				}
-				p[19].length = 0;
+				f[17].length = 0;
 				for (let n = 0; n < m; n++) {
-					if (n < T || n >= E) continue;
+					if (n < y || n >= b) continue;
 					let a = Object.create(t);
-					e = r[18], a.g = s[n], a.i = n, a.key = "" + a.g.key, o.push(a.key), e = r[18], r[19] === void 0 && (r[19] = {}), l[19] = {}, r[19][a.key] === void 0 && (r[19][a.key] = this.element({ parent: e || "root" }, v === !0 ? _ : t)), l[19].x = a.g.x, l[19].w = a.g.w, l[19].h = 52, l[19].rounded = 26, l[19].color = a.g.focused ? "0xffffffff" : a.g.on ? a.accent : "0xffffff1f", r[19][a.key].nodeId === void 0 && (r[19][a.key].populate(l[19]), v === !0 && --y), e = r[19][a.key], r[20] === void 0 && (r[20] = {}), l[20] = {}, r[20][a.key] === void 0 && (r[20][a.key] = this.element({ parent: e || "root" }, v === !0 ? _ : t)), l[20].content = a.g.label, l[20].x = 20, l[20].y = 12, l[20].size = 23, l[20].maxwidth = 300, l[20].maxlines = 1, l[20].font = "lumio", l[20].color = a.g.focused ? "0x000000ff" : "0xffffffff", l[20].__textnode = !0, r[20][a.key].nodeId === void 0 && (r[20][a.key].populate(l[20]), v === !0 && --y);
-					let c = () => {
-						r[19][a.key].set("x", a.g.x);
+					e = r[16], a.g = s[n], a.i = n, a.key = "" + a.g.key, o.push(a.key), e = r[16], r[17] === void 0 && (r[17] = {}), c[17] = {}, r[17][a.key] === void 0 && (r[17][a.key] = this.element({ parent: e || "root" }, t)), c[17].x = a.g.x, c[17].w = a.g.w, c[17].h = 52, c[17].rounded = 26, c[17].color = a.g.focused ? "0xffffffff" : a.g.on ? a.accent : "0xffffff1f", r[17][a.key].nodeId === void 0 && r[17][a.key].populate(c[17]), e = r[17][a.key], r[18] === void 0 && (r[18] = {}), c[18] = {}, r[18][a.key] === void 0 && (r[18][a.key] = this.element({ parent: e || "root" }, t)), c[18].content = a.g.label, c[18].x = 20, c[18].y = 12, c[18].size = 23, c[18].maxwidth = 300, c[18].maxlines = 1, c[18].font = "lumio", c[18].color = a.g.focused ? "0x000000ff" : "0xffffffff", c[18].__textnode = !0, r[18][a.key].nodeId === void 0 && r[18][a.key].populate(c[18]);
+					let l = () => {
+						r[17][a.key].set("x", a.g.x);
 					};
-					i(c, null), p[19].push(c), t[Symbol.for("effects")].push(c);
+					i(l, null), f[17].push(l), t[Symbol.for("effects")].push(l);
 					let u = () => {
-						r[19][a.key].set("w", a.g.w);
+						r[17][a.key].set("w", a.g.w);
 					};
-					i(u, null), p[19].push(u), t[Symbol.for("effects")].push(u);
+					i(u, null), f[17].push(u), t[Symbol.for("effects")].push(u);
 					let d = () => {
-						r[20][a.key].set("content", a.g.label);
+						r[18][a.key].set("content", a.g.label);
 					};
-					i(d, null), p[19].push(d), t[Symbol.for("effects")].push(d);
-					let f = () => {
-						r[20][a.key].set("color", a.g.focused ? "0x000000ff" : "0xffffffff");
+					i(d, null), f[17].push(d), t[Symbol.for("effects")].push(d);
+					let p = () => {
+						r[18][a.key].set("color", a.g.focused ? "0x000000ff" : "0xffffffff");
 					};
-					i(f, null), p[19].push(f), t[Symbol.for("effects")].push(f);
+					i(p, null), f[17].push(p), t[Symbol.for("effects")].push(p);
 				}
-				return p;
+				return f;
 			};
-			let D = () => {
-				u[19](t.chips, s, f[19]);
+			let x = () => {
+				l[17](t.chips, s, d[17]);
 			};
-			t[Symbol.for("effects")].push(D), i(D, ["chips"]);
-			let O = () => {
+			t[Symbol.for("effects")].push(x), i(x, ["chips"]);
+			let S = () => {
 				t.accent;
 				for (let e = 0; e < t.chips.length; e++) {
-					if (e < T || e >= E) continue;
+					if (e < y || e >= b) continue;
 					let n = {};
-					n.i = e, n.g = t.chips[e], n.key = n.g.key, s[19][n.key].set("color", n.g.focused ? "0xffffffff" : n.g.on ? t.accent : "0xffffff1f");
+					n.i = e, n.g = t.chips[e], n.key = n.g.key, s[17][n.key].set("color", n.g.focused ? "0xffffffff" : n.g.on ? t.accent : "0xffffff1f");
 				}
 			};
-			t[Symbol.for("effects")].push(O), i(O), e = s[13], l[21] = {}, s[21] = this.element({ parent: e || "root" }, v === !0 ? _ : t), l[21].y = t.open ? 260 : 360, l[21].w = t.open ? 1728 : 1240, l[21].h = t.open ? 820 : 720, l[21].clipping = !0, s[21].populate(l[21]), v === !0 && --y, e = s[21], l[22] = {}, s[22] = this.element({ parent: e || "root" }, v === !0 ? _ : t), l[22].y = { transition: {
+			t[Symbol.for("effects")].push(S), i(S), e = s[11], c[19] = {}, s[19] = this.element({ parent: e || "root" }, t), c[19].y = t.open ? 260 : 360, c[19].w = t.open ? 1728 : 1240, c[19].h = t.open ? 820 : 720, c[19].clipping = !0, s[19].populate(c[19]), e = s[19], c[20] = {}, s[20] = this.element({ parent: e || "root" }, t), c[20].y = { transition: {
 				value: t.listY,
 				duration: 200,
 				easing: "cubic-bezier(.2,.8,.2,1)"
-			} }, s[22].populate(l[22]), v === !0 && --y, e = s[22], f[23] = [], p[23] = [];
-			let k, A;
-			u[23] = (n = [], r, o) => {
-				let s = a(n), c = /* @__PURE__ */ new Set(), u = s.length, d = {};
-				for (k = d.from || 0, A = ("to" in d) ? d.to : s.length; u--;) {
+			} }, s[20].populate(c[20]), e = s[20], d[21] = [], f[21] = [];
+			let C, w;
+			l[21] = (n = [], r, o) => {
+				let s = a(n), l = /* @__PURE__ */ new Set(), u = s.length, d = {};
+				for (C = d.from || 0, w = ("to" in d) ? d.to : s.length; u--;) {
 					let e = s[u];
-					u < A && u >= k && c.add("" + e.k);
+					u < w && u >= C && l.add("" + e.k);
 				}
-				let f = o.length;
-				for (; f--;) if (c.has(o[f]) === !1) {
-					let e = o[f];
-					r[23][e] && r[23][e].destroy(), r[23][e] = null, delete r[23][e], r[24][e] && r[24][e].$componentId !== void 0 && r[24][e] && r[24][e].destroy(), r[24][e] = null, delete r[24][e], r[25][e] && r[25][e].$componentId !== void 0 && r[25][e] && r[25][e].destroy(), r[25][e] = null, delete r[25][e], r[26][e] && r[26][e].$componentId !== void 0 && r[26][e] && r[26][e].destroy(), r[26][e] = null, delete r[26][e], r[27][e] && r[27][e].$componentId !== void 0 && r[27][e] && r[27][e].destroy(), r[27][e] = null, delete r[27][e], r[28][e] && r[28][e].$componentId !== void 0 && r[28][e] && r[28][e].destroy(), r[28][e] = null, delete r[28][e], r[29][e] && r[29][e].$componentId !== void 0 && r[29][e] && r[29][e].destroy(), r[29][e] = null, delete r[29][e];
+				let p = o.length;
+				for (; p--;) if (l.has(o[p]) === !1) {
+					let e = o[p];
+					r[21][e] && r[21][e].destroy(), r[21][e] = null, delete r[21][e], r[22][e] && r[22][e].$componentId !== void 0 && r[22][e] && r[22][e].destroy(), r[22][e] = null, delete r[22][e], r[23][e] && r[23][e].$componentId !== void 0 && r[23][e] && r[23][e].destroy(), r[23][e] = null, delete r[23][e], r[24][e] && r[24][e].$componentId !== void 0 && r[24][e] && r[24][e].destroy(), r[24][e] = null, delete r[24][e], r[25][e] && r[25][e].$componentId !== void 0 && r[25][e] && r[25][e].destroy(), r[25][e] = null, delete r[25][e], r[26][e] && r[26][e].$componentId !== void 0 && r[26][e] && r[26][e].destroy(), r[26][e] = null, delete r[26][e], r[27][e] && r[27][e].$componentId !== void 0 && r[27][e] && r[27][e].destroy(), r[27][e] = null, delete r[27][e];
 				}
 				o.length = 0;
 				let m = s.length;
-				t !== null && t[Symbol.for("removeEffects")](p[23]);
-				let h = new Set(p[23]);
+				t !== null && t[Symbol.for("removeEffects")](f[21]);
+				let h = new Set(f[21]);
 				if (h.size > 0) {
 					let e = t?.[Symbol.for("effects")] || [], n = 0;
 					for (let t = 0; t < e.length; t++) h.has(e[t]) || (e[n++] = e[t]);
 					e.length = n;
 				}
-				p[23].length = 0;
+				f[21].length = 0;
 				for (let n = 0; n < m; n++) {
-					if (n < k || n >= A) continue;
+					if (n < C || n >= w) continue;
 					let a = Object.create(t);
-					e = r[22], a.ch = s[n], a.i = n, a.key = "" + a.ch.k, o.push(a.key), e = r[22], r[23] === void 0 && (r[23] = {}), l[23] = {}, r[23][a.key] === void 0 && (r[23][a.key] = this.element({ parent: e || "root" }, v === !0 ? _ : t)), l[23].y = a.ch.y, l[23].w = a.open ? 1728 : 1240, l[23].h = 94, l[23].rounded = 20, l[23].color = a.ch.focused ? "0xffffffff" : "0xffffff0d", r[23][a.key].nodeId === void 0 && (r[23][a.key].populate(l[23]), v === !0 && --y), e = r[23][a.key], r[24] === void 0 && (r[24] = {}), l[24] = {}, r[24][a.key] === void 0 && (r[24][a.key] = this.element({ parent: e || "root" }, v === !0 ? _ : t)), l[24].x = 12, l[24].y = 11, l[24].w = 128, l[24].h = 72, l[24].rounded = 12, l[24].color = "0xffffffee", r[24][a.key].nodeId === void 0 && (r[24][a.key].populate(l[24]), v === !0 && --y), e = r[24][a.key], r[25] === void 0 && (r[25] = {}), l[25] = {}, r[25][a.key] === void 0 && (r[25][a.key] = this.element({ parent: e || "root" }, v === !0 ? _ : t)), l[25].content = a.ch.ini, l[25].x = 0, l[25].y = 20, l[25].maxwidth = 128, l[25].align = "center", l[25].size = 28, l[25].font = "lumio", l[25].color = "0x33333cff", l[25].__textnode = !0, r[25][a.key].nodeId === void 0 && (r[25][a.key].populate(l[25]), v === !0 && --y), e = r[24][a.key], r[26] === void 0 && (r[26] = {}), l[26] = {}, r[26][a.key] === void 0 && (r[26][a.key] = this.element({ parent: e || "root" }, v === !0 ? _ : t)), l[26].x = 8, l[26].y = 6, l[26].w = 112, l[26].h = 60, l[26].src = a.ch.logo, r[26][a.key].nodeId === void 0 && (r[26][a.key].populate(l[26]), v === !0 && --y), e = r[23][a.key], r[27] === void 0 && (r[27] = {}), l[27] = {}, r[27][a.key] === void 0 && (r[27][a.key] = this.element({ parent: e || "root" }, v === !0 ? _ : t)), l[27].content = a.ch.name, l[27].x = 164, l[27].y = 18, l[27].size = 30, l[27].maxwidth = 1e3, l[27].maxlines = 1, l[27].font = "lumio", l[27].color = a.ch.focused ? "0x000000ff" : "0xffffffff", l[27].__textnode = !0, r[27][a.key].nodeId === void 0 && (r[27][a.key].populate(l[27]), v === !0 && --y), e = r[23][a.key], r[28] === void 0 && (r[28] = {}), l[28] = {}, r[28][a.key] === void 0 && (r[28][a.key] = this.element({ parent: e || "root" }, v === !0 ? _ : t)), l[28].content = a.ch.sub, l[28].x = 164, l[28].y = 58, l[28].size = 21, l[28].maxwidth = 1e3, l[28].maxlines = 1, l[28].font = "lumio", l[28].color = a.ch.focused ? "0x00000099" : "0xa8a8b8ff", l[28].__textnode = !0, r[28][a.key].nodeId === void 0 && (r[28][a.key].populate(l[28]), v === !0 && --y), e = r[23][a.key], r[29] === void 0 && (r[29] = {}), l[29] = {}, r[29][a.key] === void 0 && (r[29][a.key] = this.element({ parent: e || "root" }, v === !0 ? _ : t)), l[29].show = !!a.ch.fav, l[29].content = "♥", l[29].x = a.open ? 1680 : 1192, l[29].y = 30, l[29].size = 30, l[29].font = "lumio", l[29].color = "0xff4d6dff", l[29].__textnode = !0, r[29][a.key].nodeId === void 0 && (r[29][a.key].populate(l[29]), v === !0 && --y);
-					let c = () => {
-						r[23][a.key].set("y", a.ch.y);
+					e = r[20], a.ch = s[n], a.i = n, a.key = "" + a.ch.k, o.push(a.key), e = r[20], r[21] === void 0 && (r[21] = {}), c[21] = {}, r[21][a.key] === void 0 && (r[21][a.key] = this.element({ parent: e || "root" }, t)), c[21].y = a.ch.y, c[21].w = a.open ? 1728 : 1240, c[21].h = 94, c[21].rounded = 20, c[21].color = a.ch.focused ? "0xffffffff" : "0xffffff0d", r[21][a.key].nodeId === void 0 && r[21][a.key].populate(c[21]), e = r[21][a.key], r[22] === void 0 && (r[22] = {}), c[22] = {}, r[22][a.key] === void 0 && (r[22][a.key] = this.element({ parent: e || "root" }, t)), c[22].x = 12, c[22].y = 11, c[22].w = 128, c[22].h = 72, c[22].rounded = 12, c[22].color = "0xffffffee", r[22][a.key].nodeId === void 0 && r[22][a.key].populate(c[22]), e = r[22][a.key], r[23] === void 0 && (r[23] = {}), c[23] = {}, r[23][a.key] === void 0 && (r[23][a.key] = this.element({ parent: e || "root" }, t)), c[23].content = a.ch.ini, c[23].x = 0, c[23].y = 20, c[23].maxwidth = 128, c[23].align = "center", c[23].size = 28, c[23].font = "lumio", c[23].color = "0x33333cff", c[23].__textnode = !0, r[23][a.key].nodeId === void 0 && r[23][a.key].populate(c[23]), e = r[22][a.key], r[24] === void 0 && (r[24] = {}), c[24] = {}, r[24][a.key] === void 0 && (r[24][a.key] = this.element({ parent: e || "root" }, t)), c[24].x = 8, c[24].y = 6, c[24].w = 112, c[24].h = 60, c[24].src = a.ch.logo, r[24][a.key].nodeId === void 0 && r[24][a.key].populate(c[24]), e = r[21][a.key], r[25] === void 0 && (r[25] = {}), c[25] = {}, r[25][a.key] === void 0 && (r[25][a.key] = this.element({ parent: e || "root" }, t)), c[25].content = a.ch.name, c[25].x = 164, c[25].y = 18, c[25].size = 30, c[25].maxwidth = 1e3, c[25].maxlines = 1, c[25].font = "lumio", c[25].color = a.ch.focused ? "0x000000ff" : "0xffffffff", c[25].__textnode = !0, r[25][a.key].nodeId === void 0 && r[25][a.key].populate(c[25]), e = r[21][a.key], r[26] === void 0 && (r[26] = {}), c[26] = {}, r[26][a.key] === void 0 && (r[26][a.key] = this.element({ parent: e || "root" }, t)), c[26].content = a.ch.sub, c[26].x = 164, c[26].y = 58, c[26].size = 21, c[26].maxwidth = 1e3, c[26].maxlines = 1, c[26].font = "lumio", c[26].color = a.ch.focused ? "0x00000099" : "0xa8a8b8ff", c[26].__textnode = !0, r[26][a.key].nodeId === void 0 && r[26][a.key].populate(c[26]), e = r[21][a.key], r[27] === void 0 && (r[27] = {}), c[27] = {}, r[27][a.key] === void 0 && (r[27][a.key] = this.element({ parent: e || "root" }, t)), c[27].show = !!a.ch.fav, c[27].content = "♥", c[27].x = a.open ? 1680 : 1192, c[27].y = 30, c[27].size = 30, c[27].font = "lumio", c[27].color = "0xff4d6dff", c[27].__textnode = !0, r[27][a.key].nodeId === void 0 && r[27][a.key].populate(c[27]);
+					let l = () => {
+						r[21][a.key].set("y", a.ch.y);
 					};
-					i(c, null), p[23].push(c), t[Symbol.for("effects")].push(c);
+					i(l, null), f[21].push(l), t[Symbol.for("effects")].push(l);
 					let u = () => {
-						r[23][a.key].set("color", a.ch.focused ? "0xffffffff" : "0xffffff0d");
+						r[21][a.key].set("color", a.ch.focused ? "0xffffffff" : "0xffffff0d");
 					};
-					i(u, null), p[23].push(u), t[Symbol.for("effects")].push(u);
+					i(u, null), f[21].push(u), t[Symbol.for("effects")].push(u);
 					let d = () => {
-						r[25][a.key].set("content", a.ch.ini);
+						r[23][a.key].set("content", a.ch.ini);
 					};
-					i(d, null), p[23].push(d), t[Symbol.for("effects")].push(d);
-					let f = () => {
-						r[26][a.key].set("src", a.ch.logo);
+					i(d, null), f[21].push(d), t[Symbol.for("effects")].push(d);
+					let p = () => {
+						r[24][a.key].set("src", a.ch.logo);
 					};
-					i(f, null), p[23].push(f), t[Symbol.for("effects")].push(f);
+					i(p, null), f[21].push(p), t[Symbol.for("effects")].push(p);
 					let m = () => {
-						r[27][a.key].set("content", a.ch.name);
+						r[25][a.key].set("content", a.ch.name);
 					};
-					i(m, null), p[23].push(m), t[Symbol.for("effects")].push(m);
+					i(m, null), f[21].push(m), t[Symbol.for("effects")].push(m);
 					let h = () => {
-						r[27][a.key].set("color", a.ch.focused ? "0x000000ff" : "0xffffffff");
+						r[25][a.key].set("color", a.ch.focused ? "0x000000ff" : "0xffffffff");
 					};
-					i(h, null), p[23].push(h), t[Symbol.for("effects")].push(h);
+					i(h, null), f[21].push(h), t[Symbol.for("effects")].push(h);
 					let g = () => {
-						r[28][a.key].set("content", a.ch.sub);
+						r[26][a.key].set("content", a.ch.sub);
 					};
-					i(g, null), p[23].push(g), t[Symbol.for("effects")].push(g);
-					let b = () => {
-						r[28][a.key].set("color", a.ch.focused ? "0x00000099" : "0xa8a8b8ff");
+					i(g, null), f[21].push(g), t[Symbol.for("effects")].push(g);
+					let _ = () => {
+						r[26][a.key].set("color", a.ch.focused ? "0x00000099" : "0xa8a8b8ff");
 					};
-					i(b, null), p[23].push(b), t[Symbol.for("effects")].push(b);
-					let x = () => {
-						r[29][a.key].set("show", !!a.ch.fav);
+					i(_, null), f[21].push(_), t[Symbol.for("effects")].push(_);
+					let v = () => {
+						r[27][a.key].set("show", !!a.ch.fav);
 					};
-					i(x, null), p[23].push(x), t[Symbol.for("effects")].push(x);
+					i(v, null), f[21].push(v), t[Symbol.for("effects")].push(v);
 				}
-				return p;
+				return f;
 			};
-			let j = () => {
-				u[23](t.rows, s, f[23]);
+			let T = () => {
+				l[21](t.rows, s, d[21]);
 			};
-			t[Symbol.for("effects")].push(j), i(j, ["rows"]);
-			let M = () => {
+			t[Symbol.for("effects")].push(T), i(T, ["rows"]);
+			let E = () => {
 				t.open;
 				for (let e = 0; e < t.rows.length; e++) {
-					if (e < k || e >= A) continue;
+					if (e < C || e >= w) continue;
 					let n = {};
-					n.i = e, n.ch = t.rows[e], n.key = n.ch.k, s[23][n.key].set("w", t.open ? 1728 : 1240);
+					n.i = e, n.ch = t.rows[e], n.key = n.ch.k, s[21][n.key].set("w", t.open ? 1728 : 1240);
 				}
 			};
-			t[Symbol.for("effects")].push(M), i(M);
-			let N = () => {
+			t[Symbol.for("effects")].push(E), i(E);
+			let D = () => {
 				t.open;
 				for (let e = 0; e < t.rows.length; e++) {
-					if (e < k || e >= A) continue;
+					if (e < C || e >= w) continue;
 					let n = {};
-					n.i = e, n.ch = t.rows[e], n.key = n.ch.k, s[29][n.key].set("x", t.open ? 1680 : 1192);
+					n.i = e, n.ch = t.rows[e], n.key = n.ch.k, s[27][n.key].set("x", t.open ? 1680 : 1192);
 				}
 			};
-			return t[Symbol.for("effects")].push(N), i(N), e = s[21], l[30] = {}, s[30] = this.element({ parent: e || "root" }, v === !0 ? _ : t), l[30].show = !!t.note, l[30].content = t.note, l[30].y = 20, l[30].size = 28, l[30].maxwidth = 1100, l[30].font = "lumio", l[30].color = "0xb4b4c4ff", l[30].__textnode = !0, s[30].populate(l[30]), v === !0 && --y, {
+			return t[Symbol.for("effects")].push(D), i(D), e = s[19], c[28] = {}, s[28] = this.element({ parent: e || "root" }, t), c[28].show = !!t.note, c[28].content = t.note, c[28].y = 20, c[28].size = 28, c[28].maxwidth = 1100, c[28].font = "lumio", c[28].color = "0xb4b4c4ff", c[28].__textnode = !0, s[28].populate(c[28]), {
 				elms: s,
 				cleanup: () => {
-					g = null, _ = null, e = null, b[2] = null, d[3] = null, r[3] = null, f[6].length = 0, C = null, u[6]([], s, f[6]), u[6] = null, w = null, f[19].length = 0, D = null, u[19]([], s, f[19]), u[19] = null, O = null, f[23].length = 0, j = null, u[23]([], s, f[23]), u[23] = null, M = null, N = null, t = null, b.length = 0, s.length = 0, r.length = 0, l.length = 0, u.length = 0, d.length = 0, m.length = 0;
+					e = null, d[4].length = 0, _ = null, l[4]([], s, d[4]), l[4] = null, v = null, d[17].length = 0, x = null, l[17]([], s, d[17]), l[17] = null, S = null, d[21].length = 0, T = null, l[21]([], s, d[21]), l[21] = null, E = null, D = null, t = null, m.length = 0, s.length = 0, r.length = 0, c.length = 0, l.length = 0, u.length = 0, p.length = 0;
 				},
-				skips: m
+				skips: p
 			};
 		},
 		effects: [
@@ -13427,99 +14869,81 @@ var _d = Pu.Component("Menu", {
 				});
 			},
 			function(e, t, n, r, i, a, o) {
-				(a === void 0 || a[2] === void 0 || a[2].indexOf("sel") === -1) && t[2].set("sel", e.zone === "menu" ? e.mi : -1);
-			},
-			function(e, t, n, r, i, a, o) {
-				(a === void 0 || a[2] === void 0 || a[2].indexOf("top") === -1) && t[2].set("top", e.open ? -140 : 30);
-			},
-			function(e, t, n, r, i, a, o) {
-				(a === void 0 || a[2] === void 0 || a[2].indexOf("hidden") === -1) && t[2].set("hidden", e.open);
-			},
-			function(e, t, n, r, i, a, o) {
-				t[3][Symbol.for("props")].sel = e.zone === "menu" ? e.mi : -1;
-			},
-			function(e, t, n, r, i, a, o) {
-				t[3][Symbol.for("props")].top = e.open ? -140 : 30;
-			},
-			function(e, t, n, r, i, a, o) {
-				t[3][Symbol.for("props")].hidden = e.open;
-			},
-			function(e, t, n, r, i, a, o) {
-				t[4].set("x", { transition: {
+				t[2].set("x", { transition: {
 					value: e.open ? -560 : 48,
 					duration: 260,
 					easing: "cubic-bezier(.2,.8,.2,1)"
 				} });
 			},
 			function(e, t, n, r, i, a, o) {
-				t[5].set("y", { transition: {
+				t[3].set("y", { transition: {
 					value: e.sideY,
 					duration: 220,
 					easing: "cubic-bezier(.2,.8,.2,1)"
 				} });
 			},
 			function(e, t, n, r, i, a, o) {
-				t[13].set("x", { transition: {
+				t[11].set("x", { transition: {
 					value: e.open ? 96 : 620,
 					duration: 260,
 					easing: "cubic-bezier(.2,.8,.2,1)"
 				} });
 			},
 			function(e, t, n, r, i, a, o) {
-				t[14].set("y", e.open ? 60 : 160);
+				t[12].set("y", e.open ? 60 : 160);
 			},
 			function(e, t, n, r, i, a, o) {
-				t[15].set("content", e.title);
+				t[13].set("content", e.title);
 			},
 			function(e, t, n, r, i, a, o) {
-				t[16].set("content", e.count);
+				t[14].set("content", e.count);
 			},
 			function(e, t, n, r, i, a, o) {
-				t[17].set("y", e.open ? 180 : 280);
+				t[15].set("y", e.open ? 180 : 280);
 			},
 			function(e, t, n, r, i, a, o) {
-				t[17].set("w", e.open ? 1728 : 1240);
+				t[15].set("w", e.open ? 1728 : 1240);
 			},
 			function(e, t, n, r, i, a, o) {
-				t[18].set("x", { transition: {
+				t[16].set("x", { transition: {
 					value: e.chipsX,
 					duration: 220
 				} });
 			},
 			function(e, t, n, r, i, a, o) {
-				t[21].set("y", e.open ? 260 : 360);
+				t[19].set("y", e.open ? 260 : 360);
 			},
 			function(e, t, n, r, i, a, o) {
-				t[21].set("w", e.open ? 1728 : 1240);
+				t[19].set("w", e.open ? 1728 : 1240);
 			},
 			function(e, t, n, r, i, a, o) {
-				t[21].set("h", e.open ? 820 : 720);
+				t[19].set("h", e.open ? 820 : 720);
 			},
 			function(e, t, n, r, i, a, o) {
-				t[22].set("y", { transition: {
+				t[20].set("y", { transition: {
 					value: e.listY,
 					duration: 200,
 					easing: "cubic-bezier(.2,.8,.2,1)"
 				} });
 			},
 			function(e, t, n, r, i, a, o) {
-				t[30].set("show", !!e.note);
+				t[28].set("show", !!e.note);
 			},
 			function(e, t, n, r, i, a, o) {
-				t[30].set("content", e.note);
+				t[28].set("content", e.note);
 			}
 		],
 		context: {},
 		usesHoverState: !1
 	},
 	state() {
-		let { bg: e, accent: t } = Wu();
+		let { bg: e, accent: t } = Vu();
 		return {
 			bg: e,
 			accent: t,
-			accentSoft: Rd(t, "38"),
-			glowTop: Rd(t, "1f"),
-			glowBottom: Rd(e, "00"),
+			accentSoft: Sf(t, "38"),
+			glowTop: Sf(t, "1f"),
+			glowBottom: Sf(e, "00"),
 			zone: "side",
 			mi: 1,
 			si: 0,
@@ -13542,10 +14966,19 @@ var _d = Pu.Component("Menu", {
 			pics: {}
 		};
 	},
+	watch: { open(e) {
+		window.LumioFast && window.LumioFast.page === "livetv" && window.LumioFast.nav(!e);
+	} },
 	methods: {
-		arrive() {
-			this.lists = hd(), this.si >= this.lists.length && (this.si = 0), this.zone = "side", this.open = !1, this.lists.forEach((e) => {
-				this.pics[e.em] || ad(e.em, 72).then((t) => {
+		toMenu() {
+			this.zone = "menu", this.drawSide(), window.LumioFast.toMenu("livetv");
+		},
+		fromMenu() {
+			this.zone = "side", this.drawSide();
+		},
+		arrive(e) {
+			this.lists = vd(), this.si >= this.lists.length && (this.si = 0), this.zone = e ? "menu" : "side", this.open = !1, this.lists.forEach((e) => {
+				this.pics[e.em] || ld(e.em, 72).then((t) => {
 					this.pics = Object.assign({}, this.pics, { [e.em]: t }), this.drawSide();
 				});
 			}), this.drawSide(), this.preview(0), this.$focus();
@@ -13557,7 +14990,7 @@ var _d = Pu.Component("Menu", {
 					key: "h:" + r.group,
 					head: r.group,
 					y: e
-				}), e += Fd), t = r.group;
+				}), e += yf), t = r.group;
 				let a = this.zone === "side" && i === this.si, o = this.data && this.data.k === r.k;
 				n.push({
 					key: [
@@ -13575,29 +15008,46 @@ var _d = Pu.Component("Menu", {
 					pic: this.pics[r.em] || "",
 					focused: a,
 					on: o
-				}), r.y = e, e += Pd;
+				}), r.y = e, e += vf;
 			}), this.side = n;
 			let r = (this.lists[this.si] || {}).y || 0;
-			this.sideY = Math.min(0, 380 - r);
+			this.sideY = Math.min(0, 380 - r), this.fx();
+		},
+		fx() {
+			if (!window.LumioFast || !window.LumioFast.tileScenes) return;
+			let e = [];
+			!this.open && window.LumioFast.page === "livetv" && this.lists.forEach((t, n) => {
+				let r = 150 + this.sideY + t.y + 11;
+				t.scene && r > 150 && r + 44 < 1050 && e.push({
+					k: t.k,
+					scene: t.scene,
+					x: 72,
+					y: r,
+					w: 64,
+					h: 44,
+					r: 11,
+					i: n
+				});
+			}), window.LumioFast.tileScenes(e, "live");
 		},
 		preview(e) {
-			clearTimeout(Bd);
+			clearTimeout(wf);
 			let t = this.lists[this.si];
-			!t || t.k === "add" || this.data && this.data.k === t.k || (Bd = setTimeout(async () => {
-				let e = ++zd;
-				this.title = t.label, this.count = Q("Loading channels…"), this.note = "", this.rows = [], this.chips = [];
-				let n = await gd(t.k).catch((e) => ({
+			!t || t.k === "add" || this.data && this.data.k === t.k || (wf = setTimeout(async () => {
+				let e = ++Cf;
+				this.title = t.label, this.count = X("Loading channels…"), this.note = "", this.rows = [], this.chips = [];
+				let n = await yd(t.k).catch((e) => ({
 					raw: [],
 					chans: [],
 					groups: [],
 					err: e
 				}));
-				e === zd && (this.data = Object.assign(n, { k: t.k }), this.group = "", this.ci = 0, this.gi = 0, this.count = n.err ? Q("Couldn't load") : `${n.chans.length} ${Q("channels")}`, this.filter(), this.drawSide());
+				e === Cf && (this.data = Object.assign(n, { k: t.k }), this.group = "", this.ci = 0, this.gi = 0, this.count = n.err ? X("Couldn't load") : `${n.chans.length} ${X("channels")}`, this.filter(), this.drawSide());
 			}, e));
 		},
 		filter() {
 			let e = this.data;
-			e && (e.list = this.group ? e.chans.filter((e) => e.groups.includes(this.group)) : e.chans, this.note = e.list.length ? "" : Q(e.k === "my:fav" ? "Hold a channel to add it to your favourites" : "This list has no channels right now."), this.drawChips(), this.drawRows());
+			e && (e.list = this.group ? e.chans.filter((e) => e.groups.includes(this.group)) : e.chans, this.note = e.list.length ? "" : X(e.k === "my:fav" ? "Hold a channel to add it to your favourites" : "This list has no channels right now."), this.drawChips(), this.drawRows());
 		},
 		drawChips() {
 			let e = this.data;
@@ -13607,10 +15057,10 @@ var _d = Pu.Component("Menu", {
 			}
 			let t = [{
 				g: "",
-				label: `${Q("All")} ${e.chans.length}`
+				label: `${X("All")} ${e.chans.length}`
 			}, ...e.groups.map((e) => ({
 				g: e,
-				label: Q(e)
+				label: X(e)
 			}))], n = 0;
 			this.chips = t.map((e, t) => {
 				let r = 40 + Math.min(300, Math.round(e.label.length * 13)), i = this.zone === "groups" && t === this.gi, a = e.g === this.group, o = {
@@ -13631,13 +15081,13 @@ var _d = Pu.Component("Menu", {
 			this.chipsX = r ? Math.min(0, 400 - r.x) : 0;
 		},
 		drawRows() {
-			let e = this.data, t = e && e.list || [], n = new Set(((Z.S || {}).favs || []).map((e) => e.url)), r = Math.max(0, this.ci - Ld), i = Math.min(t.length, this.ci + Ld + 4);
+			let e = this.data, t = e && e.list || [], n = new Set(((Y.S || {}).favs || []).map((e) => e.url)), r = Math.max(0, this.ci - xf), i = Math.min(t.length, this.ci + xf + 4);
 			this.rows = t.slice(r, i).map((t, i) => {
 				let a = r + i, o = this.zone === "list" && a === this.ci;
 				return {
 					key: t.k,
 					k: t.k + (o ? "*" : ""),
-					y: a * Id,
+					y: a * bf,
 					name: t.name,
 					sub: t.sub,
 					logo: t.logo,
@@ -13645,34 +15095,37 @@ var _d = Pu.Component("Menu", {
 					focused: o,
 					fav: n.has(e.raw[t.i].url)
 				};
-			}), this.listY = Math.min(0, 260 - this.ci * Id);
+			}), this.listY = Math.min(0, 260 - this.ci * bf);
 		},
 		moveTab(e) {
-			let t = Math.max(0, Math.min(Hu.length - 1, this.mi + e));
-			t !== this.mi && (this.mi = t, clearTimeout(Vd), t !== 1 && (Vd = setTimeout(() => {
-				this.zone === "menu" && this.mi === t && Uu(Hu[t][0]);
+			let t = Math.max(0, Math.min(zu.length - 1, this.mi + e));
+			t !== this.mi && (this.mi = t, clearTimeout(Tf), t !== 1 && (Tf = setTimeout(() => {
+				this.zone === "menu" && this.mi === t && Bu(zu[t][0]);
 			}, 320)));
 		},
 		start() {
 			let e = this.data;
-			e && e.list[this.ci] && Z.playChannel && Z.playChannel(e.list.map((t) => e.raw[t.i]), this.ci);
+			e && e.list[this.ci] && Y.playChannel && Y.playChannel(e.list.map((t) => e.raw[t.i]), this.ci);
+		},
+		hold() {
+			this.zone === "list" && this.favourite();
 		},
 		goIn() {
 			let e = this.lists[this.si];
-			e && (e.k === "add" ? Z.addPlaylistSheet && Z.addPlaylistSheet() : !this.data || this.data.k !== e.k ? this.preview(0) : this.data.list.length && (this.zone = "list", this.open = !0, this.ci = 0, this.drawSide(), this.drawRows()));
+			e && (e.k === "add" ? Y.addPlaylistSheet && Y.addPlaylistSheet() : !this.data || this.data.k !== e.k ? this.preview(0) : this.data.list.length && (this.zone = "list", this.open = !0, this.ci = 0, this.drawSide(), this.drawRows()));
 		},
 		favourite() {
 			let e = this.data, t = e && e.list[this.ci];
-			t && Z.toggleFav && (Z.toggleFav(e.raw[t.i], null), this.drawRows());
+			t && Y.toggleFav && (Y.toggleFav(e.raw[t.i], null), this.drawRows());
 		}
 	},
 	input: {
 		up() {
-			this.zone === "side" ? this.si > 0 ? (this.si--, this.drawSide(), this.preview(260)) : (this.zone = "menu", this.mi = 1, this.drawSide()) : this.zone === "list" ? this.ci > 0 ? (this.ci--, this.drawRows()) : this.chips.length && (this.zone = "groups", this.drawChips(), this.drawRows()) : this.zone === "groups" && (this.zone = this.open ? "groups" : "menu", this.open || this.drawChips());
+			this.zone === "side" ? this.si > 0 ? (this.si--, this.drawSide(), this.preview(260)) : this.toMenu() : this.zone === "list" ? this.ci > 0 ? (this.ci--, this.drawRows()) : this.chips.length && (this.zone = "groups", this.drawChips(), this.drawRows()) : this.zone === "groups" && !this.open && this.toMenu();
 		},
 		down() {
 			if (this.zone === "menu") {
-				clearTimeout(Vd), this.zone = "side", this.drawSide();
+				clearTimeout(Tf), this.zone = "side", this.drawSide();
 				return;
 			}
 			if (this.zone === "side") {
@@ -13695,7 +15148,7 @@ var _d = Pu.Component("Menu", {
 			this.zone === "groups" ? this.gi < this.chips.length - 1 && (this.gi++, this.drawChips()) : this.zone === "side" && this.goIn();
 		},
 		enter() {
-			if (this.zone === "menu") this.mi !== 1 && Uu(Hu[this.mi][0]);
+			if (this.zone === "menu") this.mi !== 1 && Bu(zu[this.mi][0]);
 			else {
 				if (this.zone === "side") return this.goIn();
 				if (this.zone === "groups") {
@@ -13712,84 +15165,2961 @@ var _d = Pu.Component("Menu", {
 			this.zone === "list" && this.favourite();
 		},
 		back() {
-			this.zone === "list" || this.zone === "groups" ? (this.zone = "side", this.open = !1, this.drawChips(), this.drawRows(), this.drawSide()) : this.zone === "side" ? (this.zone = "menu", this.mi = 1, this.drawSide()) : Uu("home");
+			this.zone === "list" || this.zone === "groups" ? (this.zone = "side", this.open = !1, this.drawChips(), this.drawRows(), this.drawSide()) : this.zone === "side" ? this.toMenu() : Bu("home");
 		}
 	}
-}), Ud = () => !window.LumioFast || !window.LumioFast.active || !!document.querySelector(".player, .sheet, .qp, .pop-bg, .welcome, .docbox"), Wd = Pu.Application({
-	components: {
-		Home: wd,
-		Catalog: Nd,
-		LiveTv: Hd
-	},
+}), Df = Iu.Component("Match", {
 	code: {
 		render: function(e, t, n, r, i, a, o) {
-			let s = [], c = /* @__PURE__ */ "parent.rotation.rich.w.h.x.y.z.zIndex.color.src.texture.image.map.frame.fit.rtt.mount.pivot.scale.show.alpha.rounded.border.shadow.shader.clipping.clipradius.overflow.font.size.maxwidth.maxheight.maxlines.textoverflow.letterspacing.lineheight.contain.align.content.placement.inspector-data.interactive".split("."), l = [], u = [], d = [], f = [], p, m, h, g = !1, _ = 0, v = [];
-			if (l[0] = {}, l[0].___wrapper = !0, s[0] = this.element({ parent: e || "root" }, g === !0 ? h : t), l[0].w = 1920, l[0].h = 1080, s[0].populate(l[0]), g === !0 && --_, v[1] = n.components && n.components.Home || r.Home, v[1].prepare !== void 0 && v[1].prepare(), e = s[0], l[1] = {}, s[1] = this.element({ parent: e || "root" }, g === !0 ? h : t), l[1].holder = !0, l[1].interactive = v[1].needsInteractive, l[1].alpha = +(t.page === "home"), f[1] = [], v[1] !== void 0 && v[1][Symbol.for("config")].props !== void 0) {
-				let e = v[1][Symbol.for("config")].props;
-				Array.isArray(e) === !1 && (e = Object.keys(v[1][Symbol.for("config")].props));
-				for (let t = 0; t < e.length; t++) {
-					let n = e[t];
-					c.indexOf(n) === -1 && (delete l[1][n], f[1].push(n));
-				}
-			}
-			if (s[1].populate(l[1]), g === !0 && --_, e = s[1], d[2] = {}, d[2].ref = "home", m = +(t.page === "home"), Array.isArray(m) === !0 && (m = a(m).slice(0)), d[2].alpha = m, p = d[2].is || "Home", r[2], typeof p == "string") {
-				if (r[2] = n.components && n.components[p] || r[p], !r[2]) throw Error("Component \"Home\" not found");
-			} else typeof p == "function" && p[Symbol.for("isComponent")] === !0 && (r[2] = p);
-			if (s[2] = r[2].call(null, { props: d[2] }, s[1], t), s[2][Symbol.for("slots")][0] ? (e = s[2][Symbol.for("slots")][0], h = s[2], g = !0) : e = s[2][Symbol.for("children")][0], g === !0 && _ === 0 && (g = !1), v[3] = n.components && n.components.Catalog || r.Catalog, v[3].prepare !== void 0 && v[3].prepare(), e = s[0], l[3] = {}, s[3] = this.element({ parent: e || "root" }, g === !0 ? h : t), l[3].holder = !0, l[3].interactive = v[3].needsInteractive, l[3].alpha = +(t.page === "catalog"), f[3] = [], v[3] !== void 0 && v[3][Symbol.for("config")].props !== void 0) {
-				let e = v[3][Symbol.for("config")].props;
-				Array.isArray(e) === !1 && (e = Object.keys(v[3][Symbol.for("config")].props));
-				for (let t = 0; t < e.length; t++) {
-					let n = e[t];
-					c.indexOf(n) === -1 && (delete l[3][n], f[3].push(n));
-				}
-			}
-			if (s[3].populate(l[3]), g === !0 && --_, e = s[3], d[4] = {}, d[4].ref = "catalog", m = +(t.page === "catalog"), Array.isArray(m) === !0 && (m = a(m).slice(0)), d[4].alpha = m, p = d[4].is || "Catalog", r[4], typeof p == "string") {
-				if (r[4] = n.components && n.components[p] || r[p], !r[4]) throw Error("Component \"Catalog\" not found");
-			} else typeof p == "function" && p[Symbol.for("isComponent")] === !0 && (r[4] = p);
-			if (s[4] = r[4].call(null, { props: d[4] }, s[3], t), s[4][Symbol.for("slots")][0] ? (e = s[4][Symbol.for("slots")][0], h = s[4], g = !0) : e = s[4][Symbol.for("children")][0], g === !0 && _ === 0 && (g = !1), v[5] = n.components && n.components.LiveTv || r.LiveTv, v[5].prepare !== void 0 && v[5].prepare(), e = s[0], l[5] = {}, s[5] = this.element({ parent: e || "root" }, g === !0 ? h : t), l[5].holder = !0, l[5].interactive = v[5].needsInteractive, l[5].alpha = +(t.page === "livetv"), f[5] = [], v[5] !== void 0 && v[5][Symbol.for("config")].props !== void 0) {
-				let e = v[5][Symbol.for("config")].props;
-				Array.isArray(e) === !1 && (e = Object.keys(v[5][Symbol.for("config")].props));
-				for (let t = 0; t < e.length; t++) {
-					let n = e[t];
-					c.indexOf(n) === -1 && (delete l[5][n], f[5].push(n));
-				}
-			}
-			if (s[5].populate(l[5]), g === !0 && --_, e = s[5], d[6] = {}, d[6].ref = "livetv", m = +(t.page === "livetv"), Array.isArray(m) === !0 && (m = a(m).slice(0)), d[6].alpha = m, p = d[6].is || "LiveTv", r[6], typeof p == "string") {
-				if (r[6] = n.components && n.components[p] || r[p], !r[6]) throw Error("Component \"LiveTv\" not found");
-			} else typeof p == "function" && p[Symbol.for("isComponent")] === !0 && (r[6] = p);
-			return s[6] = r[6].call(null, { props: d[6] }, s[5], t), s[6][Symbol.for("slots")][0] ? (e = s[6][Symbol.for("slots")][0], h = s[6], g = !0) : e = s[6][Symbol.for("children")][0], g === !0 && _ === 0 && (g = !1), {
+			let s = [], c = [], l = [], u = [], d = [], f = [];
+			return c[0] = {}, c[0].___wrapper = !0, s[0] = this.element({ parent: e || "root" }, t), c[0].x = { transition: {
+				value: t.left,
+				duration: 260,
+				easing: "cubic-bezier(.2,.8,.2,1)"
+			} }, c[0].y = 0, s[0].populate(c[0]), e = s[0], c[1] = {}, s[1] = this.element({ parent: e || "root" }, t), c[1].w = 448, c[1].h = 252, c[1].rounded = 18, c[1].color = "0xffffff14", c[1].scale = { transition: {
+				value: t.focused ? 1.05 : 1,
+				duration: 180
+			} }, s[1].populate(c[1]), e = s[1], c[2] = {}, s[2] = this.element({ parent: e || "root" }, t), c[2].show = !!t.item.bg, c[2].w = 448, c[2].h = 252, c[2].rounded = 18, c[2].src = t.item.bg, s[2].populate(c[2]), e = s[1], c[3] = {}, s[3] = this.element({ parent: e || "root" }, t), c[3].show = !!(t.item.crestA && t.okA), c[3].x = 40, c[3].y = 74, c[3].w = 104, c[3].h = 104, c[3].src = t.item.crestA, c[3]["@error"] = t.noA && t.noA.bind(t), s[3].populate(c[3]), e = s[1], c[4] = {}, s[4] = this.element({ parent: e || "root" }, t), c[4].show = !(t.item.kind !== "match" || t.item.crestA && t.okA), c[4].content = t.item.iniA, c[4].x = 22, c[4].y = 104, c[4].size = 40, c[4].maxwidth = 140, c[4].align = "center", c[4].font = "lumio", c[4].color = "0xffffffff", c[4].__textnode = !0, s[4].populate(c[4]), e = s[1], c[5] = {}, s[5] = this.element({ parent: e || "root" }, t), c[5].show = !!(t.item.crestB && t.okB), c[5].x = 304, c[5].y = 74, c[5].w = 104, c[5].h = 104, c[5].src = t.item.crestB, c[5]["@error"] = t.noB && t.noB.bind(t), s[5].populate(c[5]), e = s[1], c[6] = {}, s[6] = this.element({ parent: e || "root" }, t), c[6].show = !(t.item.kind !== "match" || t.item.crestB && t.okB), c[6].content = t.item.iniB, c[6].x = 286, c[6].y = 104, c[6].size = 40, c[6].maxwidth = 140, c[6].align = "center", c[6].font = "lumio", c[6].color = "0xffffffff", c[6].__textnode = !0, s[6].populate(c[6]), e = s[1], c[7] = {}, s[7] = this.element({ parent: e || "root" }, t), c[7].show = !!t.item.mid, c[7].x = 224 - t.midW / 2, c[7].y = 100, c[7].w = t.midW, c[7].h = 52, c[7].rounded = 14, c[7].color = "0x0000008c", s[7].populate(c[7]), e = s[7], c[8] = {}, s[8] = this.element({ parent: e || "root" }, t), c[8].content = t.item.mid, c[8].y = 10, c[8].size = 30, c[8].maxwidth = t.midW, c[8].align = "center", c[8].font = "lumio", c[8].color = "0xffffffff", c[8].__textnode = !0, s[8].populate(c[8]), e = s[1], c[9] = {}, s[9] = this.element({ parent: e || "root" }, t), c[9].show = !!(t.item.crest && t.okA), c[9].x = 158, c[9].y = 60, c[9].w = 132, c[9].h = 132, c[9].src = t.item.crest, c[9]["@error"] = t.noA && t.noA.bind(t), s[9].populate(c[9]), e = s[1], c[10] = {}, s[10] = this.element({ parent: e || "root" }, t), c[10].show = !(t.item.kind !== "team" || t.item.crest && t.okA), c[10].content = t.item.iniA, c[10].x = 124, c[10].y = 96, c[10].size = 52, c[10].maxwidth = 200, c[10].align = "center", c[10].font = "lumio", c[10].color = "0xffffffff", c[10].__textnode = !0, s[10].populate(c[10]), e = s[1], c[11] = {}, s[11] = this.element({ parent: e || "root" }, t), c[11].show = !!t.item.plus, c[11].x = 180, c[11].y = 82, c[11].w = 88, c[11].h = 88, c[11].src = t.item.plus, c[11].alpha = .85, s[11].populate(c[11]), e = s[1], c[12] = {}, s[12] = this.element({ parent: e || "root" }, t), c[12].show = !!t.item.live, c[12].x = 12, c[12].y = 12, c[12].w = t.liveW, c[12].h = 36, c[12].rounded = 18, c[12].color = "0xe11d48ff", s[12].populate(c[12]), e = s[12], c[13] = {}, s[13] = this.element({ parent: e || "root" }, t), c[13].x = 13, c[13].y = 13, c[13].w = 10, c[13].h = 10, c[13].rounded = 5, c[13].color = "0xffffffff", c[13].alpha = { transition: {
+				value: t.beat ? 1 : .3,
+				duration: 600
+			} }, s[13].populate(c[13]), e = s[12], c[14] = {}, s[14] = this.element({ parent: e || "root" }, t), c[14].content = t.item.live, c[14].x = 31, c[14].y = 6, c[14].size = 21, c[14].font = "lumio", c[14].color = "0xffffffff", c[14].__textnode = !0, s[14].populate(c[14]), e = s[1], c[15] = {}, s[15] = this.element({ parent: e || "root" }, t), c[15].show = !!t.focused, c[15].w = 448, c[15].h = 252, c[15].rounded = 18, c[15].color = "0x00000001", c[15].border = "{w: 5, color: '0xffffffff'}", s[15].populate(c[15]), e = s[0], c[16] = {}, s[16] = this.element({ parent: e || "root" }, t), c[16].show = !!t.item.star, c[16].y = 268, c[16].w = 30, c[16].h = 30, c[16].src = t.item.star, s[16].populate(c[16]), e = s[0], c[17] = {}, s[17] = this.element({ parent: e || "root" }, t), c[17].content = t.item.name, c[17].x = t.item.star ? 38 : 0, c[17].y = 266, c[17].size = 27, c[17].maxwidth = t.item.star ? 410 : 448, c[17].maxlines = 1, c[17].font = "lumio", c[17].color = t.focused ? "0xffffffff" : "0xffffffd8", c[17].__textnode = !0, s[17].populate(c[17]), e = s[0], c[18] = {}, s[18] = this.element({ parent: e || "root" }, t), c[18].content = t.item.when, c[18].y = 306, c[18].size = 20, c[18].maxwidth = 448, c[18].maxlines = 1, c[18].font = "lumio", c[18].color = "0x9a9aaaff", c[18].__textnode = !0, s[18].populate(c[18]), {
 				elms: s,
 				cleanup: () => {
-					m = null, h = null, e = null, v[1] = null, d[2] = null, r[2] = null, v[3] = null, d[4] = null, r[4] = null, v[5] = null, d[6] = null, r[6] = null, t = null, v.length = 0, s.length = 0, r.length = 0, l.length = 0, u.length = 0, d.length = 0, f.length = 0;
+					e = null, t = null, f.length = 0, s.length = 0, r.length = 0, c.length = 0, l.length = 0, u.length = 0, d.length = 0;
 				},
-				skips: f
+				skips: d
 			};
 		},
 		effects: [
 			function(e, t, n, r, i, a, o) {
-				(a === void 0 || a[1] === void 0 || a[1].indexOf("alpha") === -1) && t[1].set("alpha", +(e.page === "home"));
+				t[0].set("x", { transition: {
+					value: e.left,
+					duration: 260,
+					easing: "cubic-bezier(.2,.8,.2,1)"
+				} });
 			},
 			function(e, t, n, r, i, a, o) {
-				t[2][Symbol.for("props")].alpha = +(e.page === "home");
+				t[1].set("scale", { transition: {
+					value: e.focused ? 1.05 : 1,
+					duration: 180
+				} });
 			},
 			function(e, t, n, r, i, a, o) {
-				(a === void 0 || a[3] === void 0 || a[3].indexOf("alpha") === -1) && t[3].set("alpha", +(e.page === "catalog"));
+				t[2].set("show", !!e.item.bg);
 			},
 			function(e, t, n, r, i, a, o) {
-				t[4][Symbol.for("props")].alpha = +(e.page === "catalog");
+				t[2].set("src", e.item.bg);
 			},
 			function(e, t, n, r, i, a, o) {
-				(a === void 0 || a[5] === void 0 || a[5].indexOf("alpha") === -1) && t[5].set("alpha", +(e.page === "livetv"));
+				t[3].set("show", !!(e.item.crestA && e.okA));
 			},
 			function(e, t, n, r, i, a, o) {
-				t[6][Symbol.for("props")].alpha = +(e.page === "livetv");
+				t[3].set("src", e.item.crestA);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[4].set("show", !(e.item.kind !== "match" || e.item.crestA && e.okA));
+			},
+			function(e, t, n, r, i, a, o) {
+				t[4].set("content", e.item.iniA);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[5].set("show", !!(e.item.crestB && e.okB));
+			},
+			function(e, t, n, r, i, a, o) {
+				t[5].set("src", e.item.crestB);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[6].set("show", !(e.item.kind !== "match" || e.item.crestB && e.okB));
+			},
+			function(e, t, n, r, i, a, o) {
+				t[6].set("content", e.item.iniB);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[7].set("show", !!e.item.mid);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[7].set("x", 224 - e.midW / 2);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[7].set("w", e.midW);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[8].set("content", e.item.mid);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[8].set("maxwidth", e.midW);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[9].set("show", !!(e.item.crest && e.okA));
+			},
+			function(e, t, n, r, i, a, o) {
+				t[9].set("src", e.item.crest);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[10].set("show", !(e.item.kind !== "team" || e.item.crest && e.okA));
+			},
+			function(e, t, n, r, i, a, o) {
+				t[10].set("content", e.item.iniA);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[11].set("show", !!e.item.plus);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[11].set("src", e.item.plus);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[12].set("show", !!e.item.live);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[12].set("w", e.liveW);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[13].set("alpha", { transition: {
+					value: e.beat ? 1 : .3,
+					duration: 600
+				} });
+			},
+			function(e, t, n, r, i, a, o) {
+				t[14].set("content", e.item.live);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[15].set("show", !!e.focused);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[16].set("show", !!e.item.star);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[16].set("src", e.item.star);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[17].set("content", e.item.name);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[17].set("x", e.item.star ? 38 : 0);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[17].set("maxwidth", e.item.star ? 410 : 448);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[17].set("color", e.focused ? "0xffffffff" : "0xffffffd8");
+			},
+			function(e, t, n, r, i, a, o) {
+				t[18].set("content", e.item.when);
+			}
+		],
+		context: {},
+		usesHoverState: !1
+	},
+	props: [
+		"item",
+		"left",
+		"focused"
+	],
+	state() {
+		return {
+			okA: !0,
+			okB: !0,
+			beat: !0
+		};
+	},
+	computed: {
+		midW() {
+			return this.item && this.item.mid, 36 + String(this.item.mid || "").length * 17;
+		},
+		liveW() {
+			return this.item && this.item.live, 46 + String(this.item.live || "").length * 12;
+		}
+	},
+	hooks: { ready() {
+		this.item.live && this.$setInterval(() => {
+			window.LumioFast && window.LumioFast.asleep || (this.beat = !this.beat);
+		}, 700);
+	} },
+	methods: {
+		noA() {
+			this.okA = !1;
+		},
+		noB() {
+			this.okB = !1;
+		}
+	}
+}), Of = 476, kf = Iu.Component("SoccerRow", {
+	components: { Match: Df },
+	code: {
+		render: function(e, t, n, r, i, a, o) {
+			let s = [], c = /* @__PURE__ */ "parent.rotation.rich.w.h.x.y.z.zIndex.color.src.texture.image.map.frame.fit.rtt.mount.pivot.scale.show.alpha.rounded.border.shadow.shader.clipping.clipradius.overflow.font.size.maxwidth.maxheight.maxlines.textoverflow.letterspacing.lineheight.contain.align.content.placement.inspector-data.interactive".split("."), l = [], u = [], d = [], f = [], p = {}, m = [], h, g, _, v = !1, y = 0, b = [];
+			l[0] = {}, l[0].___wrapper = !0, s[0] = this.element({ parent: e || "root" }, v === !0 ? _ : t), l[0].y = t.top, s[0].populate(l[0]), v === !0 && --y, e = s[0], l[1] = {}, s[1] = this.element({ parent: e || "root" }, v === !0 ? _ : t), l[1].content = t.title, l[1].size = 34, l[1].x = 96, l[1].y = 0, l[1].font = "lumio", l[1].color = "0xffffffff", l[1].__textnode = !0, s[1].populate(l[1]), v === !0 && --y, e = s[0], l[2] = {}, s[2] = this.element({ parent: e || "root" }, v === !0 ? _ : t), l[2].y = 58, l[2].x = { transition: {
+				value: t.offset,
+				duration: 260,
+				easing: "cubic-bezier(.2,.8,.2,1)"
+			} }, s[2].populate(l[2]), v === !0 && --y, e = s[2], f[3] = [], p[3] = [];
+			let x, S;
+			u[3] = (o = [], s, u) => {
+				let f = a(o), C = /* @__PURE__ */ new Set(), w = f.length, T = {};
+				for (x = T.from || 0, S = ("to" in T) ? T.to : f.length; w--;) {
+					let e = f[w];
+					w < S && w >= x && C.add("" + e.k);
+				}
+				let E = u.length;
+				for (; E--;) if (C.has(u[E]) === !1) {
+					let e = u[E];
+					s[3][e] && s[3][e].destroy(), s[3][e] = null, delete s[3][e], s[4][e] && s[4][e].$componentId !== void 0 && s[4][e] && s[4][e].destroy(), s[4][e] = null, delete s[4][e];
+				}
+				u.length = 0;
+				let D = f.length;
+				t !== null && t[Symbol.for("removeEffects")](p[3]);
+				let O = new Set(p[3]);
+				if (O.size > 0) {
+					let e = t?.[Symbol.for("effects")] || [], n = 0;
+					for (let t = 0; t < e.length; t++) O.has(e[t]) || (e[n++] = e[t]);
+					e.length = n;
+				}
+				p[3].length = 0;
+				for (let o = 0; o < D; o++) {
+					if (o < x || o >= S) continue;
+					let C = Object.create(t);
+					if (e = s[2], C.item = f[o], C.index = o, C.key = "" + C.item.k, u.push(C.key), b[3] = n.components && n.components.Match || r.Match, b[3].prepare !== void 0 && b[3].prepare(), s[3] === void 0 && (s[3] = {}), l[3] = {}, s[3][C.key] === void 0 && (s[3][C.key] = this.element({ parent: e || "root" }, v === !0 ? _ : t)), l[3].holder = !0, l[3].interactive = b[3].needsInteractive, l[3].item = C.item, l[3].left = C.index * 476, l[3].focused = C.active && C.index === C.col, m[3] = [], b[3] !== void 0 && b[3][Symbol.for("config")].props !== void 0) {
+						let e = b[3][Symbol.for("config")].props;
+						Array.isArray(e) === !1 && (e = Object.keys(b[3][Symbol.for("config")].props));
+						for (let t = 0; t < e.length; t++) {
+							let n = e[t];
+							c.indexOf(n) === -1 && (delete l[3][n], m[3].push(n));
+						}
+					}
+					if (s[3][C.key].nodeId === void 0 && (s[3][C.key].populate(l[3]), v === !0 && --y), s[4] === void 0 && (s[4] = {}), e = s[3][C.key], d[4] = {}, s[4][C.key] === void 0) {
+						if (g = C.item, Array.isArray(g) === !0 && (g = a(g).slice(0)), d[4].item = g, g = C.index * 476, Array.isArray(g) === !0 && (g = a(g).slice(0)), d[4].left = g, g = C.active && C.index === C.col, Array.isArray(g) === !0 && (g = a(g).slice(0)), d[4].focused = g, h = d[4].is || "Match", r[4], typeof h == "string") {
+							if (r[4] = n.components && n.components[h] || r[h], !r[4]) throw Error("Component \"Match\" not found");
+						} else typeof h == "function" && h[Symbol.for("isComponent")] === !0 && (r[4] = h);
+						s[4][C.key] = r[4].call(null, { props: d[4] }, s[3][C.key], t), s[4][C.key][Symbol.for("slots")][0] ? (e = s[4][C.key][Symbol.for("slots")][0], _ = s[4][C.key], v = !0) : e = s[4][C.key][Symbol.for("children")][0];
+					}
+					let w = () => {
+						(m === void 0 || m[3] === void 0 || m[3].indexOf("left") === -1) && s[3][C.key].set("left", C.index * 476);
+					};
+					i(w, null), p[3].push(w), t[Symbol.for("effects")].push(w), s[4][C.key][Symbol.for("props")].left = C.index * 476;
+				}
+				return p;
+			};
+			let C = () => {
+				u[3](t.items, s, f[3]);
+			};
+			t[Symbol.for("effects")].push(C), i(C, ["items"]);
+			let w = () => {
+				t.item;
+				for (let e = 0; e < t.items.length; e++) {
+					if (e < x || e >= S) continue;
+					let n = {};
+					n.index = e, n.item = t.items[e], n.key = n.item.k, (m === void 0 || m[3] === void 0 || m[3].indexOf("item") === -1) && s[3][n.key].set("item", n.item);
+				}
+			};
+			t[Symbol.for("effects")].push(w), i(w);
+			let T = () => {
+				t.col, t.active;
+				for (let e = 0; e < t.items.length; e++) {
+					if (e < x || e >= S) continue;
+					let n = {};
+					n.index = e, n.item = t.items[e], n.key = n.item.k, (m === void 0 || m[3] === void 0 || m[3].indexOf("focused") === -1) && s[3][n.key].set("focused", t.active && n.index === t.col);
+				}
+			};
+			t[Symbol.for("effects")].push(T), i(T);
+			let E = () => {
+				t.item;
+				for (let e = 0; e < t.items.length; e++) {
+					if (e < x || e >= S) continue;
+					let n = {};
+					n.index = e, n.item = t.items[e], n.key = n.item.k, s[4][n.key][Symbol.for("props")].item = n.item;
+				}
+			};
+			t[Symbol.for("effects")].push(E), i(E);
+			let D = () => {
+				t.col, t.active;
+				for (let e = 0; e < t.items.length; e++) {
+					if (e < x || e >= S) continue;
+					let n = {};
+					n.index = e, n.item = t.items[e], n.key = n.item.k, s[4][n.key][Symbol.for("props")].focused = t.active && n.index === t.col;
+				}
+			};
+			return t[Symbol.for("effects")].push(D), i(D), {
+				elms: s,
+				cleanup: () => {
+					g = null, _ = null, e = null, f[3].length = 0, b[3] = null, d[4] = null, r[4] = null, C = null, u[3]([], s, f[3]), u[3] = null, w = null, T = null, E = null, D = null, t = null, b.length = 0, s.length = 0, r.length = 0, l.length = 0, u.length = 0, d.length = 0, m.length = 0;
+				},
+				skips: m
+			};
+		},
+		effects: [
+			function(e, t, n, r, i, a, o) {
+				t[0].set("y", e.top);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[1].set("content", e.title);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[2].set("x", { transition: {
+					value: e.offset,
+					duration: 260,
+					easing: "cubic-bezier(.2,.8,.2,1)"
+				} });
+			}
+		],
+		context: {},
+		usesHoverState: !1
+	},
+	props: [
+		"title",
+		"items",
+		"top",
+		"active",
+		"col"
+	],
+	computed: { offset() {
+		return this.col, this.items && this.items.length, 96 - Math.max(0, Math.min(this.col, this.items.length - 1)) * Of;
+	} }
+}), Af = 350, jf = 420, Mf = 130, Nf = (e, t) => (/^#[0-9a-f]{6}$/i.test(e) ? e : "#0b0b10") + t, Pf = 0, Ff = 0, If = Iu.Component("Soccer", {
+	components: { SoccerRow: kf },
+	code: {
+		render: function(e, t, n, r, i, a, o) {
+			let s = [], c = /* @__PURE__ */ "parent.rotation.rich.w.h.x.y.z.zIndex.color.src.texture.image.map.frame.fit.rtt.mount.pivot.scale.show.alpha.rounded.border.shadow.shader.clipping.clipradius.overflow.font.size.maxwidth.maxheight.maxlines.textoverflow.letterspacing.lineheight.contain.align.content.placement.inspector-data.interactive".split("."), l = [], u = [], d = [], f = [], p = {}, m = [], h, g, _, v = !1, y = 0, b = [];
+			l[0] = {}, l[0].___wrapper = !0, s[0] = this.element({ parent: e || "root" }, v === !0 ? _ : t), l[0].w = 1920, l[0].h = 1080, l[0].color = t.bg, s[0].populate(l[0]), v === !0 && --y, e = s[0], l[1] = {}, s[1] = this.element({ parent: e || "root" }, v === !0 ? _ : t), l[1].w = 1920, l[1].h = 700, l[1].color = {
+				top: t.glowTop,
+				bottom: t.glowBottom
+			}, s[1].populate(l[1]), v === !0 && --y, e = s[0], l[2] = {}, s[2] = this.element({ parent: e || "root" }, v === !0 ? _ : t), l[2].y = { transition: {
+				value: t.offset,
+				duration: 320,
+				easing: "cubic-bezier(.2,.8,.2,1)"
+			} }, s[2].populate(l[2]), v === !0 && --y, e = s[2], l[3] = {}, s[3] = this.element({ parent: e || "root" }, v === !0 ? _ : t), l[3].x = 96, l[3].y = 166, l[3].w = 58, l[3].h = 58, l[3].src = t.icBall, s[3].populate(l[3]), v === !0 && --y, e = s[2], l[4] = {}, s[4] = this.element({ parent: e || "root" }, v === !0 ? _ : t), l[4].content = t.tTitle, l[4].x = 170, l[4].y = 164, l[4].size = 54, l[4].font = "lumio", l[4].color = "0xffffffff", l[4]["@loaded"] = t.titleLoaded && t.titleLoaded.bind(t), l[4].__textnode = !0, s[4].populate(l[4]), v === !0 && --y, e = s[2], l[5] = {}, s[5] = this.element({ parent: e || "root" }, v === !0 ? _ : t), l[5].show = t.liveN > 0, l[5].x = 190 + t.titleW, l[5].y = 178, l[5].w = t.liveW, l[5].h = 40, l[5].rounded = 20, l[5].color = "0xe11d48ff", s[5].populate(l[5]), v === !0 && --y, e = s[5], l[6] = {}, s[6] = this.element({ parent: e || "root" }, v === !0 ? _ : t), l[6].x = 16, l[6].y = 15, l[6].w = 10, l[6].h = 10, l[6].rounded = 5, l[6].color = "0xffffffff", s[6].populate(l[6]), v === !0 && --y, e = s[5], l[7] = {}, s[7] = this.element({ parent: e || "root" }, v === !0 ? _ : t), l[7].content = t.liveTxt, l[7].x = 36, l[7].y = 7, l[7].size = 23, l[7].font = "lumio", l[7].color = "0xffffffff", l[7].__textnode = !0, s[7].populate(l[7]), v === !0 && --y, e = s[2], l[8] = {}, s[8] = this.element({ parent: e || "root" }, v === !0 ? _ : t), l[8].y = 256, l[8].w = 1920, l[8].h = 60, l[8].clipping = !0, s[8].populate(l[8]), v === !0 && --y, e = s[8], l[9] = {}, s[9] = this.element({ parent: e || "root" }, v === !0 ? _ : t), l[9].x = { transition: {
+				value: t.chipsX,
+				duration: 220
+			} }, s[9].populate(l[9]), v === !0 && --y, e = s[9], f[10] = [], p[10] = [];
+			let x, S;
+			u[10] = (n = [], r, o) => {
+				let s = a(n), c = /* @__PURE__ */ new Set(), u = s.length, d = {};
+				for (x = d.from || 0, S = ("to" in d) ? d.to : s.length; u--;) {
+					let e = s[u];
+					u < S && u >= x && c.add("" + e.key);
+				}
+				let f = o.length;
+				for (; f--;) if (c.has(o[f]) === !1) {
+					let e = o[f];
+					r[10][e] && r[10][e].destroy(), r[10][e] = null, delete r[10][e], r[11][e] && r[11][e].$componentId !== void 0 && r[11][e] && r[11][e].destroy(), r[11][e] = null, delete r[11][e];
+				}
+				o.length = 0;
+				let m = s.length;
+				t !== null && t[Symbol.for("removeEffects")](p[10]);
+				let h = new Set(p[10]);
+				if (h.size > 0) {
+					let e = t?.[Symbol.for("effects")] || [], n = 0;
+					for (let t = 0; t < e.length; t++) h.has(e[t]) || (e[n++] = e[t]);
+					e.length = n;
+				}
+				p[10].length = 0;
+				for (let n = 0; n < m; n++) {
+					if (n < x || n >= S) continue;
+					let a = Object.create(t);
+					e = r[9], a.c = s[n], a.i = n, a.key = "" + a.c.key, o.push(a.key), e = r[9], r[10] === void 0 && (r[10] = {}), l[10] = {}, r[10][a.key] === void 0 && (r[10][a.key] = this.element({ parent: e || "root" }, v === !0 ? _ : t)), l[10].x = a.c.x, l[10].w = a.c.w, l[10].h = 52, l[10].rounded = 26, l[10].color = a.c.focused ? "0xffffffff" : a.c.on ? a.accent : "0xffffff1f", r[10][a.key].nodeId === void 0 && (r[10][a.key].populate(l[10]), v === !0 && --y), e = r[10][a.key], r[11] === void 0 && (r[11] = {}), l[11] = {}, r[11][a.key] === void 0 && (r[11][a.key] = this.element({ parent: e || "root" }, v === !0 ? _ : t)), l[11].content = a.c.label, l[11].x = 20, l[11].y = 12, l[11].size = 23, l[11].maxwidth = a.c.w - 40, l[11].maxlines = 1, l[11].font = "lumio", l[11].color = a.c.focused ? "0x000000ff" : "0xffffffff", l[11].__textnode = !0, r[11][a.key].nodeId === void 0 && (r[11][a.key].populate(l[11]), v === !0 && --y);
+					let c = () => {
+						r[10][a.key].set("x", a.c.x);
+					};
+					i(c, null), p[10].push(c), t[Symbol.for("effects")].push(c);
+					let u = () => {
+						r[10][a.key].set("w", a.c.w);
+					};
+					i(u, null), p[10].push(u), t[Symbol.for("effects")].push(u);
+					let d = () => {
+						r[11][a.key].set("content", a.c.label);
+					};
+					i(d, null), p[10].push(d), t[Symbol.for("effects")].push(d);
+					let f = () => {
+						r[11][a.key].set("maxwidth", a.c.w - 40);
+					};
+					i(f, null), p[10].push(f), t[Symbol.for("effects")].push(f);
+					let m = () => {
+						r[11][a.key].set("color", a.c.focused ? "0x000000ff" : "0xffffffff");
+					};
+					i(m, null), p[10].push(m), t[Symbol.for("effects")].push(m);
+				}
+				return p;
+			};
+			let C = () => {
+				u[10](t.chips, s, f[10]);
+			};
+			t[Symbol.for("effects")].push(C), i(C, ["chips"]);
+			let w = () => {
+				t.accent;
+				for (let e = 0; e < t.chips.length; e++) {
+					if (e < x || e >= S) continue;
+					let n = {};
+					n.i = e, n.c = t.chips[e], n.key = n.c.key, s[10][n.key].set("color", n.c.focused ? "0xffffffff" : n.c.on ? t.accent : "0xffffff1f");
+				}
+			};
+			t[Symbol.for("effects")].push(w), i(w), e = s[2], f[12] = [], p[12] = [];
+			let T, E;
+			u[12] = (o = [], s, u) => {
+				let f = a(o), x = /* @__PURE__ */ new Set(), S = f.length, C = {};
+				for (T = C.from || 0, E = ("to" in C) ? C.to : f.length; S--;) {
+					let e = f[S];
+					S < E && S >= T && x.add("" + e.key);
+				}
+				let w = u.length;
+				for (; w--;) if (x.has(u[w]) === !1) {
+					let e = u[w];
+					s[12][e] && s[12][e].destroy(), s[12][e] = null, delete s[12][e], s[13][e] && s[13][e].$componentId !== void 0 && s[13][e] && s[13][e].destroy(), s[13][e] = null, delete s[13][e];
+				}
+				u.length = 0;
+				let D = f.length;
+				t !== null && t[Symbol.for("removeEffects")](p[12]);
+				let O = new Set(p[12]);
+				if (O.size > 0) {
+					let e = t?.[Symbol.for("effects")] || [], n = 0;
+					for (let t = 0; t < e.length; t++) O.has(e[t]) || (e[n++] = e[t]);
+					e.length = n;
+				}
+				p[12].length = 0;
+				for (let o = 0; o < D; o++) {
+					if (o < T || o >= E) continue;
+					let x = Object.create(t);
+					if (e = s[2], x.row = f[o], x.index = o, x.key = "" + x.row.key, u.push(x.key), b[12] = n.components && n.components.SoccerRow || r.SoccerRow, b[12].prepare !== void 0 && b[12].prepare(), s[12] === void 0 && (s[12] = {}), l[12] = {}, s[12][x.key] === void 0 && (s[12][x.key] = this.element({ parent: e || "root" }, v === !0 ? _ : t)), l[12].holder = !0, l[12].interactive = b[12].needsInteractive, l[12].title = x.row.title, l[12].items = x.row.items, l[12].top = x.row.top, l[12].active = x.zone === "rows" && x.row.i === x.r, l[12].col = x.cols[x.row.i] || 0, m[12] = [], b[12] !== void 0 && b[12][Symbol.for("config")].props !== void 0) {
+						let e = b[12][Symbol.for("config")].props;
+						Array.isArray(e) === !1 && (e = Object.keys(b[12][Symbol.for("config")].props));
+						for (let t = 0; t < e.length; t++) {
+							let n = e[t];
+							c.indexOf(n) === -1 && (delete l[12][n], m[12].push(n));
+						}
+					}
+					if (s[12][x.key].nodeId === void 0 && (s[12][x.key].populate(l[12]), v === !0 && --y), s[13] === void 0 && (s[13] = {}), e = s[12][x.key], d[13] = {}, s[13][x.key] === void 0) {
+						if (g = x.row.title, Array.isArray(g) === !0 && (g = a(g).slice(0)), d[13].title = g, g = x.row.items, Array.isArray(g) === !0 && (g = a(g).slice(0)), d[13].items = g, g = x.row.top, Array.isArray(g) === !0 && (g = a(g).slice(0)), d[13].top = g, g = x.zone === "rows" && x.row.i === x.r, Array.isArray(g) === !0 && (g = a(g).slice(0)), d[13].active = g, g = x.cols[x.row.i] || 0, Array.isArray(g) === !0 && (g = a(g).slice(0)), d[13].col = g, h = d[13].is || "SoccerRow", r[13], typeof h == "string") {
+							if (r[13] = n.components && n.components[h] || r[h], !r[13]) throw Error("Component \"SoccerRow\" not found");
+						} else typeof h == "function" && h[Symbol.for("isComponent")] === !0 && (r[13] = h);
+						s[13][x.key] = r[13].call(null, { props: d[13] }, s[12][x.key], t), s[13][x.key][Symbol.for("slots")][0] ? (e = s[13][x.key][Symbol.for("slots")][0], _ = s[13][x.key], v = !0) : e = s[13][x.key][Symbol.for("children")][0];
+					}
+					let S = () => {
+						(m === void 0 || m[12] === void 0 || m[12].indexOf("title") === -1) && s[12][x.key].set("title", x.row.title);
+					};
+					i(S, null), p[12].push(S), t[Symbol.for("effects")].push(S);
+					let C = () => {
+						(m === void 0 || m[12] === void 0 || m[12].indexOf("items") === -1) && s[12][x.key].set("items", x.row.items);
+					};
+					i(C, null), p[12].push(C), t[Symbol.for("effects")].push(C);
+					let w = () => {
+						(m === void 0 || m[12] === void 0 || m[12].indexOf("top") === -1) && s[12][x.key].set("top", x.row.top);
+					};
+					i(w, null), p[12].push(w), t[Symbol.for("effects")].push(w), s[13][x.key][Symbol.for("props")].title = x.row.title, s[13][x.key][Symbol.for("props")].items = x.row.items, s[13][x.key][Symbol.for("props")].top = x.row.top;
+				}
+				return p;
+			};
+			let D = () => {
+				u[12](t.rows, s, f[12]);
+			};
+			t[Symbol.for("effects")].push(D), i(D, ["rows"]);
+			let O = () => {
+				t.r, t.zone;
+				for (let e = 0; e < t.rows.length; e++) {
+					if (e < T || e >= E) continue;
+					let n = {};
+					n.index = e, n.row = t.rows[e], n.key = n.row.key, (m === void 0 || m[12] === void 0 || m[12].indexOf("active") === -1) && s[12][n.key].set("active", t.zone === "rows" && n.row.i === t.r);
+				}
+			};
+			t[Symbol.for("effects")].push(O), i(O);
+			let k = () => {
+				t.cols;
+				for (let e = 0; e < t.rows.length; e++) {
+					if (e < T || e >= E) continue;
+					let n = {};
+					n.index = e, n.row = t.rows[e], n.key = n.row.key, (m === void 0 || m[12] === void 0 || m[12].indexOf("col") === -1) && s[12][n.key].set("col", t.cols[n.row.i] || 0);
+				}
+			};
+			t[Symbol.for("effects")].push(k), i(k);
+			let A = () => {
+				t.r, t.zone;
+				for (let e = 0; e < t.rows.length; e++) {
+					if (e < T || e >= E) continue;
+					let n = {};
+					n.index = e, n.row = t.rows[e], n.key = n.row.key, s[13][n.key][Symbol.for("props")].active = t.zone === "rows" && n.row.i === t.r;
+				}
+			};
+			t[Symbol.for("effects")].push(A), i(A);
+			let j = () => {
+				t.cols;
+				for (let e = 0; e < t.rows.length; e++) {
+					if (e < T || e >= E) continue;
+					let n = {};
+					n.index = e, n.row = t.rows[e], n.key = n.row.key, s[13][n.key][Symbol.for("props")].col = t.cols[n.row.i] || 0;
+				}
+			};
+			t[Symbol.for("effects")].push(j), i(j), e = s[2], l[14] = {}, s[14] = this.element({ parent: e || "root" }, v === !0 ? _ : t), l[14].show = t.loading, l[14].y = t.chips.length ? t.ROWS_AT : t.ROWS_AT - 80, s[14].populate(l[14]), v === !0 && --y, e = s[14], f[15] = [], p[15] = [];
+			let M, N;
+			u[15] = (n = [], r, o) => {
+				let s = a(n), c = /* @__PURE__ */ new Set(), u = s.length, d = {};
+				for (M = d.from || 0, N = ("to" in d) ? d.to : s.length; u--;) {
+					let e = s[u];
+					u < N && u >= M && c.add("" + e);
+				}
+				let f = o.length;
+				for (; f--;) if (c.has(o[f]) === !1) {
+					let e = o[f];
+					r[15][e] && r[15][e].destroy(), r[15][e] = null, delete r[15][e];
+				}
+				o.length = 0;
+				let m = s.length;
+				t !== null && t[Symbol.for("removeEffects")](p[15]);
+				let h = new Set(p[15]);
+				if (h.size > 0) {
+					let e = t?.[Symbol.for("effects")] || [], n = 0;
+					for (let t = 0; t < e.length; t++) h.has(e[t]) || (e[n++] = e[t]);
+					e.length = n;
+				}
+				p[15].length = 0;
+				for (let n = 0; n < m; n++) {
+					if (n < M || n >= N) continue;
+					let a = Object.create(t);
+					e = r[14], a.s = s[n], a.i = n, a.key = "" + a.s, o.push(a.key), e = r[14], r[15] === void 0 && (r[15] = {}), l[15] = {}, r[15][a.key] === void 0 && (r[15][a.key] = this.element({ parent: e || "root" }, v === !0 ? _ : t)), l[15].x = 96 + a.i * 476, l[15].y = 58, l[15].w = 448, l[15].h = 252, l[15].rounded = 18, l[15].color = "0xffffff12", r[15][a.key].nodeId === void 0 && (r[15][a.key].populate(l[15]), v === !0 && --y);
+					let c = () => {
+						r[15][a.key].set("x", 96 + a.i * 476);
+					};
+					i(c, null), p[15].push(c), t[Symbol.for("effects")].push(c);
+				}
+				return p;
+			};
+			let P = () => {
+				u[15](t.skel, s, f[15]);
+			};
+			return t[Symbol.for("effects")].push(P), i(P, ["skel"]), e = s[2], l[16] = {}, s[16] = this.element({ parent: e || "root" }, v === !0 ? _ : t), l[16].show = !!t.note, l[16].content = t.note, l[16].x = 96, l[16].y = t.chips.length ? t.ROWS_AT : t.ROWS_AT - 80, l[16].size = 30, l[16].maxwidth = 1500, l[16].font = "lumio", l[16].color = "0xb4b4c4ff", l[16].__textnode = !0, s[16].populate(l[16]), v === !0 && --y, {
+				elms: s,
+				cleanup: () => {
+					g = null, _ = null, e = null, f[10].length = 0, C = null, u[10]([], s, f[10]), u[10] = null, w = null, f[12].length = 0, b[12] = null, d[13] = null, r[13] = null, D = null, u[12]([], s, f[12]), u[12] = null, O = null, k = null, A = null, j = null, f[15].length = 0, P = null, u[15]([], s, f[15]), u[15] = null, t = null, b.length = 0, s.length = 0, r.length = 0, l.length = 0, u.length = 0, d.length = 0, m.length = 0;
+				},
+				skips: m
+			};
+		},
+		effects: [
+			function(e, t, n, r, i, a, o) {
+				t[0].set("color", e.bg);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[1].set("color", {
+					top: e.glowTop,
+					bottom: e.glowBottom
+				});
+			},
+			function(e, t, n, r, i, a, o) {
+				t[2].set("y", { transition: {
+					value: e.offset,
+					duration: 320,
+					easing: "cubic-bezier(.2,.8,.2,1)"
+				} });
+			},
+			function(e, t, n, r, i, a, o) {
+				t[3].set("src", e.icBall);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[4].set("content", e.tTitle);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[5].set("show", e.liveN > 0);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[5].set("x", 190 + e.titleW);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[5].set("w", e.liveW);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[7].set("content", e.liveTxt);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[9].set("x", { transition: {
+					value: e.chipsX,
+					duration: 220
+				} });
+			},
+			function(e, t, n, r, i, a, o) {
+				t[14].set("show", e.loading);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[14].set("y", e.chips.length ? e.ROWS_AT : e.ROWS_AT - 80);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[16].set("show", !!e.note);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[16].set("content", e.note);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[16].set("y", e.chips.length ? e.ROWS_AT : e.ROWS_AT - 80);
 			}
 		],
 		context: {},
 		usesHoverState: !1
 	},
 	state() {
-		return { page: "home" };
+		let { bg: e, accent: t } = Vu();
+		return {
+			bg: e,
+			accent: t,
+			glowTop: Nf(t, "26"),
+			glowBottom: Nf(e, "00"),
+			icBall: "",
+			tTitle: X("Soccer"),
+			titleW: 200,
+			liveN: 0,
+			zone: "rows",
+			ci: 0,
+			league: "",
+			chips: [],
+			chipsX: 0,
+			list: [],
+			rows: [],
+			r: 0,
+			cols: [],
+			ver: 0,
+			loading: !0,
+			note: "",
+			skel: [
+				0,
+				1,
+				2,
+				3
+			],
+			ROWS_AT: Af
+		};
+	},
+	computed: {
+		liveTxt() {
+			return this.liveN, String(this.liveN);
+		},
+		liveW() {
+			return this.liveN, 56 + String(this.liveN).length * 14;
+		},
+		offset() {
+			return this.zone, this.r, this.rows, this.zone !== "rows" || this.r === 0 || !this.rows[this.r] ? 0 : Mf - this.rows[this.r].top;
+		}
+	},
+	hooks: { ready() {
+		Z("soccer", 58, this.accent).then((e) => {
+			this.icBall = e;
+		}), this.$setInterval(() => {
+			let e = window.LumioFast;
+			e && e.active && e.page === "soccer" && !e.asleep && !document.hidden && Date.now() - Ff >= (this.liveN ? 3e4 : 12e4) && this.load();
+		}, 15e3);
+	} },
+	methods: {
+		titleLoaded(e) {
+			e && e.w && (this.titleW = e.w);
+		},
+		arrive(e) {
+			this.tTitle = X("Soccer"), this.zone = e ? "menu" : this.top(), this.drawChips(), this.nav(), this.$focus(), this.load();
+		},
+		top() {
+			return this.chips.length ? "chips" : "rows";
+		},
+		async load() {
+			let e = ++Pf;
+			Ff = Date.now(), this.list.length || (this.loading = !0, this.note = "");
+			let t = await jd();
+			if (e !== Pf) return;
+			this.list = t, this.liveN = t.filter((e) => e.live).length;
+			let n = Md(t);
+			this.league && !n.some((e) => e.key === this.league) && (this.league = ""), this.chips = n.map((e) => ({
+				k: e.key,
+				label: e.label
+			})), this.zone === "chips" && !this.chips.length && (this.zone = "rows"), this.ci = Math.max(0, this.chips.findIndex((e) => e.k === this.league)), this.drawChips(), await this.build();
+		},
+		async build() {
+			let e = ++Pf, t = this.rows[this.r], n = t && t.items[this.cols[this.r] || 0], r = await Nd(this.list, this.league).catch(() => []);
+			if (e !== Pf) return;
+			this.ver++;
+			let i = this.chips.length ? Af : 270, a = r.map((e, t) => {
+				let n = Object.assign(e, {
+					i: t,
+					key: e.k + "|" + this.ver,
+					top: i
+				});
+				return i += jf, n;
+			}), o = t ? a.findIndex((e) => e.k === t.k) : 0;
+			o < 0 && (o = Math.min(this.r, a.length - 1));
+			let s = a.map((e, t) => Math.max(0, Math.min(this.cols[t] || 0, e.items.length - 1)));
+			if (o >= 0 && n) {
+				let e = a[o].items.findIndex((e) => e.k === n.k);
+				e >= 0 && (s[o] = e);
+			}
+			this.rows = a, this.r = Math.max(0, o), this.cols = s, this.loading = !1, this.note = this.list.length ? a.length <= 1 && !a.some((e) => e.k !== "My teams") ? X("Nothing here for this competition.") : "" : X("Couldn't load the matches — check your internet connection."), this.nav();
+		},
+		drawChips() {
+			let e = 96;
+			this.chips = this.chips.map((t, n) => {
+				let r = 44 + Math.min(320, Math.round(t.label.length * 13)), i = this.zone === "chips" && n === this.ci, a = t.k === this.league, o = {
+					k: t.k,
+					key: [
+						t.k,
+						i,
+						a
+					].join("|"),
+					label: t.label,
+					x: e,
+					w: r,
+					focused: i,
+					on: a
+				};
+				return e += r + 12, o;
+			});
+			let t = this.chips[this.ci];
+			this.chipsX = t ? Math.min(0, 700 - t.x) : 0;
+		},
+		nav() {
+			let e = window.LumioFast;
+			e && e.page === "soccer" && !e.menu && e.nav(this.zone !== "rows" || this.r === 0);
+		},
+		toMenu() {
+			this.zone = "menu", this.drawChips(), window.LumioFast.toMenu("soccer");
+		},
+		fromMenu() {
+			this.zone = this.top(), this.drawChips(), this.nav();
+		},
+		item() {
+			let e = this.rows[this.r];
+			return e && e.items[this.cols[this.r] || 0];
+		},
+		redraw() {
+			this.build();
+		},
+		open(e) {
+			if (!e) return;
+			let t = () => this.redraw();
+			if (e.kind === "add") return Y.followSheet(t);
+			if (e.kind === "team") return Y.teamSheet(e.tm, this.list, t);
+			if (e.m.live || e.m.upcoming) return Y.watchMatch(e.m);
+			Y.matchSheet(e.m, t);
+		},
+		hold() {
+			let e = this.zone === "rows" && this.item();
+			if (!e) return;
+			let t = () => this.redraw();
+			e.kind === "match" ? Y.matchSheet(e.m, t) : e.kind === "team" ? Y.teamSheet(e.tm, this.list, t) : Y.followSheet(t);
+		},
+		choose() {
+			let e = this.chips[this.ci];
+			e && (this.league = e.k, this.r = 0, this.cols = [], this.drawChips(), this.build());
+		},
+		moveCol(e) {
+			let t = this.rows[this.r];
+			if (!t) return;
+			let n = Math.max(0, Math.min(t.items.length - 1, (this.cols[this.r] || 0) + e)), r = this.cols.slice();
+			r[this.r] = n, this.cols = r;
+		}
+	},
+	input: {
+		up() {
+			this.zone === "rows" && this.r > 0 ? (this.r--, this.nav()) : this.zone === "rows" && this.chips.length ? (this.zone = "chips", this.drawChips(), this.nav()) : this.zone !== "menu" && this.toMenu();
+		},
+		down() {
+			this.zone === "chips" ? this.rows.length && (this.zone = "rows", this.r = 0, this.drawChips(), this.nav()) : this.zone === "rows" && this.r < this.rows.length - 1 && (this.r++, this.nav());
+		},
+		left() {
+			this.zone === "chips" ? this.ci > 0 && (this.ci--, this.drawChips()) : this.zone === "rows" && this.moveCol(-1);
+		},
+		right() {
+			this.zone === "chips" ? this.ci < this.chips.length - 1 && (this.ci++, this.drawChips()) : this.zone === "rows" && this.moveCol(1);
+		},
+		enter() {
+			if (this.zone === "chips") return this.choose();
+			this.zone === "rows" && this.open(this.item());
+		},
+		play() {
+			let e = this.zone === "rows" && this.item();
+			e && e.kind === "match" && (e.m.live || e.m.upcoming) && Y.watchMatch(e.m);
+		},
+		back() {
+			this.zone === "rows" && (this.r > 0 || this.chips.length) ? (this.chips.length ? (this.zone = "chips", this.drawChips()) : this.r = 0, this.nav()) : this.toMenu();
+		}
+	}
+}), Lf = Iu.Component("SetRow", {
+	code: {
+		render: function(e, t, n, r, i, a, o) {
+			let s = [], c = [], l = [], u = [], d = [], f = {}, p = [], m = [];
+			c[0] = {}, c[0].___wrapper = !0, s[0] = this.element({ parent: e || "root" }, t), c[0].x = 96, c[0].y = t.it.y, s[0].populate(c[0]), e = s[0], c[1] = {}, s[1] = this.element({ parent: e || "root" }, t), c[1].show = !!(t.it.focused && t.it.kind !== "profile" && t.it.kind !== "chips"), c[1].x = 10, c[1].y = 2, c[1].w = 1708, c[1].h = t.it.h - 4, c[1].rounded = 16, c[1].color = "0xffffff1c", c[1].border = "{w: 3, color: '0xffffffff'}", s[1].populate(c[1]), e = s[0], c[2] = {}, s[2] = this.element({ parent: e || "root" }, t), c[2].show = !!(t.it.focused && t.it.kind === "chips"), c[2].x = 10, c[2].y = 2, c[2].w = 1708, c[2].h = t.it.h - 4, c[2].rounded = 16, c[2].color = "0xffffff10", s[2].populate(c[2]), e = s[0], c[3] = {}, s[3] = this.element({ parent: e || "root" }, t), c[3].show = t.it.kind === "title", c[3].content = t.it.text, c[3].x = t.it.back ? 64 : 0, c[3].y = 14, c[3].size = 50, c[3].font = "lumio", c[3].color = "0xffffffff", c[3].__textnode = !0, s[3].populate(c[3]), e = s[0], c[4] = {}, s[4] = this.element({ parent: e || "root" }, t), c[4].show = !!(t.it.kind === "title" && t.it.back), c[4].x = 0, c[4].y = 24, c[4].w = 44, c[4].h = 44, c[4].src = t.it.back, s[4].populate(c[4]), e = s[0], c[5] = {}, s[5] = this.element({ parent: e || "root" }, t), c[5].show = t.it.kind === "label", c[5].content = t.it.text, c[5].x = 14, c[5].y = 28, c[5].size = 22, c[5].font = "lumio", c[5].color = "0x9a9aaaff", c[5].letterSpacing = 2, c[5].__textnode = !0, s[5].populate(c[5]), e = s[0], c[6] = {}, s[6] = this.element({ parent: e || "root" }, t), c[6].show = !(t.it.kind !== "profile" || !t.it.focused || t.it.ci), c[6].x = "-4", c[6].y = "-4", c[6].w = 1736, c[6].h = t.it.h - 4, c[6].rounded = 28, c[6].color = "0x00000001", c[6].border = "{w: 3, color: '0xffffffff'}", s[6].populate(c[6]), e = s[0], c[7] = {}, s[7] = this.element({ parent: e || "root" }, t), c[7].show = t.it.kind === "profile", c[7].w = 1728, c[7].h = t.it.h - 12, c[7].rounded = 24, c[7].color = "0xffffff10", s[7].populate(c[7]), e = s[7], c[8] = {}, s[8] = this.element({ parent: e || "root" }, t), c[8].x = 24, c[8].y = 20, c[8].w = 80, c[8].h = 80, c[8].rounded = 20, c[8].src = t.it.av, s[8].populate(c[8]), e = s[7], c[9] = {}, s[9] = this.element({ parent: e || "root" }, t), c[9].content = t.it.name, c[9].x = 128, c[9].y = 22, c[9].size = 36, c[9].maxwidth = 1200, c[9].maxlines = 1, c[9].font = "lumio", c[9].color = "0xffffffff", c[9].__textnode = !0, s[9].populate(c[9]), e = s[7], c[10] = {}, s[10] = this.element({ parent: e || "root" }, t), c[10].content = t.it.email, c[10].x = 128, c[10].y = 70, c[10].size = 22, c[10].maxwidth = 1200, c[10].maxlines = 1, c[10].font = "lumio", c[10].color = "0x9a9aaaff", c[10].__textnode = !0, s[10].populate(c[10]), e = s[7], c[11] = {}, s[11] = this.element({ parent: e || "root" }, t), c[11].x = 1540, c[11].y = 30, c[11].w = 164, c[11].h = 60, c[11].rounded = 30, c[11].color = t.it.focused && t.it.ci === 1 ? "0xffffffff" : "0xffffff26", s[11].populate(c[11]), e = s[11], c[12] = {}, s[12] = this.element({ parent: e || "root" }, t), c[12].content = t.it.btn, c[12].y = 15, c[12].size = 25, c[12].maxwidth = 164, c[12].align = "center", c[12].font = "lumio", c[12].color = t.it.focused && t.it.ci === 1 ? "0x000000ff" : "0xffffffff", c[12].__textnode = !0, s[12].populate(c[12]), e = s[0], c[13] = {}, s[13] = this.element({ parent: e || "root" }, t), c[13].show = t.it.kind === "link", c[13].x = 26, c[13].y = (t.it.h - 64) / 2, c[13].w = 64, c[13].h = 64, c[13].rounded = 18, c[13].color = (t.it.tint || "0x888888ff") + "2e", s[13].populate(c[13]), e = s[13], c[14] = {}, s[14] = this.element({ parent: e || "root" }, t), c[14].x = 12, c[14].y = 12, c[14].w = 40, c[14].h = 40, c[14].src = t.it.icon, s[14].populate(c[14]), e = s[0], c[15] = {}, s[15] = this.element({ parent: e || "root" }, t), c[15].show = t.it.kind === "link", c[15].x = 1656, c[15].y = (t.it.h - 40) / 2, c[15].w = 40, c[15].h = 40, c[15].src = t.it.chev, s[15].populate(c[15]), e = s[0], c[16] = {}, s[16] = this.element({ parent: e || "root" }, t), c[16].show = t.it.kind === "info" && !!t.it.icon, c[16].x = 26, c[16].y = (t.it.h - 64) / 2, c[16].w = 64, c[16].h = 64, c[16].rounded = 18, c[16].color = "0x64748b2e", s[16].populate(c[16]), e = s[16], c[17] = {}, s[17] = this.element({ parent: e || "root" }, t), c[17].x = 12, c[17].y = 12, c[17].w = 40, c[17].h = 40, c[17].src = t.it.icon, s[17].populate(c[17]), e = s[0], c[18] = {}, s[18] = this.element({ parent: e || "root" }, t), c[18].show = t.it.kind !== "title" && t.it.kind !== "label" && t.it.kind !== "profile", c[18].content = t.it.title, c[18].x = t.it.kind === "link" || t.it.kind === "info" && t.it.icon ? 114 : 34, c[18].y = t.it.sub || t.it.kind === "chips" ? 16 : (t.it.h - 34) / 2, c[18].size = 29, c[18].maxwidth = 1380, c[18].maxlines = 1, c[18].font = "lumio", c[18].color = "0xffffffff", c[18].__textnode = !0, s[18].populate(c[18]), e = s[0], c[19] = {}, s[19] = this.element({ parent: e || "root" }, t), c[19].show = !!(t.it.sub && t.it.kind !== "title" && t.it.kind !== "label" && t.it.kind !== "profile"), c[19].content = t.it.sub, c[19].x = t.it.kind === "link" || t.it.kind === "info" && t.it.icon ? 114 : 34, c[19].y = 54, c[19].size = 21, c[19].maxwidth = 1380, c[19].maxlines = 1, c[19].font = "lumio", c[19].color = "0x9a9aaaff", c[19].__textnode = !0, s[19].populate(c[19]), e = s[0], c[20] = {}, s[20] = this.element({ parent: e || "root" }, t), c[20].show = t.it.kind === "switch", c[20].x = 1616, c[20].y = (t.it.h - 40) / 2, c[20].w = 76, c[20].h = 40, c[20].rounded = 20, c[20].color = t.it.on ? t.accent : "0xffffff33", s[20].populate(c[20]), e = s[20], c[21] = {}, s[21] = this.element({ parent: e || "root" }, t), c[21].x = t.it.on ? 40 : 4, c[21].y = 4, c[21].w = 32, c[21].h = 32, c[21].rounded = 16, c[21].color = "0xffffffff", s[21].populate(c[21]), e = s[0], c[22] = {}, s[22] = this.element({ parent: e || "root" }, t), c[22].show = t.it.kind === "step", c[22].x = 1460, c[22].y = (t.it.h - 52) / 2, c[22].w = 236, c[22].h = 52, c[22].rounded = 26, c[22].color = t.it.focused ? "0xffffffff" : "0xffffff1f", s[22].populate(c[22]), e = s[22], c[23] = {}, s[23] = this.element({ parent: e || "root" }, t), c[23].content = "‹", c[23].x = 20, c[23].y = 4, c[23].size = 34, c[23].font = "lumio", c[23].color = t.it.focused ? "0x000000ff" : "0xffffffff", c[23].__textnode = !0, s[23].populate(c[23]), e = s[22], c[24] = {}, s[24] = this.element({ parent: e || "root" }, t), c[24].content = t.it.value, c[24].y = 11, c[24].size = 26, c[24].maxwidth = 236, c[24].align = "center", c[24].font = "lumio", c[24].color = t.it.focused ? "0x000000ff" : "0xffffffff", c[24].__textnode = !0, s[24].populate(c[24]), e = s[22], c[25] = {}, s[25] = this.element({ parent: e || "root" }, t), c[25].content = "›", c[25].x = 200, c[25].y = 4, c[25].size = 34, c[25].font = "lumio", c[25].color = t.it.focused ? "0x000000ff" : "0xffffffff", c[25].__textnode = !0, s[25].populate(c[25]), e = s[0], c[26] = {}, s[26] = this.element({ parent: e || "root" }, t), c[26].show = t.it.kind === "chips", c[26].x = 34, c[26].y = t.it.sub ? 92 : 64, c[26].w = 1680, c[26].h = 56, c[26].clipping = !0, s[26].populate(c[26]), e = s[26], c[27] = {}, s[27] = this.element({ parent: e || "root" }, t), c[27].x = { transition: {
+				value: t.it.chipsX || 0,
+				duration: 200
+			} }, s[27].populate(c[27]), e = s[27], d[28] = [], f[28] = [];
+			let h, g;
+			l[28] = (n = [], r, o) => {
+				let s = a(n), l = /* @__PURE__ */ new Set(), u = s.length, d = {};
+				for (h = d.from || 0, g = ("to" in d) ? d.to : s.length; u--;) {
+					let e = s[u];
+					u < g && u >= h && l.add("" + e.key);
+				}
+				let p = o.length;
+				for (; p--;) if (l.has(o[p]) === !1) {
+					let e = o[p];
+					r[28][e] && r[28][e].destroy(), r[28][e] = null, delete r[28][e], r[29][e] && r[29][e].$componentId !== void 0 && r[29][e] && r[29][e].destroy(), r[29][e] = null, delete r[29][e], r[30][e] && r[30][e].$componentId !== void 0 && r[30][e] && r[30][e].destroy(), r[30][e] = null, delete r[30][e];
+				}
+				o.length = 0;
+				let m = s.length;
+				t !== null && t[Symbol.for("removeEffects")](f[28]);
+				let _ = new Set(f[28]);
+				if (_.size > 0) {
+					let e = t?.[Symbol.for("effects")] || [], n = 0;
+					for (let t = 0; t < e.length; t++) _.has(e[t]) || (e[n++] = e[t]);
+					e.length = n;
+				}
+				f[28].length = 0;
+				for (let n = 0; n < m; n++) {
+					if (n < h || n >= g) continue;
+					let a = Object.create(t);
+					e = r[27], a.c = s[n], a.i = n, a.key = "" + a.c.key, o.push(a.key), e = r[27], r[28] === void 0 && (r[28] = {}), c[28] = {}, r[28][a.key] === void 0 && (r[28][a.key] = this.element({ parent: e || "root" }, t)), c[28].x = a.c.x, c[28].w = a.c.w, c[28].h = 52, c[28].rounded = 26, c[28].color = a.c.focused ? "0xffffffff" : a.c.on ? a.accent : "0xffffff1f", r[28][a.key].nodeId === void 0 && r[28][a.key].populate(c[28]), e = r[28][a.key], r[29] === void 0 && (r[29] = {}), c[29] = {}, r[29][a.key] === void 0 && (r[29][a.key] = this.element({ parent: e || "root" }, t)), c[29].show = !!a.c.label, c[29].content = a.c.label, c[29].y = 12, c[29].size = 24, c[29].maxwidth = a.c.w, c[29].align = "center", c[29].font = "lumio", c[29].color = a.c.focused ? "0x000000ff" : "0xffffffff", c[29].__textnode = !0, r[29][a.key].nodeId === void 0 && r[29][a.key].populate(c[29]), e = r[28][a.key], r[30] === void 0 && (r[30] = {}), c[30] = {}, r[30][a.key] === void 0 && (r[30][a.key] = this.element({ parent: e || "root" }, t)), c[30].show = !!a.c.pic, c[30].x = (a.c.w - a.c.pw) / 2, c[30].y = (52 - a.c.ph) / 2, c[30].w = a.c.pw, c[30].h = a.c.ph, c[30].src = a.c.focused ? a.c.picOn : a.c.pic, r[30][a.key].nodeId === void 0 && r[30][a.key].populate(c[30]);
+					let l = () => {
+						r[28][a.key].set("x", a.c.x);
+					};
+					i(l, null), f[28].push(l), t[Symbol.for("effects")].push(l);
+					let u = () => {
+						r[28][a.key].set("w", a.c.w);
+					};
+					i(u, null), f[28].push(u), t[Symbol.for("effects")].push(u);
+					let d = () => {
+						r[29][a.key].set("show", !!a.c.label);
+					};
+					i(d, null), f[28].push(d), t[Symbol.for("effects")].push(d);
+					let p = () => {
+						r[29][a.key].set("content", a.c.label);
+					};
+					i(p, null), f[28].push(p), t[Symbol.for("effects")].push(p);
+					let m = () => {
+						r[29][a.key].set("maxwidth", a.c.w);
+					};
+					i(m, null), f[28].push(m), t[Symbol.for("effects")].push(m);
+					let _ = () => {
+						r[29][a.key].set("color", a.c.focused ? "0x000000ff" : "0xffffffff");
+					};
+					i(_, null), f[28].push(_), t[Symbol.for("effects")].push(_);
+					let v = () => {
+						r[30][a.key].set("show", !!a.c.pic);
+					};
+					i(v, null), f[28].push(v), t[Symbol.for("effects")].push(v);
+					let y = () => {
+						r[30][a.key].set("x", (a.c.w - a.c.pw) / 2);
+					};
+					i(y, null), f[28].push(y), t[Symbol.for("effects")].push(y);
+					let b = () => {
+						r[30][a.key].set("y", (52 - a.c.ph) / 2);
+					};
+					i(b, null), f[28].push(b), t[Symbol.for("effects")].push(b);
+					let x = () => {
+						r[30][a.key].set("w", a.c.pw);
+					};
+					i(x, null), f[28].push(x), t[Symbol.for("effects")].push(x);
+					let S = () => {
+						r[30][a.key].set("h", a.c.ph);
+					};
+					i(S, null), f[28].push(S), t[Symbol.for("effects")].push(S);
+					let C = () => {
+						r[30][a.key].set("src", a.c.focused ? a.c.picOn : a.c.pic);
+					};
+					i(C, null), f[28].push(C), t[Symbol.for("effects")].push(C);
+				}
+				return f;
+			};
+			let _ = () => {
+				l[28](t.it.chips, s, d[28]);
+			};
+			t[Symbol.for("effects")].push(_), i(_, ["chips"]);
+			let v = () => {
+				t.accent;
+				for (let e = 0; e < t.it.chips.length; e++) {
+					if (e < h || e >= g) continue;
+					let n = {};
+					n.i = e, n.c = t.it.chips[e], n.key = n.c.key, s[28][n.key].set("color", n.c.focused ? "0xffffffff" : n.c.on ? t.accent : "0xffffff1f");
+				}
+			};
+			return t[Symbol.for("effects")].push(v), i(v), {
+				elms: s,
+				cleanup: () => {
+					e = null, d[28].length = 0, _ = null, l[28]([], s, d[28]), l[28] = null, v = null, t = null, m.length = 0, s.length = 0, r.length = 0, c.length = 0, l.length = 0, u.length = 0, p.length = 0;
+				},
+				skips: p
+			};
+		},
+		effects: [
+			function(e, t, n, r, i, a, o) {
+				t[0].set("y", e.it.y);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[1].set("show", !!(e.it.focused && e.it.kind !== "profile" && e.it.kind !== "chips"));
+			},
+			function(e, t, n, r, i, a, o) {
+				t[1].set("h", e.it.h - 4);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[2].set("show", !!(e.it.focused && e.it.kind === "chips"));
+			},
+			function(e, t, n, r, i, a, o) {
+				t[2].set("h", e.it.h - 4);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[3].set("show", e.it.kind === "title");
+			},
+			function(e, t, n, r, i, a, o) {
+				t[3].set("content", e.it.text);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[3].set("x", e.it.back ? 64 : 0);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[4].set("show", !!(e.it.kind === "title" && e.it.back));
+			},
+			function(e, t, n, r, i, a, o) {
+				t[4].set("src", e.it.back);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[5].set("show", e.it.kind === "label");
+			},
+			function(e, t, n, r, i, a, o) {
+				t[5].set("content", e.it.text);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[6].set("show", !(e.it.kind !== "profile" || !e.it.focused || e.it.ci));
+			},
+			function(e, t, n, r, i, a, o) {
+				t[6].set("h", e.it.h - 4);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[7].set("show", e.it.kind === "profile");
+			},
+			function(e, t, n, r, i, a, o) {
+				t[7].set("h", e.it.h - 12);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[8].set("src", e.it.av);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[9].set("content", e.it.name);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[10].set("content", e.it.email);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[11].set("color", e.it.focused && e.it.ci === 1 ? "0xffffffff" : "0xffffff26");
+			},
+			function(e, t, n, r, i, a, o) {
+				t[12].set("content", e.it.btn);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[12].set("color", e.it.focused && e.it.ci === 1 ? "0x000000ff" : "0xffffffff");
+			},
+			function(e, t, n, r, i, a, o) {
+				t[13].set("show", e.it.kind === "link");
+			},
+			function(e, t, n, r, i, a, o) {
+				t[13].set("y", (e.it.h - 64) / 2);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[13].set("color", (e.it.tint || "0x888888ff") + "2e");
+			},
+			function(e, t, n, r, i, a, o) {
+				t[14].set("src", e.it.icon);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[15].set("show", e.it.kind === "link");
+			},
+			function(e, t, n, r, i, a, o) {
+				t[15].set("y", (e.it.h - 40) / 2);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[15].set("src", e.it.chev);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[16].set("show", e.it.kind === "info" && !!e.it.icon);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[16].set("y", (e.it.h - 64) / 2);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[17].set("src", e.it.icon);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[18].set("show", e.it.kind !== "title" && e.it.kind !== "label" && e.it.kind !== "profile");
+			},
+			function(e, t, n, r, i, a, o) {
+				t[18].set("content", e.it.title);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[18].set("x", e.it.kind === "link" || e.it.kind === "info" && e.it.icon ? 114 : 34);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[18].set("y", e.it.sub || e.it.kind === "chips" ? 16 : (e.it.h - 34) / 2);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[19].set("show", !!(e.it.sub && e.it.kind !== "title" && e.it.kind !== "label" && e.it.kind !== "profile"));
+			},
+			function(e, t, n, r, i, a, o) {
+				t[19].set("content", e.it.sub);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[19].set("x", e.it.kind === "link" || e.it.kind === "info" && e.it.icon ? 114 : 34);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[20].set("show", e.it.kind === "switch");
+			},
+			function(e, t, n, r, i, a, o) {
+				t[20].set("y", (e.it.h - 40) / 2);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[20].set("color", e.it.on ? e.accent : "0xffffff33");
+			},
+			function(e, t, n, r, i, a, o) {
+				t[21].set("x", e.it.on ? 40 : 4);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[22].set("show", e.it.kind === "step");
+			},
+			function(e, t, n, r, i, a, o) {
+				t[22].set("y", (e.it.h - 52) / 2);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[22].set("color", e.it.focused ? "0xffffffff" : "0xffffff1f");
+			},
+			function(e, t, n, r, i, a, o) {
+				t[23].set("color", e.it.focused ? "0x000000ff" : "0xffffffff");
+			},
+			function(e, t, n, r, i, a, o) {
+				t[24].set("content", e.it.value);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[24].set("color", e.it.focused ? "0x000000ff" : "0xffffffff");
+			},
+			function(e, t, n, r, i, a, o) {
+				t[25].set("color", e.it.focused ? "0x000000ff" : "0xffffffff");
+			},
+			function(e, t, n, r, i, a, o) {
+				t[26].set("show", e.it.kind === "chips");
+			},
+			function(e, t, n, r, i, a, o) {
+				t[26].set("y", e.it.sub ? 92 : 64);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[27].set("x", { transition: {
+					value: e.it.chipsX || 0,
+					duration: 200
+				} });
+			}
+		],
+		context: {},
+		usesHoverState: !1
+	},
+	props: ["it", "accent"]
+}), Rf = [
+	"language",
+	"playback",
+	"about"
+], zf = [
+	"profile",
+	"link",
+	"switch",
+	"chips",
+	"step"
+], Bf = 150, Vf = 1010, Hf = (e, t) => (/^#[0-9a-f]{6}$/i.test(e) ? e : "#0b0b10") + t, Uf = 0, Wf = Iu.Component("Settings", {
+	components: { SetRow: Lf },
+	code: {
+		render: function(e, t, n, r, i, a, o) {
+			let s = [], c = /* @__PURE__ */ "parent.rotation.rich.w.h.x.y.z.zIndex.color.src.texture.image.map.frame.fit.rtt.mount.pivot.scale.show.alpha.rounded.border.shadow.shader.clipping.clipradius.overflow.font.size.maxwidth.maxheight.maxlines.textoverflow.letterspacing.lineheight.contain.align.content.placement.inspector-data.interactive".split("."), l = [], u = [], d = [], f = [], p = {}, m = [], h, g, _, v = !1, y = 0, b = [];
+			l[0] = {}, l[0].___wrapper = !0, s[0] = this.element({ parent: e || "root" }, v === !0 ? _ : t), l[0].w = 1920, l[0].h = 1080, l[0].color = t.bg, s[0].populate(l[0]), v === !0 && --y, e = s[0], l[1] = {}, s[1] = this.element({ parent: e || "root" }, v === !0 ? _ : t), l[1].w = 1920, l[1].h = 600, l[1].color = {
+				top: t.glowTop,
+				bottom: t.glowBottom
+			}, s[1].populate(l[1]), v === !0 && --y, e = s[0], l[2] = {}, s[2] = this.element({ parent: e || "root" }, v === !0 ? _ : t), l[2].y = { transition: {
+				value: t.scroll,
+				duration: 280,
+				easing: "cubic-bezier(.2,.8,.2,1)"
+			} }, s[2].populate(l[2]), v === !0 && --y, e = s[2], f[3] = [], p[3] = [];
+			let x, S;
+			u[3] = (n = [], r, o) => {
+				let s = a(n), c = /* @__PURE__ */ new Set(), u = s.length, d = {};
+				for (x = d.from || 0, S = ("to" in d) ? d.to : s.length; u--;) {
+					let e = s[u];
+					u < S && u >= x && c.add("" + e.key);
+				}
+				let f = o.length;
+				for (; f--;) if (c.has(o[f]) === !1) {
+					let e = o[f];
+					r[3][e] && r[3][e].destroy(), r[3][e] = null, delete r[3][e];
+				}
+				o.length = 0;
+				let m = s.length;
+				t !== null && t[Symbol.for("removeEffects")](p[3]);
+				let h = new Set(p[3]);
+				if (h.size > 0) {
+					let e = t?.[Symbol.for("effects")] || [], n = 0;
+					for (let t = 0; t < e.length; t++) h.has(e[t]) || (e[n++] = e[t]);
+					e.length = n;
+				}
+				p[3].length = 0;
+				for (let n = 0; n < m; n++) {
+					if (n < x || n >= S) continue;
+					let a = Object.create(t);
+					e = r[2], a.c = s[n], a.i = n, a.key = "" + a.c.key, o.push(a.key), e = r[2], r[3] === void 0 && (r[3] = {}), l[3] = {}, r[3][a.key] === void 0 && (r[3][a.key] = this.element({ parent: e || "root" }, v === !0 ? _ : t)), l[3].x = 96, l[3].y = a.c.y, l[3].w = 1728, l[3].h = a.c.h, l[3].rounded = 24, l[3].color = "0xffffff0d", r[3][a.key].nodeId === void 0 && (r[3][a.key].populate(l[3]), v === !0 && --y);
+					let c = () => {
+						r[3][a.key].set("y", a.c.y);
+					};
+					i(c, null), p[3].push(c), t[Symbol.for("effects")].push(c);
+					let u = () => {
+						r[3][a.key].set("h", a.c.h);
+					};
+					i(u, null), p[3].push(u), t[Symbol.for("effects")].push(u);
+				}
+				return p;
+			};
+			let C = () => {
+				u[3](t.cards, s, f[3]);
+			};
+			t[Symbol.for("effects")].push(C), i(C, ["cards"]), e = s[2], f[4] = [], p[4] = [];
+			let w, T;
+			u[4] = (o = [], s, u) => {
+				let f = a(o), x = /* @__PURE__ */ new Set(), S = f.length, C = {};
+				for (w = C.from || 0, T = ("to" in C) ? C.to : f.length; S--;) {
+					let e = f[S];
+					S < T && S >= w && x.add("" + e.key);
+				}
+				let E = u.length;
+				for (; E--;) if (x.has(u[E]) === !1) {
+					let e = u[E];
+					s[4][e] && s[4][e].destroy(), s[4][e] = null, delete s[4][e], s[5][e] && s[5][e].$componentId !== void 0 && s[5][e] && s[5][e].destroy(), s[5][e] = null, delete s[5][e];
+				}
+				u.length = 0;
+				let D = f.length;
+				t !== null && t[Symbol.for("removeEffects")](p[4]);
+				let O = new Set(p[4]);
+				if (O.size > 0) {
+					let e = t?.[Symbol.for("effects")] || [], n = 0;
+					for (let t = 0; t < e.length; t++) O.has(e[t]) || (e[n++] = e[t]);
+					e.length = n;
+				}
+				p[4].length = 0;
+				for (let o = 0; o < D; o++) {
+					if (o < w || o >= T) continue;
+					let x = Object.create(t);
+					if (e = s[2], x.it = f[o], x.i = o, x.key = "" + x.it.key, u.push(x.key), b[4] = n.components && n.components.SetRow || r.SetRow, b[4].prepare !== void 0 && b[4].prepare(), s[4] === void 0 && (s[4] = {}), l[4] = {}, s[4][x.key] === void 0 && (s[4][x.key] = this.element({ parent: e || "root" }, v === !0 ? _ : t)), l[4].holder = !0, l[4].interactive = b[4].needsInteractive, l[4].it = x.it, l[4].accent = x.accent, m[4] = [], b[4] !== void 0 && b[4][Symbol.for("config")].props !== void 0) {
+						let e = b[4][Symbol.for("config")].props;
+						Array.isArray(e) === !1 && (e = Object.keys(b[4][Symbol.for("config")].props));
+						for (let t = 0; t < e.length; t++) {
+							let n = e[t];
+							c.indexOf(n) === -1 && (delete l[4][n], m[4].push(n));
+						}
+					}
+					if (s[4][x.key].nodeId === void 0 && (s[4][x.key].populate(l[4]), v === !0 && --y), s[5] === void 0 && (s[5] = {}), e = s[4][x.key], d[5] = {}, s[5][x.key] === void 0) {
+						if (g = x.it, Array.isArray(g) === !0 && (g = a(g).slice(0)), d[5].it = g, g = x.accent, Array.isArray(g) === !0 && (g = a(g).slice(0)), d[5].accent = g, h = d[5].is || "SetRow", r[5], typeof h == "string") {
+							if (r[5] = n.components && n.components[h] || r[h], !r[5]) throw Error("Component \"SetRow\" not found");
+						} else typeof h == "function" && h[Symbol.for("isComponent")] === !0 && (r[5] = h);
+						s[5][x.key] = r[5].call(null, { props: d[5] }, s[4][x.key], t), s[5][x.key][Symbol.for("slots")][0] ? (e = s[5][x.key][Symbol.for("slots")][0], _ = s[5][x.key], v = !0) : e = s[5][x.key][Symbol.for("children")][0];
+					}
+					let S = () => {
+						(m === void 0 || m[4] === void 0 || m[4].indexOf("it") === -1) && s[4][x.key].set("it", x.it);
+					};
+					i(S, null), p[4].push(S), t[Symbol.for("effects")].push(S), s[5][x.key][Symbol.for("props")].it = x.it;
+				}
+				return p;
+			};
+			let E = () => {
+				u[4](t.rows, s, f[4]);
+			};
+			t[Symbol.for("effects")].push(E), i(E, ["rows"]);
+			let D = () => {
+				t.accent;
+				for (let e = 0; e < t.rows.length; e++) {
+					if (e < w || e >= T) continue;
+					let n = {};
+					n.i = e, n.it = t.rows[e], n.key = n.it.key, (m === void 0 || m[4] === void 0 || m[4].indexOf("accent") === -1) && s[4][n.key].set("accent", t.accent);
+				}
+			};
+			t[Symbol.for("effects")].push(D), i(D);
+			let O = () => {
+				t.accent;
+				for (let e = 0; e < t.rows.length; e++) {
+					if (e < w || e >= T) continue;
+					let n = {};
+					n.i = e, n.it = t.rows[e], n.key = n.it.key, s[5][n.key][Symbol.for("props")].accent = t.accent;
+				}
+			};
+			return t[Symbol.for("effects")].push(O), i(O), {
+				elms: s,
+				cleanup: () => {
+					g = null, _ = null, e = null, f[3].length = 0, C = null, u[3]([], s, f[3]), u[3] = null, f[4].length = 0, b[4] = null, d[5] = null, r[5] = null, E = null, u[4]([], s, f[4]), u[4] = null, D = null, O = null, t = null, b.length = 0, s.length = 0, r.length = 0, l.length = 0, u.length = 0, d.length = 0, m.length = 0;
+				},
+				skips: m
+			};
+		},
+		effects: [
+			function(e, t, n, r, i, a, o) {
+				t[0].set("color", e.bg);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[1].set("color", {
+					top: e.glowTop,
+					bottom: e.glowBottom
+				});
+			},
+			function(e, t, n, r, i, a, o) {
+				t[2].set("y", { transition: {
+					value: e.scroll,
+					duration: 280,
+					easing: "cubic-bezier(.2,.8,.2,1)"
+				} });
+			}
+		],
+		context: {},
+		usesHoverState: !1
+	},
+	state() {
+		let { bg: e, accent: t } = Vu();
+		return {
+			bg: e,
+			accent: t,
+			glowTop: Hf(t, "22"),
+			glowBottom: Hf(e, "00"),
+			page: "hub",
+			items: [],
+			rows: [],
+			cards: [],
+			fi: -1,
+			ci: 0,
+			scroll: 0,
+			hubAt: -1,
+			menu: !1
+		};
+	},
+	methods: {
+		arrive(e) {
+			this.menu = !!e, this.$focus(), this.show(this.page === "hub" ? "hub" : this.page, !0);
+		},
+		async show(e, t) {
+			let n = ++Uf, r = e === "hub" ? await Ld() : await Rd(e);
+			if (n !== Uf) return;
+			let i = t && this.items[this.fi] ? this.items[this.fi].k : null;
+			this.page = e, this.items = r.items, this.cards = r.cards.map((t) => ({
+				key: e + t.k,
+				y: t.y,
+				h: t.h
+			}));
+			let a = this.focusable(), o = i ? this.items.findIndex((e) => e.k === i) : -1;
+			o < 0 && e === "hub" && this.hubAt >= 0 && (o = this.hubAt), (o < 0 || !a.includes(o)) && (o = a[0] ?? -1), this.fi = o, this.ci = this.startCi(this.items[o]), this.draw();
+		},
+		focusable() {
+			return this.items.map((e, t) => zf.includes(e.kind) ? t : -1).filter((e) => e >= 0);
+		},
+		startCi(e) {
+			return !e || e.kind !== "chips" ? 0 : Math.max(0, e.opts.findIndex((t) => t.v === e.val));
+		},
+		draw() {
+			this.rows = this.items.map((e, t) => {
+				let n = !this.menu && t === this.fi, r = Object.assign({}, e, {
+					focused: n,
+					ci: n ? this.ci : 0,
+					chips: [],
+					chipsX: 0
+				});
+				if (e.kind === "chips") {
+					let t = 0;
+					r.chips = e.opts.map((r, i) => {
+						let a = r.pic ? r.pic.w : 0, o = r.pic ? r.pic.h : 0, s = r.pic ? a + 56 : Math.max(120, 44 + Math.round(r.label.length * 13)), c = {
+							key: [
+								r.v,
+								n && i === this.ci,
+								r.v === e.val
+							].join("|"),
+							label: r.label,
+							x: t,
+							w: s,
+							focused: n && i === this.ci,
+							on: r.v === e.val,
+							pic: r.pic ? r.pic.src : "",
+							picOn: r.picOn ? r.picOn.src : "",
+							pw: a,
+							ph: o
+						};
+						return t += s + 14, c;
+					});
+					let i = r.chips[n ? this.ci : this.startCi(e)];
+					r.chipsX = i && i.x + i.w > 1660 ? 1660 - i.x - i.w : 0;
+				}
+				return r.key = [
+					this.page,
+					e.k,
+					n ? "f" + this.ci : "",
+					e.on,
+					e.val,
+					e.value
+				].join("|"), r;
+			});
+			let e = this.items[this.fi], t = this.focusable()[0];
+			!e || this.fi === t ? this.scroll = 0 : e.y + e.h + this.scroll > Vf ? this.scroll = Vf - e.y - e.h : e.y + this.scroll < Bf && (this.scroll = Bf - e.y), this.nav();
+		},
+		nav() {
+			let e = window.LumioFast;
+			e && e.page === "settings" && !e.menu && e.nav(this.scroll === 0);
+		},
+		toMenu() {
+			this.menu = !0, this.draw(), window.LumioFast.toMenu("settings");
+		},
+		fromMenu() {
+			this.menu = !1, this.draw();
+		},
+		go(e) {
+			this.page === "hub" && (this.hubAt = this.fi), window.LumioFast.hide(), location.hash = e;
+		},
+		open(e) {
+			if (e) {
+				if (e.kind === "profile") return this.ci === 1 ? (this.hubAt = this.fi, window.LumioFast.hide(), Y.profilesView()) : this.go("#/settings/account");
+				if (e.kind === "link") {
+					if (Rf.includes(e.k)) return this.hubAt = this.fi, this.show(e.k);
+					if (e.k === "appearance") return this.go("#/appearance");
+					if (e.k === "playlists") {
+						this.hubAt = this.fi, Y.addPlaylistSheet && Y.addPlaylistSheet();
+						return;
+					}
+					return this.go("#/settings/" + e.k);
+				}
+				if (e.kind === "switch") return this.set(e.k, !e.on);
+				if (e.kind === "chips") return this.set(e.k, e.opts[this.ci].v);
+			}
+		},
+		set(e, t) {
+			Bd(e, t), e !== "lang" && e !== "lumio.speedmeter" && this.show(this.page, !0);
+		},
+		step(e) {
+			let t = Y.S || {}, n = Math.round(Math.max(.6, Math.min(2, (t.subScale || 1) + e * .1)) * 10) / 10;
+			this.set("subScale", n);
+		},
+		moveRow(e) {
+			let t = this.focusable(), n = t[t.indexOf(this.fi) + e];
+			if (n === void 0) return e < 0 ? this.toMenu() : void 0;
+			this.fi = n, this.ci = this.startCi(this.items[n]), this.draw();
+		}
+	},
+	input: {
+		up() {
+			this.moveRow(-1);
+		},
+		down() {
+			this.moveRow(1);
+		},
+		left() {
+			let e = this.items[this.fi];
+			if (e) {
+				if (e.kind === "step") return this.step(-1);
+				(e.kind === "chips" || e.kind === "profile") && this.ci > 0 && (this.ci--, this.draw());
+			}
+		},
+		right() {
+			let e = this.items[this.fi];
+			if (!e) return;
+			if (e.kind === "step") return this.step(1);
+			let t = e.kind === "chips" ? e.opts.length - 1 : +(e.kind === "profile");
+			this.ci < t && (this.ci++, this.draw());
+		},
+		enter() {
+			this.open(this.items[this.fi]);
+		},
+		back() {
+			if (this.page !== "hub") return this.show("hub");
+			this.toMenu();
+		}
+	}
+}), Gf = 860, Kf = 852, qf = 204, Jf = 176, Yf = (e, t) => (/^#[0-9a-f]{6}$/i.test(e) ? e : "#0b0b10") + t, Xf = 0, Zf = Iu.Component("Title", {
+	code: {
+		render: function(e, t, n, r, i, a, o) {
+			let s = [], c = [], l = [], u = [], d = [], f = {}, p = [], m = [];
+			c[0] = {}, c[0].___wrapper = !0, s[0] = this.element({ parent: e || "root" }, t), c[0].w = 1920, c[0].h = 1080, s[0].populate(c[0]), e = s[0], c[1] = {}, s[1] = this.element({ parent: e || "root" }, t), c[1].y = { transition: {
+				value: t.scroll,
+				duration: 320,
+				easing: "cubic-bezier(.2,.8,.2,1)"
+			} }, s[1].populate(c[1]), e = s[1], c[2] = {}, s[2] = this.element({ parent: e || "root" }, t), c[2].show = !t.playing, c[2].w = 1920, c[2].h = t.HEAD, c[2].color = t.bg, s[2].populate(c[2]), e = s[1], c[3] = {}, s[3] = this.element({ parent: e || "root" }, t), c[3].w = 1920, c[3].h = 1080, c[3].src = t.x.hero, c[3].alpha = { transition: {
+				value: +!t.playing,
+				duration: 600
+			} }, s[3].populate(c[3]), e = s[1], c[4] = {}, s[4] = this.element({ parent: e || "root" }, t), c[4].y = t.HEAD, c[4].w = 1920, c[4].h = 4e3, c[4].color = t.bg, s[4].populate(c[4]), e = s[1], c[5] = {}, s[5] = this.element({ parent: e || "root" }, t), c[5].w = 1920, c[5].h = 430, c[5].color = {
+				top: t.shadeTop,
+				bottom: t.shadeMid
+			}, s[5].populate(c[5]), e = s[1], c[6] = {}, s[6] = this.element({ parent: e || "root" }, t), c[6].y = 430, c[6].w = 1920, c[6].h = 430, c[6].color = {
+				top: t.shadeMid,
+				bottom: t.shadeEnd
+			}, s[6].populate(c[6]), e = s[1], c[7] = {}, s[7] = this.element({ parent: e || "root" }, t), c[7].w = 1152, c[7].h = t.HEAD, c[7].color = {
+				left: t.shadeEnd,
+				right: t.shadeNone
+			}, s[7].populate(c[7]), e = s[1], c[8] = {}, s[8] = this.element({ parent: e || "root" }, t), c[8].x = 96, c[8].y = 290, c[8].w = 340, c[8].h = 510, c[8].rounded = 18, c[8].src = t.x.poster, s[8].populate(c[8]), e = s[1], c[9] = {}, s[9] = this.element({ parent: e || "root" }, t), c[9].show = !!t.x.logo, c[9].x = 484, c[9].y = 470 - t.logoH, c[9].w = t.logoW, c[9].h = t.logoH, c[9].src = t.x.logo, c[9]["@loaded"] = t.logoLoaded && t.logoLoaded.bind(t), s[9].populate(c[9]), e = s[1], c[10] = {}, s[10] = this.element({ parent: e || "root" }, t), c[10].show = !t.x.logo, c[10].content = t.x.name, c[10].x = 484, c[10].y = 380, c[10].size = 66, c[10].maxwidth = 1200, c[10].maxlines = 1, c[10].font = "lumio", c[10].color = "0xffffffff", c[10].__textnode = !0, s[10].populate(c[10]), e = s[1], c[11] = {}, s[11] = this.element({ parent: e || "root" }, t), c[11].show = !!t.x.tagline, c[11].content = t.x.tagline, c[11].x = 484, c[11].y = 490, c[11].size = 24, c[11].maxwidth = 1200, c[11].maxlines = 1, c[11].font = "lumio", c[11].color = "0xc4c4d0ff", c[11].__textnode = !0, s[11].populate(c[11]), e = s[1], c[12] = {}, s[12] = this.element({ parent: e || "root" }, t), c[12].x = 484, c[12].y = 536, s[12].populate(c[12]), e = s[12], d[13] = [], f[13] = [];
+			let h, g;
+			l[13] = (n = [], r, o) => {
+				let s = a(n), l = /* @__PURE__ */ new Set(), u = s.length, d = {};
+				for (h = d.from || 0, g = ("to" in d) ? d.to : s.length; u--;) {
+					let e = s[u];
+					u < g && u >= h && l.add("" + e.key);
+				}
+				let p = o.length;
+				for (; p--;) if (l.has(o[p]) === !1) {
+					let e = o[p];
+					r[13][e] && r[13][e].destroy(), r[13][e] = null, delete r[13][e], r[14][e] && r[14][e].$componentId !== void 0 && r[14][e] && r[14][e].destroy(), r[14][e] = null, delete r[14][e], r[15][e] && r[15][e].$componentId !== void 0 && r[15][e] && r[15][e].destroy(), r[15][e] = null, delete r[15][e], r[16][e] && r[16][e].$componentId !== void 0 && r[16][e] && r[16][e].destroy(), r[16][e] = null, delete r[16][e], r[17][e] && r[17][e].$componentId !== void 0 && r[17][e] && r[17][e].destroy(), r[17][e] = null, delete r[17][e], r[18][e] && r[18][e].$componentId !== void 0 && r[18][e] && r[18][e].destroy(), r[18][e] = null, delete r[18][e], r[19][e] && r[19][e].$componentId !== void 0 && r[19][e] && r[19][e].destroy(), r[19][e] = null, delete r[19][e];
+				}
+				o.length = 0;
+				let m = s.length;
+				t !== null && t[Symbol.for("removeEffects")](f[13]);
+				let _ = new Set(f[13]);
+				if (_.size > 0) {
+					let e = t?.[Symbol.for("effects")] || [], n = 0;
+					for (let t = 0; t < e.length; t++) _.has(e[t]) || (e[n++] = e[t]);
+					e.length = n;
+				}
+				f[13].length = 0;
+				for (let n = 0; n < m; n++) {
+					if (n < h || n >= g) continue;
+					let a = Object.create(t);
+					e = r[12], a.b = s[n], a.i = n, a.key = "" + a.b.key, o.push(a.key), e = r[12], r[13] === void 0 && (r[13] = {}), c[13] = {}, r[13][a.key] === void 0 && (r[13][a.key] = this.element({ parent: e || "root" }, t)), c[13].x = a.b.x, c[13].w = a.b.w, c[13].h = 36, c[13].rounded = 7, c[13].color = a.b.age ? "0x00000000" : "0xffffff22", r[13][a.key].nodeId === void 0 && r[13][a.key].populate(c[13]), e = r[13][a.key], r[14] === void 0 && (r[14] = {}), c[14] = {}, r[14][a.key] === void 0 && (r[14][a.key] = this.element({ parent: e || "root" }, t)), c[14].show = !!a.b.age, c[14].w = a.b.w, c[14].h = 36, c[14].rounded = 7, c[14].color = "0x00000001", c[14].border = "{w: 2, color: '0xffffffb0'}", r[14][a.key].nodeId === void 0 && r[14][a.key].populate(c[14]), e = r[13][a.key], r[15] === void 0 && (r[15] = {}), c[15] = {}, r[15][a.key] === void 0 && (r[15][a.key] = this.element({ parent: e || "root" }, t)), c[15].show = !!a.b.star, c[15].x = 10, c[15].y = 8, c[15].w = 20, c[15].h = 20, c[15].src = a.icStar, r[15][a.key].nodeId === void 0 && r[15][a.key].populate(c[15]), e = r[13][a.key], r[16] === void 0 && (r[16] = {}), c[16] = {}, r[16][a.key] === void 0 && (r[16][a.key] = this.element({ parent: e || "root" }, t)), c[16].show = !!a.b.imdb, c[16].x = 8, c[16].y = 8, c[16].w = 40, c[16].h = 20, c[16].rounded = 4, c[16].color = "0xf5c518ff", r[16][a.key].nodeId === void 0 && r[16][a.key].populate(c[16]), e = r[13][a.key], r[17] === void 0 && (r[17] = {}), c[17] = {}, r[17][a.key] === void 0 && (r[17][a.key] = this.element({ parent: e || "root" }, t)), c[17].show = !!a.b.imdb, c[17].content = "IMDb", c[17].x = 12, c[17].y = 10, c[17].size = 13, c[17].font = "lumio", c[17].color = "0x000000ff", c[17].__textnode = !0, r[17][a.key].nodeId === void 0 && r[17][a.key].populate(c[17]), e = r[13][a.key], r[18] === void 0 && (r[18] = {}), c[18] = {}, r[18][a.key] === void 0 && (r[18][a.key] = this.element({ parent: e || "root" }, t)), c[18].show = !!a.b.rt, c[18].x = 10, c[18].y = 11, c[18].w = 14, c[18].h = 14, c[18].rounded = 7, c[18].color = a.b.fresh ? "0xfa320aff" : "0x3bb54aff", r[18][a.key].nodeId === void 0 && r[18][a.key].populate(c[18]), e = r[13][a.key], r[19] === void 0 && (r[19] = {}), c[19] = {}, r[19][a.key] === void 0 && (r[19][a.key] = this.element({ parent: e || "root" }, t)), c[19].content = a.b.text, c[19].x = a.b.tx, c[19].y = 6, c[19].size = 22, c[19].font = "lumio", c[19].color = "0xffffffff", c[19].__textnode = !0, r[19][a.key].nodeId === void 0 && r[19][a.key].populate(c[19]);
+					let l = () => {
+						r[13][a.key].set("x", a.b.x);
+					};
+					i(l, null), f[13].push(l), t[Symbol.for("effects")].push(l);
+					let u = () => {
+						r[13][a.key].set("w", a.b.w);
+					};
+					i(u, null), f[13].push(u), t[Symbol.for("effects")].push(u);
+					let d = () => {
+						r[13][a.key].set("color", a.b.age ? "0x00000000" : "0xffffff22");
+					};
+					i(d, null), f[13].push(d), t[Symbol.for("effects")].push(d);
+					let p = () => {
+						r[14][a.key].set("show", !!a.b.age);
+					};
+					i(p, null), f[13].push(p), t[Symbol.for("effects")].push(p);
+					let m = () => {
+						r[14][a.key].set("w", a.b.w);
+					};
+					i(m, null), f[13].push(m), t[Symbol.for("effects")].push(m);
+					let _ = () => {
+						r[15][a.key].set("show", !!a.b.star);
+					};
+					i(_, null), f[13].push(_), t[Symbol.for("effects")].push(_);
+					let v = () => {
+						r[15][a.key].set("src", a.icStar);
+					};
+					i(v, null), f[13].push(v), t[Symbol.for("effects")].push(v);
+					let y = () => {
+						r[16][a.key].set("show", !!a.b.imdb);
+					};
+					i(y, null), f[13].push(y), t[Symbol.for("effects")].push(y);
+					let b = () => {
+						r[17][a.key].set("show", !!a.b.imdb);
+					};
+					i(b, null), f[13].push(b), t[Symbol.for("effects")].push(b);
+					let x = () => {
+						r[18][a.key].set("show", !!a.b.rt);
+					};
+					i(x, null), f[13].push(x), t[Symbol.for("effects")].push(x);
+					let S = () => {
+						r[18][a.key].set("color", a.b.fresh ? "0xfa320aff" : "0x3bb54aff");
+					};
+					i(S, null), f[13].push(S), t[Symbol.for("effects")].push(S);
+					let C = () => {
+						r[19][a.key].set("content", a.b.text);
+					};
+					i(C, null), f[13].push(C), t[Symbol.for("effects")].push(C);
+					let w = () => {
+						r[19][a.key].set("x", a.b.tx);
+					};
+					i(w, null), f[13].push(w), t[Symbol.for("effects")].push(w);
+				}
+				return f;
+			};
+			let _ = () => {
+				l[13](t.badges, s, d[13]);
+			};
+			t[Symbol.for("effects")].push(_), i(_, ["badges"]), e = s[1], c[20] = {}, s[20] = this.element({ parent: e || "root" }, t), c[20].show = !!t.x.genres, c[20].content = t.x.genres, c[20].x = 484, c[20].y = 590, c[20].size = 22, c[20].maxwidth = 1200, c[20].maxlines = 1, c[20].font = "lumio", c[20].color = "0xb4b4c4ff", c[20].__textnode = !0, s[20].populate(c[20]), e = s[1], c[21] = {}, s[21] = this.element({ parent: e || "root" }, t), c[21].x = 484, c[21].y = 644, s[21].populate(c[21]), e = s[21], c[22] = {}, s[22] = this.element({ parent: e || "root" }, t), c[22].w = t.playW, c[22].h = 66, c[22].rounded = 33, c[22].color = "0xffffffff", c[22].scale = { transition: {
+				value: t.zone === "btns" && t.bi === 0 ? 1.06 : 1,
+				duration: 160
+			} }, s[22].populate(c[22]), e = s[22], c[23] = {}, s[23] = this.element({ parent: e || "root" }, t), c[23].x = 22, c[23].y = 15, c[23].w = 36, c[23].h = 36, c[23].src = t.icPlay, s[23].populate(c[23]), e = s[22], c[24] = {}, s[24] = this.element({ parent: e || "root" }, t), c[24].content = t.x.play, c[24].x = 66, c[24].y = 17, c[24].size = 27, c[24].font = "lumio", c[24].color = "0x000000ff", c[24]["@loaded"] = t.playLoaded && t.playLoaded.bind(t), c[24].__textnode = !0, s[24].populate(c[24]), e = s[21], c[25] = {}, s[25] = this.element({ parent: e || "root" }, t), c[25].show = t.zone === "btns" && t.bi === 0, c[25].x = "-6", c[25].y = "-6", c[25].w = t.playW + 12, c[25].h = 78, c[25].rounded = 39, c[25].color = "0x00000001", c[25].border = "{w: 4, color: '0xffffffff'}", s[25].populate(c[25]), e = s[21], c[26] = {}, s[26] = this.element({ parent: e || "root" }, t), c[26].x = t.playW + 18, c[26].w = 66, c[26].h = 66, c[26].rounded = 33, c[26].color = t.zone === "btns" && t.bi === 1 ? "0xffffffff" : "0xffffff2e", s[26].populate(c[26]), e = s[26], c[27] = {}, s[27] = this.element({ parent: e || "root" }, t), c[27].x = 15, c[27].y = 15, c[27].w = 36, c[27].h = 36, c[27].src = t.zone === "btns" && t.bi === 1 ? t.icListDark : t.icList, s[27].populate(c[27]), e = s[21], c[28] = {}, s[28] = this.element({ parent: e || "root" }, t), c[28].show = !!t.x.trailer, c[28].x = t.playW + 102, c[28].w = t.trW, c[28].h = 66, c[28].rounded = 33, c[28].color = t.zone === "btns" && t.bi === 2 ? "0xffffffff" : "0xffffff2e", s[28].populate(c[28]), e = s[28], c[29] = {}, s[29] = this.element({ parent: e || "root" }, t), c[29].x = 20, c[29].y = 15, c[29].w = 36, c[29].h = 36, c[29].src = t.zone === "btns" && t.bi === 2 ? t.icTrDark : t.icTr, s[29].populate(c[29]), e = s[28], c[30] = {}, s[30] = this.element({ parent: e || "root" }, t), c[30].content = t.tTrailer, c[30].x = 64, c[30].y = 17, c[30].size = 27, c[30].font = "lumio", c[30].color = t.zone === "btns" && t.bi === 2 ? "0x000000ff" : "0xffffffff", c[30]["@loaded"] = t.trLoaded && t.trLoaded.bind(t), c[30].__textnode = !0, s[30].populate(c[30]), e = s[21], c[31] = {}, s[31] = this.element({ parent: e || "root" }, t), c[31].x = t.playW + 102 + (t.x.trailer ? t.trW + 18 : 0), c[31].w = t.srcW, c[31].h = 66, c[31].rounded = 33, c[31].color = t.zone === "btns" && t.bi === t.srcAt ? "0xffffffff" : "0xffffff2e", s[31].populate(c[31]), e = s[31], c[32] = {}, s[32] = this.element({ parent: e || "root" }, t), c[32].content = t.tSources, c[32].x = 26, c[32].y = 17, c[32].size = 27, c[32].font = "lumio", c[32].color = t.zone === "btns" && t.bi === t.srcAt ? "0x000000ff" : "0xffffffff", c[32]["@loaded"] = t.srcLoaded && t.srcLoaded.bind(t), c[32].__textnode = !0, s[32].populate(c[32]), e = s[1], c[33] = {}, s[33] = this.element({ parent: e || "root" }, t), c[33].content = t.x.overview, c[33].x = 96, c[33].y = t.HEAD + 10, c[33].size = 26, c[33].maxwidth = 1500, c[33].maxlines = 3, c[33].lineheight = 38, c[33].font = "lumio", c[33].color = "0xc4c4d0ff", c[33].__textnode = !0, s[33].populate(c[33]), e = s[1], c[34] = {}, s[34] = this.element({ parent: e || "root" }, t), c[34].show = t.seasons.length > 1, c[34].y = t.seasonsY, c[34].w = 1920, c[34].h = 70, c[34].clipping = !0, s[34].populate(c[34]), e = s[34], c[35] = {}, s[35] = this.element({ parent: e || "root" }, t), c[35].x = { transition: {
+				value: t.seasonsX,
+				duration: 220
+			} }, s[35].populate(c[35]), e = s[35], d[36] = [], f[36] = [];
+			let v, y;
+			l[36] = (n = [], r, o) => {
+				let s = a(n), l = /* @__PURE__ */ new Set(), u = s.length, d = {};
+				for (v = d.from || 0, y = ("to" in d) ? d.to : s.length; u--;) {
+					let e = s[u];
+					u < y && u >= v && l.add("" + e.key);
+				}
+				let p = o.length;
+				for (; p--;) if (l.has(o[p]) === !1) {
+					let e = o[p];
+					r[36][e] && r[36][e].destroy(), r[36][e] = null, delete r[36][e], r[37][e] && r[37][e].$componentId !== void 0 && r[37][e] && r[37][e].destroy(), r[37][e] = null, delete r[37][e];
+				}
+				o.length = 0;
+				let m = s.length;
+				t !== null && t[Symbol.for("removeEffects")](f[36]);
+				let h = new Set(f[36]);
+				if (h.size > 0) {
+					let e = t?.[Symbol.for("effects")] || [], n = 0;
+					for (let t = 0; t < e.length; t++) h.has(e[t]) || (e[n++] = e[t]);
+					e.length = n;
+				}
+				f[36].length = 0;
+				for (let n = 0; n < m; n++) {
+					if (n < v || n >= y) continue;
+					let a = Object.create(t);
+					e = r[35], a.s = s[n], a.i = n, a.key = "" + a.s.key, o.push(a.key), e = r[35], r[36] === void 0 && (r[36] = {}), c[36] = {}, r[36][a.key] === void 0 && (r[36][a.key] = this.element({ parent: e || "root" }, t)), c[36].x = a.s.x, c[36].w = a.s.w, c[36].h = 56, c[36].rounded = 28, c[36].color = a.s.focused ? "0xffffffff" : a.s.on ? a.accent : "0xffffff1f", r[36][a.key].nodeId === void 0 && r[36][a.key].populate(c[36]), e = r[36][a.key], r[37] === void 0 && (r[37] = {}), c[37] = {}, r[37][a.key] === void 0 && (r[37][a.key] = this.element({ parent: e || "root" }, t)), c[37].content = a.s.name, c[37].y = 14, c[37].size = 24, c[37].maxwidth = a.s.w, c[37].align = "center", c[37].font = "lumio", c[37].color = a.s.focused ? "0x000000ff" : "0xffffffff", c[37].__textnode = !0, r[37][a.key].nodeId === void 0 && r[37][a.key].populate(c[37]);
+					let l = () => {
+						r[36][a.key].set("x", a.s.x);
+					};
+					i(l, null), f[36].push(l), t[Symbol.for("effects")].push(l);
+					let u = () => {
+						r[36][a.key].set("w", a.s.w);
+					};
+					i(u, null), f[36].push(u), t[Symbol.for("effects")].push(u);
+					let d = () => {
+						r[37][a.key].set("content", a.s.name);
+					};
+					i(d, null), f[36].push(d), t[Symbol.for("effects")].push(d);
+					let p = () => {
+						r[37][a.key].set("maxwidth", a.s.w);
+					};
+					i(p, null), f[36].push(p), t[Symbol.for("effects")].push(p);
+					let m = () => {
+						r[37][a.key].set("color", a.s.focused ? "0x000000ff" : "0xffffffff");
+					};
+					i(m, null), f[36].push(m), t[Symbol.for("effects")].push(m);
+				}
+				return f;
+			};
+			let b = () => {
+				l[36](t.seasons, s, d[36]);
+			};
+			t[Symbol.for("effects")].push(b), i(b, ["seasons"]);
+			let x = () => {
+				t.accent;
+				for (let e = 0; e < t.seasons.length; e++) {
+					if (e < v || e >= y) continue;
+					let n = {};
+					n.i = e, n.s = t.seasons[e], n.key = n.s.key, s[36][n.key].set("color", n.s.focused ? "0xffffffff" : n.s.on ? t.accent : "0xffffff1f");
+				}
+			};
+			t[Symbol.for("effects")].push(x), i(x), e = s[1], c[38] = {}, s[38] = this.element({ parent: e || "root" }, t), c[38].y = t.epsY, s[38].populate(c[38]), e = s[38], d[39] = [], f[39] = [];
+			let S, C;
+			l[39] = (n = [], r, o) => {
+				let s = a(n), l = /* @__PURE__ */ new Set(), u = s.length, d = {};
+				for (S = d.from || 0, C = ("to" in d) ? d.to : s.length; u--;) {
+					let e = s[u];
+					u < C && u >= S && l.add("" + e.key);
+				}
+				let p = o.length;
+				for (; p--;) if (l.has(o[p]) === !1) {
+					let e = o[p];
+					r[39][e] && r[39][e].destroy(), r[39][e] = null, delete r[39][e], r[40][e] && r[40][e].$componentId !== void 0 && r[40][e] && r[40][e].destroy(), r[40][e] = null, delete r[40][e], r[41][e] && r[41][e].$componentId !== void 0 && r[41][e] && r[41][e].destroy(), r[41][e] = null, delete r[41][e], r[42][e] && r[42][e].$componentId !== void 0 && r[42][e] && r[42][e].destroy(), r[42][e] = null, delete r[42][e], r[43][e] && r[43][e].$componentId !== void 0 && r[43][e] && r[43][e].destroy(), r[43][e] = null, delete r[43][e], r[44][e] && r[44][e].$componentId !== void 0 && r[44][e] && r[44][e].destroy(), r[44][e] = null, delete r[44][e], r[45][e] && r[45][e].$componentId !== void 0 && r[45][e] && r[45][e].destroy(), r[45][e] = null, delete r[45][e], r[46][e] && r[46][e].$componentId !== void 0 && r[46][e] && r[46][e].destroy(), r[46][e] = null, delete r[46][e], r[47][e] && r[47][e].$componentId !== void 0 && r[47][e] && r[47][e].destroy(), r[47][e] = null, delete r[47][e], r[48][e] && r[48][e].$componentId !== void 0 && r[48][e] && r[48][e].destroy(), r[48][e] = null, delete r[48][e], r[49][e] && r[49][e].$componentId !== void 0 && r[49][e] && r[49][e].destroy(), r[49][e] = null, delete r[49][e];
+				}
+				o.length = 0;
+				let m = s.length;
+				t !== null && t[Symbol.for("removeEffects")](f[39]);
+				let h = new Set(f[39]);
+				if (h.size > 0) {
+					let e = t?.[Symbol.for("effects")] || [], n = 0;
+					for (let t = 0; t < e.length; t++) h.has(e[t]) || (e[n++] = e[t]);
+					e.length = n;
+				}
+				f[39].length = 0;
+				for (let n = 0; n < m; n++) {
+					if (n < S || n >= C) continue;
+					let a = Object.create(t);
+					e = r[38], a.e = s[n], a.i = n, a.key = "" + a.e.key, o.push(a.key), e = r[38], r[39] === void 0 && (r[39] = {}), c[39] = {}, r[39][a.key] === void 0 && (r[39][a.key] = this.element({ parent: e || "root" }, t)), c[39].x = a.e.x, c[39].y = a.e.y, c[39].w = a.EP_W, c[39].h = a.EP_H - 20, c[39].rounded = 18, c[39].color = "0xffffff0d", r[39][a.key].nodeId === void 0 && r[39][a.key].populate(c[39]), e = r[39][a.key], r[40] === void 0 && (r[40] = {}), c[40] = {}, r[40][a.key] === void 0 && (r[40][a.key] = this.element({ parent: e || "root" }, t)), c[40].x = 12, c[40].y = 12, c[40].w = 284, c[40].h = 160, c[40].rounded = 12, c[40].color = "0x1c1c24ff", r[40][a.key].nodeId === void 0 && r[40][a.key].populate(c[40]), e = r[40][a.key], r[41] === void 0 && (r[41] = {}), c[41] = {}, r[41][a.key] === void 0 && (r[41][a.key] = this.element({ parent: e || "root" }, t)), c[41].show = !!a.e.still, c[41].w = 284, c[41].h = 160, c[41].rounded = 12, c[41].src = a.e.still, r[41][a.key].nodeId === void 0 && r[41][a.key].populate(c[41]), e = r[40][a.key], r[42] === void 0 && (r[42] = {}), c[42] = {}, r[42][a.key] === void 0 && (r[42][a.key] = this.element({ parent: e || "root" }, t)), c[42].show = !!a.e.hidden, c[42].x = 118, c[42].y = 56, c[42].w = 48, c[42].h = 48, c[42].src = a.icHidden, r[42][a.key].nodeId === void 0 && r[42][a.key].populate(c[42]), e = r[40][a.key], r[43] === void 0 && (r[43] = {}), c[43] = {}, r[43][a.key] === void 0 && (r[43][a.key] = this.element({ parent: e || "root" }, t)), c[43].show = a.e.p > 0, c[43].x = 10, c[43].y = 146, c[43].w = 264, c[43].h = 6, c[43].rounded = 3, c[43].color = "0xffffff55", r[43][a.key].nodeId === void 0 && r[43][a.key].populate(c[43]), e = r[40][a.key], r[44] === void 0 && (r[44] = {}), c[44] = {}, r[44][a.key] === void 0 && (r[44][a.key] = this.element({ parent: e || "root" }, t)), c[44].show = a.e.p > 0, c[44].x = 10, c[44].y = 146, c[44].w = Math.max(10, Math.round(264 * a.e.p)), c[44].h = 6, c[44].rounded = 3, c[44].color = a.accent, r[44][a.key].nodeId === void 0 && r[44][a.key].populate(c[44]), e = r[40][a.key], r[45] === void 0 && (r[45] = {}), c[45] = {}, r[45][a.key] === void 0 && (r[45][a.key] = this.element({ parent: e || "root" }, t)), c[45].show = !!a.e.seen, c[45].x = 244, c[45].y = 8, c[45].w = 32, c[45].h = 32, c[45].rounded = 16, c[45].color = "0x22c55eff", r[45][a.key].nodeId === void 0 && r[45][a.key].populate(c[45]), e = r[45][a.key], r[46] === void 0 && (r[46] = {}), c[46] = {}, r[46][a.key] === void 0 && (r[46][a.key] = this.element({ parent: e || "root" }, t)), c[46].x = 6, c[46].y = 6, c[46].w = 20, c[46].h = 20, c[46].src = a.icCheck, r[46][a.key].nodeId === void 0 && r[46][a.key].populate(c[46]), e = r[39][a.key], r[47] === void 0 && (r[47] = {}), c[47] = {}, r[47][a.key] === void 0 && (r[47][a.key] = this.element({ parent: e || "root" }, t)), c[47].content = a.e.title, c[47].x = 318, c[47].y = 26, c[47].size = 27, c[47].maxwidth = 510, c[47].maxlines = 2, c[47].font = "lumio", c[47].color = "0xffffffff", c[47].__textnode = !0, r[47][a.key].nodeId === void 0 && r[47][a.key].populate(c[47]), e = r[39][a.key], r[48] === void 0 && (r[48] = {}), c[48] = {}, r[48][a.key] === void 0 && (r[48][a.key] = this.element({ parent: e || "root" }, t)), c[48].content = a.e.sub, c[48].x = 318, c[48].y = 104, c[48].size = 21, c[48].maxwidth = 510, c[48].maxlines = 1, c[48].font = "lumio", c[48].color = "0x9a9aaaff", c[48].__textnode = !0, r[48][a.key].nodeId === void 0 && r[48][a.key].populate(c[48]), e = r[39][a.key], r[49] === void 0 && (r[49] = {}), c[49] = {}, r[49][a.key] === void 0 && (r[49][a.key] = this.element({ parent: e || "root" }, t)), c[49].show = !!a.e.left, c[49].content = a.e.left, c[49].x = 318, c[49].y = 136, c[49].size = 21, c[49].maxwidth = 510, c[49].maxlines = 1, c[49].font = "lumio", c[49].color = a.accent, c[49].__textnode = !0, r[49][a.key].nodeId === void 0 && r[49][a.key].populate(c[49]);
+					let l = () => {
+						r[39][a.key].set("x", a.e.x);
+					};
+					i(l, null), f[39].push(l), t[Symbol.for("effects")].push(l);
+					let u = () => {
+						r[39][a.key].set("y", a.e.y);
+					};
+					i(u, null), f[39].push(u), t[Symbol.for("effects")].push(u);
+					let d = () => {
+						r[41][a.key].set("show", !!a.e.still);
+					};
+					i(d, null), f[39].push(d), t[Symbol.for("effects")].push(d);
+					let p = () => {
+						r[41][a.key].set("src", a.e.still);
+					};
+					i(p, null), f[39].push(p), t[Symbol.for("effects")].push(p);
+					let m = () => {
+						r[42][a.key].set("show", !!a.e.hidden);
+					};
+					i(m, null), f[39].push(m), t[Symbol.for("effects")].push(m);
+					let h = () => {
+						r[42][a.key].set("src", a.icHidden);
+					};
+					i(h, null), f[39].push(h), t[Symbol.for("effects")].push(h);
+					let g = () => {
+						r[43][a.key].set("show", a.e.p > 0);
+					};
+					i(g, null), f[39].push(g), t[Symbol.for("effects")].push(g);
+					let _ = () => {
+						r[44][a.key].set("show", a.e.p > 0);
+					};
+					i(_, null), f[39].push(_), t[Symbol.for("effects")].push(_);
+					let v = () => {
+						r[44][a.key].set("w", Math.max(10, Math.round(264 * a.e.p)));
+					};
+					i(v, null), f[39].push(v), t[Symbol.for("effects")].push(v);
+					let y = () => {
+						r[45][a.key].set("show", !!a.e.seen);
+					};
+					i(y, null), f[39].push(y), t[Symbol.for("effects")].push(y);
+					let b = () => {
+						r[46][a.key].set("src", a.icCheck);
+					};
+					i(b, null), f[39].push(b), t[Symbol.for("effects")].push(b);
+					let x = () => {
+						r[47][a.key].set("content", a.e.title);
+					};
+					i(x, null), f[39].push(x), t[Symbol.for("effects")].push(x);
+					let w = () => {
+						r[48][a.key].set("content", a.e.sub);
+					};
+					i(w, null), f[39].push(w), t[Symbol.for("effects")].push(w);
+					let T = () => {
+						r[49][a.key].set("show", !!a.e.left);
+					};
+					i(T, null), f[39].push(T), t[Symbol.for("effects")].push(T);
+					let E = () => {
+						r[49][a.key].set("content", a.e.left);
+					};
+					i(E, null), f[39].push(E), t[Symbol.for("effects")].push(E);
+				}
+				return f;
+			};
+			let w = () => {
+				l[39](t.eps, s, d[39]);
+			};
+			t[Symbol.for("effects")].push(w), i(w, ["eps"]);
+			let T = () => {
+				t.EP_W;
+				for (let e = 0; e < t.eps.length; e++) {
+					if (e < S || e >= C) continue;
+					let n = {};
+					n.i = e, n.e = t.eps[e], n.key = n.e.key, s[39][n.key].set("w", t.EP_W);
+				}
+			};
+			t[Symbol.for("effects")].push(T), i(T);
+			let E = () => {
+				t.EP_H;
+				for (let e = 0; e < t.eps.length; e++) {
+					if (e < S || e >= C) continue;
+					let n = {};
+					n.i = e, n.e = t.eps[e], n.key = n.e.key, s[39][n.key].set("h", t.EP_H - 20);
+				}
+			};
+			t[Symbol.for("effects")].push(E), i(E);
+			let D = () => {
+				t.accent;
+				for (let e = 0; e < t.eps.length; e++) {
+					if (e < S || e >= C) continue;
+					let n = {};
+					n.i = e, n.e = t.eps[e], n.key = n.e.key, s[44][n.key].set("color", t.accent);
+				}
+			};
+			t[Symbol.for("effects")].push(D), i(D);
+			let O = () => {
+				t.accent;
+				for (let e = 0; e < t.eps.length; e++) {
+					if (e < S || e >= C) continue;
+					let n = {};
+					n.i = e, n.e = t.eps[e], n.key = n.e.key, s[49][n.key].set("color", t.accent);
+				}
+			};
+			t[Symbol.for("effects")].push(O), i(O), e = s[38], c[50] = {}, s[50] = this.element({ parent: e || "root" }, t), c[50].show = t.zone === "eps", c[50].x = 96 + t.ei % 2 * (t.EP_W + 24) - 5, c[50].y = Math.floor(t.ei / 2) * t.EP_H - 5, c[50].w = t.EP_W + 10, c[50].h = t.EP_H - 10, c[50].rounded = 22, c[50].color = "0xffffff14", c[50].border = "{w: 4, color: '0xffffffff'}", s[50].populate(c[50]), e = s[1], c[51] = {}, s[51] = this.element({ parent: e || "root" }, t), c[51].show = t.cast.length > 0, c[51].content = t.tCast, c[51].x = 96, c[51].y = t.castY, c[51].size = 34, c[51].font = "lumio", c[51].color = "0xffffffff", c[51].__textnode = !0, s[51].populate(c[51]), e = s[1], c[52] = {}, s[52] = this.element({ parent: e || "root" }, t), c[52].y = t.castY + 60, c[52].x = { transition: {
+				value: t.castX,
+				duration: 260,
+				easing: "cubic-bezier(.2,.8,.2,1)"
+			} }, s[52].populate(c[52]), e = s[52], d[53] = [], f[53] = [];
+			let k, A;
+			l[53] = (n = [], r, o) => {
+				let s = a(n), l = /* @__PURE__ */ new Set(), u = s.length, d = {};
+				for (k = d.from || 0, A = ("to" in d) ? d.to : s.length; u--;) {
+					let e = s[u];
+					u < A && u >= k && l.add("" + e.key);
+				}
+				let p = o.length;
+				for (; p--;) if (l.has(o[p]) === !1) {
+					let e = o[p];
+					r[53][e] && r[53][e].destroy(), r[53][e] = null, delete r[53][e], r[54][e] && r[54][e].$componentId !== void 0 && r[54][e] && r[54][e].destroy(), r[54][e] = null, delete r[54][e], r[55][e] && r[55][e].$componentId !== void 0 && r[55][e] && r[55][e].destroy(), r[55][e] = null, delete r[55][e], r[56][e] && r[56][e].$componentId !== void 0 && r[56][e] && r[56][e].destroy(), r[56][e] = null, delete r[56][e], r[57][e] && r[57][e].$componentId !== void 0 && r[57][e] && r[57][e].destroy(), r[57][e] = null, delete r[57][e];
+				}
+				o.length = 0;
+				let m = s.length;
+				t !== null && t[Symbol.for("removeEffects")](f[53]);
+				let h = new Set(f[53]);
+				if (h.size > 0) {
+					let e = t?.[Symbol.for("effects")] || [], n = 0;
+					for (let t = 0; t < e.length; t++) h.has(e[t]) || (e[n++] = e[t]);
+					e.length = n;
+				}
+				f[53].length = 0;
+				for (let n = 0; n < m; n++) {
+					if (n < k || n >= A) continue;
+					let a = Object.create(t);
+					e = r[52], a.c = s[n], a.i = n, a.key = "" + a.c.key, o.push(a.key), e = r[52], r[53] === void 0 && (r[53] = {}), c[53] = {}, r[53][a.key] === void 0 && (r[53][a.key] = this.element({ parent: e || "root" }, t)), c[53].x = a.c.x, c[53].w = 160, r[53][a.key].nodeId === void 0 && r[53][a.key].populate(c[53]), e = r[53][a.key], r[54] === void 0 && (r[54] = {}), c[54] = {}, r[54][a.key] === void 0 && (r[54][a.key] = this.element({ parent: e || "root" }, t)), c[54].x = 8, c[54].w = 144, c[54].h = 144, c[54].rounded = 72, c[54].color = "0x1c1c24ff", r[54][a.key].nodeId === void 0 && r[54][a.key].populate(c[54]), e = r[54][a.key], r[55] === void 0 && (r[55] = {}), c[55] = {}, r[55][a.key] === void 0 && (r[55][a.key] = this.element({ parent: e || "root" }, t)), c[55].show = !!a.c.pic, c[55].w = 144, c[55].h = 144, c[55].rounded = 72, c[55].src = a.c.pic, r[55][a.key].nodeId === void 0 && r[55][a.key].populate(c[55]), e = r[53][a.key], r[56] === void 0 && (r[56] = {}), c[56] = {}, r[56][a.key] === void 0 && (r[56][a.key] = this.element({ parent: e || "root" }, t)), c[56].content = a.c.name, c[56].y = 158, c[56].size = 21, c[56].maxwidth = 160, c[56].maxlines = 1, c[56].align = "center", c[56].font = "lumio", c[56].color = "0xdcdce6ff", c[56].__textnode = !0, r[56][a.key].nodeId === void 0 && r[56][a.key].populate(c[56]), e = r[53][a.key], r[57] === void 0 && (r[57] = {}), c[57] = {}, r[57][a.key] === void 0 && (r[57][a.key] = this.element({ parent: e || "root" }, t)), c[57].content = a.c.role, c[57].y = 186, c[57].size = 18, c[57].maxwidth = 160, c[57].maxlines = 1, c[57].align = "center", c[57].font = "lumio", c[57].color = "0x8a8a9aff", c[57].__textnode = !0, r[57][a.key].nodeId === void 0 && r[57][a.key].populate(c[57]);
+					let l = () => {
+						r[53][a.key].set("x", a.c.x);
+					};
+					i(l, null), f[53].push(l), t[Symbol.for("effects")].push(l);
+					let u = () => {
+						r[55][a.key].set("show", !!a.c.pic);
+					};
+					i(u, null), f[53].push(u), t[Symbol.for("effects")].push(u);
+					let d = () => {
+						r[55][a.key].set("src", a.c.pic);
+					};
+					i(d, null), f[53].push(d), t[Symbol.for("effects")].push(d);
+					let p = () => {
+						r[56][a.key].set("content", a.c.name);
+					};
+					i(p, null), f[53].push(p), t[Symbol.for("effects")].push(p);
+					let m = () => {
+						r[57][a.key].set("content", a.c.role);
+					};
+					i(m, null), f[53].push(m), t[Symbol.for("effects")].push(m);
+				}
+				return f;
+			};
+			let j = () => {
+				l[53](t.cast, s, d[53]);
+			};
+			return t[Symbol.for("effects")].push(j), i(j, ["cast"]), e = s[52], c[58] = {}, s[58] = this.element({ parent: e || "root" }, t), c[58].show = t.zone === "cast", c[58].x = 96 + t.ki * t.CAST_STEP + 2, c[58].y = "-6", c[58].w = 156, c[58].h = 156, c[58].rounded = 78, c[58].color = "0x00000001", c[58].border = "{w: 4, color: '0xffffffff'}", s[58].populate(c[58]), {
+				elms: s,
+				cleanup: () => {
+					e = null, d[13].length = 0, _ = null, l[13]([], s, d[13]), l[13] = null, d[36].length = 0, b = null, l[36]([], s, d[36]), l[36] = null, x = null, d[39].length = 0, w = null, l[39]([], s, d[39]), l[39] = null, T = null, E = null, D = null, O = null, d[53].length = 0, j = null, l[53]([], s, d[53]), l[53] = null, t = null, m.length = 0, s.length = 0, r.length = 0, c.length = 0, l.length = 0, u.length = 0, p.length = 0;
+				},
+				skips: p
+			};
+		},
+		effects: [
+			function(e, t, n, r, i, a, o) {
+				t[1].set("y", { transition: {
+					value: e.scroll,
+					duration: 320,
+					easing: "cubic-bezier(.2,.8,.2,1)"
+				} });
+			},
+			function(e, t, n, r, i, a, o) {
+				t[2].set("show", !e.playing);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[2].set("h", e.HEAD);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[2].set("color", e.bg);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[3].set("src", e.x.hero);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[3].set("alpha", { transition: {
+					value: +!e.playing,
+					duration: 600
+				} });
+			},
+			function(e, t, n, r, i, a, o) {
+				t[4].set("y", e.HEAD);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[4].set("color", e.bg);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[5].set("color", {
+					top: e.shadeTop,
+					bottom: e.shadeMid
+				});
+			},
+			function(e, t, n, r, i, a, o) {
+				t[6].set("color", {
+					top: e.shadeMid,
+					bottom: e.shadeEnd
+				});
+			},
+			function(e, t, n, r, i, a, o) {
+				t[7].set("h", e.HEAD);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[7].set("color", {
+					left: e.shadeEnd,
+					right: e.shadeNone
+				});
+			},
+			function(e, t, n, r, i, a, o) {
+				t[8].set("src", e.x.poster);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[9].set("show", !!e.x.logo);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[9].set("y", 470 - e.logoH);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[9].set("w", e.logoW);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[9].set("h", e.logoH);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[9].set("src", e.x.logo);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[10].set("show", !e.x.logo);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[10].set("content", e.x.name);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[11].set("show", !!e.x.tagline);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[11].set("content", e.x.tagline);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[20].set("show", !!e.x.genres);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[20].set("content", e.x.genres);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[22].set("w", e.playW);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[22].set("scale", { transition: {
+					value: e.zone === "btns" && e.bi === 0 ? 1.06 : 1,
+					duration: 160
+				} });
+			},
+			function(e, t, n, r, i, a, o) {
+				t[23].set("src", e.icPlay);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[24].set("content", e.x.play);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[25].set("show", e.zone === "btns" && e.bi === 0);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[25].set("w", e.playW + 12);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[26].set("x", e.playW + 18);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[26].set("color", e.zone === "btns" && e.bi === 1 ? "0xffffffff" : "0xffffff2e");
+			},
+			function(e, t, n, r, i, a, o) {
+				t[27].set("src", e.zone === "btns" && e.bi === 1 ? e.icListDark : e.icList);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[28].set("show", !!e.x.trailer);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[28].set("x", e.playW + 102);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[28].set("w", e.trW);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[28].set("color", e.zone === "btns" && e.bi === 2 ? "0xffffffff" : "0xffffff2e");
+			},
+			function(e, t, n, r, i, a, o) {
+				t[29].set("src", e.zone === "btns" && e.bi === 2 ? e.icTrDark : e.icTr);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[30].set("content", e.tTrailer);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[30].set("color", e.zone === "btns" && e.bi === 2 ? "0x000000ff" : "0xffffffff");
+			},
+			function(e, t, n, r, i, a, o) {
+				t[31].set("x", e.playW + 102 + (e.x.trailer ? e.trW + 18 : 0));
+			},
+			function(e, t, n, r, i, a, o) {
+				t[31].set("w", e.srcW);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[31].set("color", e.zone === "btns" && e.bi === e.srcAt ? "0xffffffff" : "0xffffff2e");
+			},
+			function(e, t, n, r, i, a, o) {
+				t[32].set("content", e.tSources);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[32].set("color", e.zone === "btns" && e.bi === e.srcAt ? "0x000000ff" : "0xffffffff");
+			},
+			function(e, t, n, r, i, a, o) {
+				t[33].set("content", e.x.overview);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[33].set("y", e.HEAD + 10);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[34].set("show", e.seasons.length > 1);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[34].set("y", e.seasonsY);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[35].set("x", { transition: {
+					value: e.seasonsX,
+					duration: 220
+				} });
+			},
+			function(e, t, n, r, i, a, o) {
+				t[38].set("y", e.epsY);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[50].set("show", e.zone === "eps");
+			},
+			function(e, t, n, r, i, a, o) {
+				t[50].set("x", 96 + e.ei % 2 * (e.EP_W + 24) - 5);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[50].set("y", Math.floor(e.ei / 2) * e.EP_H - 5);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[50].set("w", e.EP_W + 10);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[50].set("h", e.EP_H - 10);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[51].set("show", e.cast.length > 0);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[51].set("content", e.tCast);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[51].set("y", e.castY);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[52].set("y", e.castY + 60);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[52].set("x", { transition: {
+					value: e.castX,
+					duration: 260,
+					easing: "cubic-bezier(.2,.8,.2,1)"
+				} });
+			},
+			function(e, t, n, r, i, a, o) {
+				t[58].set("show", e.zone === "cast");
+			},
+			function(e, t, n, r, i, a, o) {
+				t[58].set("x", 96 + e.ki * e.CAST_STEP + 2);
+			}
+		],
+		context: {},
+		usesHoverState: !1
+	},
+	state() {
+		let { bg: e, accent: t } = Vu();
+		return {
+			bg: e,
+			accent: t,
+			HEAD: Gf,
+			EP_W: Kf,
+			EP_H: qf,
+			CAST_STEP: Jf,
+			shadeTop: Yf(e, "33"),
+			shadeMid: Yf(e, "59"),
+			shadeEnd: Yf(e, "ff"),
+			shadeNone: Yf(e, "00"),
+			x: {
+				hero: "",
+				poster: "",
+				logo: "",
+				name: "",
+				tagline: "",
+				genres: "",
+				overview: "",
+				play: "",
+				trailer: ""
+			},
+			badges: [],
+			seasons: [],
+			eps: [],
+			cast: [],
+			list: [],
+			zone: "btns",
+			bi: 0,
+			si: 0,
+			ei: 0,
+			ki: 0,
+			scroll: 0,
+			playing: !1,
+			logoW: 600,
+			logoH: 150,
+			playW: 220,
+			trW: 180,
+			srcW: 150,
+			seasonsX: 0,
+			castX: 0,
+			seasonsY: 0,
+			epsY: 0,
+			castY: 0,
+			icPlay: "",
+			icList: "",
+			icListDark: "",
+			icTr: "",
+			icTrDark: "",
+			icStar: "",
+			icCheck: "",
+			icHidden: "",
+			tTrailer: X("Trailer"),
+			tSources: X("Sources"),
+			tCast: X("Cast")
+		};
+	},
+	computed: { srcAt() {
+		return this.x && this.x.trailer, this.x.trailer ? 3 : 2;
+	} },
+	hooks: { ready() {
+		window.LumioFast && (window.LumioFast.title = this), Z("play", 36, "#000000").then((e) => this.icPlay = e), Z("star", 20, "#F5C518").then((e) => this.icStar = e), Z("smartDisplay", 36, "#ffffff").then((e) => this.icTr = e), Z("smartDisplay", 36, "#000000").then((e) => this.icTrDark = e), Z("check", 20, "#ffffff").then((e) => this.icCheck = e), Z("eyeoff", 48, "#8a8a9a").then((e) => this.icHidden = e);
+	} },
+	methods: {
+		async open(e, t) {
+			let n = ++Xf;
+			window.LumioFast.trailerOff(), this.playing = !1, this.zone = "btns", this.bi = 0, this.si = 0, this.ei = 0, this.ki = 0, this.scroll = 0, this.castX = 0, this.seasonsX = 0, this.eps = [], this.list = [], this.$focus();
+			let r = await Vd(e, t).catch(() => null);
+			if (n === Xf) {
+				if (!r) return Y.toast && Y.toast("Couldn't load this title"), history.back();
+				this.x = r, this.listIcons(), this.drawBadges(""), Hd(e, t).then((e) => {
+					n === Xf && e && this.drawBadges(e);
+				}), this.lay(), this.drawCast(), e === "tv" && this.season(r.season), this.trailer(), typeof Y.prewarm == "function" && Y.prewarm(e, t, r.ps || void 0, r.pe || void 0, !0);
+			}
+		},
+		async refresh() {
+			let e = this.x;
+			if (!e || !e.id) return;
+			let t = await Vd(e.type, e.id).catch(() => null);
+			t && t.id === this.x.id && (this.x = t, this.listIcons(), t.type === "tv" && this.season(this.seasons[this.si] ? this.seasons[this.si].n : t.season, !0));
+		},
+		listIcons() {
+			let e = this.x.inList ? "bookmark" : "bookmarkO";
+			Z(e, 36, "#ffffff").then((e) => this.icList = e), Z(e, 36, "#000000").then((e) => this.icListDark = e);
+		},
+		trailer() {
+			let e = this.x;
+			e.trailer && window.LumioFast.trailerFor({
+				type: e.type,
+				id: e.id
+			}, () => window.LumioFast.page === "title" && this.x === e && this.zone === "btns" && !window.LumioFast.asleep, {
+				x: 0,
+				y: 0,
+				w: 1920,
+				h: Gf,
+				r: 0,
+				under: !0,
+				onPlay: () => {
+					this.x === e && (this.playing = !0);
+				},
+				onEnd: () => {
+					this.playing = !1;
+				}
+			});
+		},
+		stopTrailer() {
+			this.playing &&= (window.LumioFast.trailerOff(), !1);
+		},
+		drawBadges(e) {
+			let t = this.x, n = [], r = 0, i = (e, t) => {
+				let i = (e.tx || 14) + Math.round(t.length * 12.5) + 14;
+				n.push(Object.assign({
+					key: (e.kind || "b") + t,
+					text: t,
+					x: r,
+					w: i,
+					tx: 14
+				}, e)), r += i + 10;
+			};
+			t.badges.forEach((e) => i({}, e)), t.vote && i({
+				star: !0,
+				tx: 38,
+				kind: "s"
+			}, t.vote), t.imdb && i({
+				imdb: !0,
+				tx: 56,
+				kind: "i"
+			}, t.imdb), t.rt && i({
+				rt: !0,
+				fresh: t.rtFresh,
+				tx: 32,
+				kind: "r"
+			}, t.rt), e && i({
+				age: !0,
+				kind: "a"
+			}, e), this.badges = n;
+		},
+		lay() {
+			let e = this.x.type === "tv", t = 870 + (this.x.overview ? 130 : 20);
+			this.seasonsY = t, e && this.x.seasons.length > 1 && (t += 90), this.epsY = t, e && (t += Math.ceil(this.list.length / 2) * qf + 20), this.castY = t;
+		},
+		drawSeasons() {
+			let e = 96;
+			this.seasons = this.x.seasons.map((t, n) => {
+				let r = 48 + Math.round(t.name.length * 12.5), i = this.zone === "seasons" && n === this.si, a = t.n === this.cur, o = {
+					key: [
+						t.n,
+						i,
+						a
+					].join("|"),
+					n: t.n,
+					name: t.name,
+					x: e,
+					w: r,
+					focused: i,
+					on: a
+				};
+				return e += r + 12, o;
+			});
+			let t = this.seasons[this.si];
+			this.seasonsX = t && t.x + t.w > 1800 ? 1800 - t.x - t.w : 0;
+		},
+		async season(e, t) {
+			this.cur = e, this.si = Math.max(0, this.x.seasons.findIndex((t) => t.n === e)), this.drawSeasons();
+			let n = this.x, r = await Ud(n.id, e);
+			if (this.x === n && this.cur === e) {
+				if (this.list = r, t) this.ei = Math.min(this.ei, Math.max(0, r.length - 1));
+				else {
+					let e = r.findIndex((e) => e.cur);
+					this.ei = e >= 0 ? e : 0;
+				}
+				this.lay(), this.drawEps();
+			}
+		},
+		drawEps() {
+			this.eps = this.list.map((e, t) => {
+				let n = this.zone === "eps" && t === this.ei;
+				return Object.assign({}, e, {
+					key: [
+						this.cur,
+						e.k,
+						e.p,
+						e.seen
+					].join("|"),
+					x: 96 + t % 2 * 876,
+					y: Math.floor(t / 2) * qf,
+					focused: n
+				});
+			});
+		},
+		drawCast() {
+			this.cast = this.x.cast.map((e, t) => {
+				let n = this.zone === "cast" && t === this.ki;
+				return Object.assign({}, e, {
+					key: [
+						this.x.id,
+						e.id,
+						t
+					].join("|"),
+					x: 96 + t * Jf,
+					focused: n
+				});
+			}), this.castX = this.zone === "cast" ? -Math.max(0, this.ki - 8) * Jf : 0;
+		},
+		follow() {
+			this.zone !== "btns" && this.stopTrailer();
+			let e = 0;
+			this.zone === "seasons" ? e = this.seasonsY - 380 : this.zone === "eps" ? e = this.epsY + Math.floor(this.ei / 2) * qf - 420 : this.zone === "cast" && (e = this.castY - 560), this.scroll = -Math.max(0, e), this.drawSeasons(), this.castX = this.zone === "cast" ? -Math.max(0, this.ki - 8) * Jf : 0;
+		},
+		zones() {
+			let e = ["btns"];
+			return this.x.type === "tv" && this.x.seasons.length > 1 && e.push("seasons"), this.x.type === "tv" && this.list.length && e.push("eps"), this.cast.length && e.push("cast"), e;
+		},
+		go(e) {
+			window.LumioFast.trailerOff(), window.LumioFast.hide(), location.hash = e;
+		},
+		streamsHash(e, t) {
+			let n = this.x;
+			return n.type === "tv" ? `#/streams/tv/${n.id}/${e}/${t}` : `#/streams/movie/${n.id}/-/-`;
+		},
+		play() {
+			let e = this.x;
+			this.stopTrailer(), e.id && Y.quickPlay(e.type, e.id, e.ps || void 0, e.pe || void 0);
+		},
+		act() {
+			let e = this.x;
+			if (e.id) {
+				if (this.zone === "btns") return this.bi === 0 ? this.play() : this.bi === 1 ? (e.inList = Wd(e), this.listIcons()) : this.bi === 2 && e.trailer ? (this.stopTrailer(), Y.trailerOverlay(e.trailer)) : this.go(this.streamsHash(e.ps, e.pe));
+				if (this.zone === "seasons") {
+					let e = this.seasons[this.si];
+					e && this.season(e.n);
+				} else if (this.zone === "eps") {
+					let t = this.list[this.ei];
+					t && (this.stopTrailer(), Y.quickPlay("tv", e.id, t.sn, t.en));
+				} else if (this.zone === "cast") {
+					let e = this.x.cast[this.ki];
+					e && e.id && this.go("#/person/" + e.id);
+				}
+			}
+		},
+		hold() {
+			let e = this.x;
+			if (this.zone === "btns" && this.bi === 0) return this.go(this.streamsHash(e.ps, e.pe));
+			if (this.zone === "eps") {
+				let e = this.list[this.ei];
+				e && this.go(this.streamsHash(e.sn, e.en));
+			}
+		},
+		logoLoaded(e) {
+			if (!e || !e.w || !e.h) return;
+			let t = Math.min(760 / e.w, 176 / e.h);
+			this.logoW = Math.round(e.w * t), this.logoH = Math.round(e.h * t);
+		},
+		playLoaded(e) {
+			e && e.w && (this.playW = 66 + e.w + 30);
+		},
+		trLoaded(e) {
+			e && e.w && (this.trW = 64 + e.w + 28);
+		},
+		srcLoaded(e) {
+			e && e.w && (this.srcW = e.w + 52);
+		}
+	},
+	input: {
+		up() {
+			let e = this.zones(), t = e.indexOf(this.zone);
+			if (this.zone === "eps" && this.ei >= 2) return this.ei -= 2, this.follow();
+			t > 0 && (this.zone = e[t - 1], this.zone === "eps" && (this.ei = Math.max(0, this.list.length - 1 - (this.list.length - 1) % 2)), this.follow());
+		},
+		down() {
+			let e = this.zones(), t = e.indexOf(this.zone);
+			if (this.zone === "eps" && this.ei + 2 < this.list.length) return this.ei += 2, this.follow();
+			if (this.zone === "eps" && this.ei % 2 == 0 && this.ei + 1 < this.list.length && Math.floor((this.ei + 1) / 2) > Math.floor(this.ei / 2)) return this.ei += 1, this.follow();
+			t < e.length - 1 && (this.zone = e[t + 1], this.zone === "eps" && (this.ei = Math.min(this.ei, this.list.length - 1)), this.follow());
+		},
+		left() {
+			if (this.zone === "btns" && this.bi > 0) this.bi--;
+			else if (this.zone === "seasons" && this.si > 0) this.si--;
+			else if (this.zone === "eps" && this.ei % 2 == 1) this.ei--;
+			else if (this.zone === "cast" && this.ki > 0) this.ki--;
+			else return;
+			this.follow();
+		},
+		right() {
+			if (this.zone === "btns" && this.bi < this.srcAt) this.bi++;
+			else if (this.zone === "seasons" && this.si < this.seasons.length - 1) this.si++;
+			else if (this.zone === "eps" && this.ei % 2 == 0 && this.ei + 1 < this.list.length) this.ei++;
+			else if (this.zone === "cast" && this.ki < this.x.cast.length - 1) this.ki++;
+			else return;
+			this.follow();
+		},
+		enter() {
+			this.act();
+		},
+		play() {
+			this.play();
+		},
+		back() {
+			if (this.zone !== "btns") return this.zone = "btns", this.follow();
+			window.LumioFast.trailerOff(), history.back();
+		}
+	}
+}), Qf = 3800, $f = 96, ep = 1728, tp = [
+	[
+		"bsub",
+		"subs",
+		"Subtitles"
+	],
+	[
+		"baud",
+		"audio",
+		"Audio"
+	],
+	[
+		"bsrc",
+		"srcs",
+		"Sources"
+	],
+	[
+		"bspd",
+		"speed",
+		"Speed"
+	],
+	[
+		"bsize",
+		"aspect",
+		"Size"
+	],
+	[
+		"bscn",
+		"eyeOff",
+		"Scenes"
+	]
+], np = (() => {
+	try {
+		return (0, eval)("S").lang === "ar";
+	} catch {
+		return !1;
+	}
+})(), rp = (e) => {
+	e = Math.max(0, Math.floor(e || 0));
+	let t = Math.floor(e / 3600), n = Math.floor(e % 3600 / 60), r = String(e % 60).padStart(2, "0");
+	return t ? `${t}:${String(n).padStart(2, "0")}:${r}` : `${n}:${r}`;
+}, ip = () => Y.PLAYER || {}, ap = (e) => {
+	let t = ip().el;
+	return t ? t.querySelector(e) : null;
+}, op = (e) => {
+	let t = ap(e);
+	return t && t.click(), !!t;
+}, sp = Iu.Component("Player", {
+	code: {
+		render: function(e, t, n, r, i, a, o) {
+			let s = [], c = [], l = [], u = [], d = [], f = {}, p = [], m = [];
+			c[0] = {}, c[0].___wrapper = !0, s[0] = this.element({ parent: e || "root" }, t), c[0].w = 1920, c[0].h = 1080, c[0].alpha = { transition: {
+				value: +!!t.shown,
+				duration: 220
+			} }, s[0].populate(c[0]), e = s[0], c[1] = {}, s[1] = this.element({ parent: e || "root" }, t), c[1].w = 1920, c[1].h = 220, c[1].color = "{top: '0x0000008c', bottom: '0x00000000'}", s[1].populate(c[1]), e = s[0], c[2] = {}, s[2] = this.element({ parent: e || "root" }, t), c[2].y = 560, c[2].w = 1920, c[2].h = 280, c[2].color = "{top: '0x00000000', bottom: '0x0000008c'}", s[2].populate(c[2]), e = s[0], c[3] = {}, s[3] = this.element({ parent: e || "root" }, t), c[3].y = 840, c[3].w = 1920, c[3].h = 240, c[3].color = "{top: '0x0000008c', bottom: '0x000000eb'}", s[3].populate(c[3]), e = s[0], c[4] = {}, s[4] = this.element({ parent: e || "root" }, t), c[4].x = 80, c[4].y = 44, c[4].w = 96, c[4].h = 96, c[4].rounded = 48, c[4].color = t.zone === "top" && t.ti === 0 ? t.accent : "0x00000000", c[4].scale = { transition: {
+				value: t.zone === "top" && t.ti === 0 ? 1.1 : 1,
+				duration: 160
+			} }, s[4].populate(c[4]), e = s[4], c[5] = {}, s[5] = this.element({ parent: e || "root" }, t), c[5].x = 22, c[5].y = 22, c[5].w = 52, c[5].h = 52, c[5].src = t.icBack, s[5].populate(c[5]), e = s[0], c[6] = {}, s[6] = this.element({ parent: e || "root" }, t), c[6].x = t.tagsX, c[6].y = 70, s[6].populate(c[6]), e = s[6], d[7] = [], f[7] = [];
+			let h, g;
+			l[7] = (n = [], r, o) => {
+				let s = a(n), l = /* @__PURE__ */ new Set(), u = s.length, d = {};
+				for (h = d.from || 0, g = ("to" in d) ? d.to : s.length; u--;) {
+					let e = s[u];
+					u < g && u >= h && l.add("" + e.key);
+				}
+				let p = o.length;
+				for (; p--;) if (l.has(o[p]) === !1) {
+					let e = o[p];
+					r[7][e] && r[7][e].destroy(), r[7][e] = null, delete r[7][e], r[8][e] && r[8][e].$componentId !== void 0 && r[8][e] && r[8][e].destroy(), r[8][e] = null, delete r[8][e];
+				}
+				o.length = 0;
+				let m = s.length;
+				t !== null && t[Symbol.for("removeEffects")](f[7]);
+				let _ = new Set(f[7]);
+				if (_.size > 0) {
+					let e = t?.[Symbol.for("effects")] || [], n = 0;
+					for (let t = 0; t < e.length; t++) _.has(e[t]) || (e[n++] = e[t]);
+					e.length = n;
+				}
+				f[7].length = 0;
+				for (let n = 0; n < m; n++) {
+					if (n < h || n >= g) continue;
+					let a = Object.create(t);
+					e = r[6], a.g = s[n], a.i = n, a.key = "" + a.g.key, o.push(a.key), e = r[6], r[7] === void 0 && (r[7] = {}), c[7] = {}, r[7][a.key] === void 0 && (r[7][a.key] = this.element({ parent: e || "root" }, t)), c[7].x = a.g.x, c[7].w = a.g.w, c[7].h = 44, c[7].rounded = 10, c[7].color = a.g.bg, r[7][a.key].nodeId === void 0 && r[7][a.key].populate(c[7]), e = r[7][a.key], r[8] === void 0 && (r[8] = {}), c[8] = {}, r[8][a.key] === void 0 && (r[8][a.key] = this.element({ parent: e || "root" }, t)), c[8].content = a.g.text, c[8].x = 14, c[8].y = 10, c[8].size = 22, c[8].font = "lumio", c[8].color = a.g.fg, c[8].__textnode = !0, r[8][a.key].nodeId === void 0 && r[8][a.key].populate(c[8]);
+					let l = () => {
+						r[7][a.key].set("x", a.g.x);
+					};
+					i(l, null), f[7].push(l), t[Symbol.for("effects")].push(l);
+					let u = () => {
+						r[7][a.key].set("w", a.g.w);
+					};
+					i(u, null), f[7].push(u), t[Symbol.for("effects")].push(u);
+					let d = () => {
+						r[7][a.key].set("color", a.g.bg);
+					};
+					i(d, null), f[7].push(d), t[Symbol.for("effects")].push(d);
+					let p = () => {
+						r[8][a.key].set("content", a.g.text);
+					};
+					i(p, null), f[7].push(p), t[Symbol.for("effects")].push(p);
+					let m = () => {
+						r[8][a.key].set("color", a.g.fg);
+					};
+					i(m, null), f[7].push(m), t[Symbol.for("effects")].push(m);
+				}
+				return f;
+			};
+			let _ = () => {
+				l[7](t.tags, s, d[7]);
+			};
+			t[Symbol.for("effects")].push(_), i(_, ["tags"]), e = s[0], c[9] = {}, s[9] = this.element({ parent: e || "root" }, t), c[9].show = t.party, c[9].x = 1744, c[9].y = 44, c[9].w = 96, c[9].h = 96, c[9].rounded = 48, c[9].color = t.zone === "top" && t.ti === 1 ? t.accent : "0x00000000", c[9].scale = { transition: {
+				value: t.zone === "top" && t.ti === 1 ? 1.1 : 1,
+				duration: 160
+			} }, s[9].populate(c[9]), e = s[9], c[10] = {}, s[10] = this.element({ parent: e || "root" }, t), c[10].x = 22, c[10].y = 22, c[10].w = 52, c[10].h = 52, c[10].src = t.icParty, s[10].populate(c[10]), e = s[0], c[11] = {}, s[11] = this.element({ parent: e || "root" }, t), c[11].x = 652, c[11].y = 486, c[11].w = 108, c[11].h = 108, c[11].rounded = 54, c[11].color = t.zone === "mid" && t.mi === 0 ? t.accent : "0x00000000", c[11].scale = { transition: {
+				value: t.zone === "mid" && t.mi === 0 ? 1.1 : 1,
+				duration: 160
+			} }, s[11].populate(c[11]), e = s[11], c[12] = {}, s[12] = this.element({ parent: e || "root" }, t), c[12].x = 22, c[12].y = 22, c[12].w = 64, c[12].h = 64, c[12].src = t.icLeft, s[12].populate(c[12]), e = s[0], c[13] = {}, s[13] = this.element({ parent: e || "root" }, t), c[13].x = 888, c[13].y = 468, c[13].w = 144, c[13].h = 144, c[13].rounded = 72, c[13].color = t.zone === "mid" && t.mi === 1 ? t.accent : "0x00000061", c[13].scale = { transition: {
+				value: t.zone === "mid" && t.mi === 1 ? 1.1 : 1,
+				duration: 160
+			} }, s[13].populate(c[13]), e = s[13], c[14] = {}, s[14] = this.element({ parent: e || "root" }, t), c[14].x = 0, c[14].y = 0, c[14].w = 144, c[14].h = 144, c[14].rounded = 72, c[14].color = "0x00000001", c[14].border = "{w: 3, color: '0xffffff40'}", s[14].populate(c[14]), e = s[13], c[15] = {}, s[15] = this.element({ parent: e || "root" }, t), c[15].x = 36, c[15].y = 36, c[15].w = 72, c[15].h = 72, c[15].src = t.paused ? t.icPlay : t.icPause, s[15].populate(c[15]), e = s[0], c[16] = {}, s[16] = this.element({ parent: e || "root" }, t), c[16].show = t.loading, c[16].x = 870, c[16].y = 450, c[16].w = 180, c[16].h = 180, c[16].pivot = .5, c[16].src = t.icRing, c[16].rotation = { transition: {
+				value: t.spin,
+				duration: 1e3,
+				easing: "linear"
+			} }, s[16].populate(c[16]), e = s[0], c[17] = {}, s[17] = this.element({ parent: e || "root" }, t), c[17].x = 1160, c[17].y = 486, c[17].w = 108, c[17].h = 108, c[17].rounded = 54, c[17].color = t.zone === "mid" && t.mi === 2 ? t.accent : "0x00000000", c[17].scale = { transition: {
+				value: t.zone === "mid" && t.mi === 2 ? 1.1 : 1,
+				duration: 160
+			} }, s[17].populate(c[17]), e = s[17], c[18] = {}, s[18] = this.element({ parent: e || "root" }, t), c[18].x = 22, c[18].y = 22, c[18].w = 64, c[18].h = 64, c[18].src = t.icRight, s[18].populate(c[18]), e = s[0], c[19] = {}, s[19] = this.element({ parent: e || "root" }, t), c[19].show = t.live, c[19].x = 96, c[19].y = 772, c[19].w = 92, c[19].h = 40, c[19].rounded = 10, c[19].color = "0xe11d48ff", s[19].populate(c[19]), e = s[19], c[20] = {}, s[20] = this.element({ parent: e || "root" }, t), c[20].content = t.tLive, c[20].y = 8, c[20].size = 22, c[20].maxwidth = 92, c[20].align = "center", c[20].font = "lumio", c[20].color = "0xffffffff", c[20].__textnode = !0, s[20].populate(c[20]), e = s[0], c[21] = {}, s[21] = this.element({ parent: e || "root" }, t), c[21].content = t.title, c[21].x = t.live ? 206 : 96, c[21].y = 764, c[21].size = 48, c[21].maxwidth = 1500, c[21].maxlines = 1, c[21].font = "lumio", c[21].color = "0xffffffff", c[21].__textnode = !0, s[21].populate(c[21]), e = s[0], c[22] = {}, s[22] = this.element({ parent: e || "root" }, t), c[22].show = !!t.meta, c[22].content = t.meta, c[22].x = 96, c[22].y = 828, c[22].size = 30, c[22].maxwidth = 1500, c[22].maxlines = 1, c[22].font = "lumio", c[22].color = "0xffffffb8", c[22].__textnode = !0, s[22].populate(c[22]), e = s[0], c[23] = {}, s[23] = this.element({ parent: e || "root" }, t), c[23].show = !t.live, c[23].x = t.BAR_X, c[23].y = 890, c[23].w = t.BAR_W, c[23].h = t.zone === "seek" ? 12 : 8, c[23].rounded = 6, c[23].color = "0xffffff38", s[23].populate(c[23]), e = s[23], c[24] = {}, s[24] = this.element({ parent: e || "root" }, t), c[24].w = Math.max(0, Math.round(t.BAR_W * t.frac)), c[24].h = t.zone === "seek" ? 12 : 8, c[24].rounded = 6, c[24].color = t.accent, s[24].populate(c[24]), e = s[23], c[25] = {}, s[25] = this.element({ parent: e || "root" }, t), c[25].show = t.zone === "seek", c[25].x = Math.round(t.BAR_W * t.frac) - 16, c[25].y = "-10", c[25].w = 32, c[25].h = 32, c[25].rounded = 16, c[25].color = "0xffffffff", s[25].populate(c[25]), e = s[23], c[26] = {}, s[26] = this.element({ parent: e || "root" }, t), c[26].show = t.scrubbing, c[26].x = Math.round(t.BAR_W * t.frac) - 80, c[26].y = "-74", c[26].w = 160, c[26].h = 52, c[26].rounded = 26, c[26].color = "0x000000c8", s[26].populate(c[26]), e = s[26], c[27] = {}, s[27] = this.element({ parent: e || "root" }, t), c[27].content = t.scrubText, c[27].y = 12, c[27].size = 26, c[27].maxwidth = 160, c[27].align = "center", c[27].font = "lumio", c[27].color = "0xffffffff", c[27].__textnode = !0, s[27].populate(c[27]), e = s[0], c[28] = {}, s[28] = this.element({ parent: e || "root" }, t), c[28].x = 80, c[28].y = 928, s[28].populate(c[28]), e = s[28], d[29] = [], f[29] = [];
+			let v, y;
+			l[29] = (n = [], r, o) => {
+				let s = a(n), l = /* @__PURE__ */ new Set(), u = s.length, d = {};
+				for (v = d.from || 0, y = ("to" in d) ? d.to : s.length; u--;) {
+					let e = s[u];
+					u < y && u >= v && l.add("" + e.key);
+				}
+				let p = o.length;
+				for (; p--;) if (l.has(o[p]) === !1) {
+					let e = o[p];
+					r[29][e] && r[29][e].destroy(), r[29][e] = null, delete r[29][e], r[30][e] && r[30][e].$componentId !== void 0 && r[30][e] && r[30][e].destroy(), r[30][e] = null, delete r[30][e], r[31][e] && r[31][e].$componentId !== void 0 && r[31][e] && r[31][e].destroy(), r[31][e] = null, delete r[31][e];
+				}
+				o.length = 0;
+				let m = s.length;
+				t !== null && t[Symbol.for("removeEffects")](f[29]);
+				let h = new Set(f[29]);
+				if (h.size > 0) {
+					let e = t?.[Symbol.for("effects")] || [], n = 0;
+					for (let t = 0; t < e.length; t++) h.has(e[t]) || (e[n++] = e[t]);
+					e.length = n;
+				}
+				f[29].length = 0;
+				for (let n = 0; n < m; n++) {
+					if (n < v || n >= y) continue;
+					let a = Object.create(t);
+					e = r[28], a.b = s[n], a.i = n, a.key = "" + a.b.key, o.push(a.key), e = r[28], r[29] === void 0 && (r[29] = {}), c[29] = {}, r[29][a.key] === void 0 && (r[29][a.key] = this.element({ parent: e || "root" }, t)), c[29].x = a.b.x, c[29].w = a.b.w, c[29].h = 88, c[29].rounded = 44, c[29].color = a.b.focused ? a.accent : "0x00000000", r[29][a.key].nodeId === void 0 && r[29][a.key].populate(c[29]), e = r[29][a.key], r[30] === void 0 && (r[30] = {}), c[30] = {}, r[30][a.key] === void 0 && (r[30][a.key] = this.element({ parent: e || "root" }, t)), c[30].x = 22, c[30].y = 22, c[30].w = 44, c[30].h = 44, c[30].src = a.b.icon, r[30][a.key].nodeId === void 0 && r[30][a.key].populate(c[30]), e = r[29][a.key], r[31] === void 0 && (r[31] = {}), c[31] = {}, r[31][a.key] === void 0 && (r[31][a.key] = this.element({ parent: e || "root" }, t)), c[31].show = a.b.focused, c[31].content = a.b.label, c[31].x = 76, c[31].y = 28, c[31].size = 28, c[31].font = "lumio", c[31].color = "0xffffffff", c[31].__textnode = !0, r[31][a.key].nodeId === void 0 && r[31][a.key].populate(c[31]);
+					let l = () => {
+						r[29][a.key].set("x", a.b.x);
+					};
+					i(l, null), f[29].push(l), t[Symbol.for("effects")].push(l);
+					let u = () => {
+						r[29][a.key].set("w", a.b.w);
+					};
+					i(u, null), f[29].push(u), t[Symbol.for("effects")].push(u);
+					let d = () => {
+						r[30][a.key].set("src", a.b.icon);
+					};
+					i(d, null), f[29].push(d), t[Symbol.for("effects")].push(d);
+					let p = () => {
+						r[31][a.key].set("show", a.b.focused);
+					};
+					i(p, null), f[29].push(p), t[Symbol.for("effects")].push(p);
+					let m = () => {
+						r[31][a.key].set("content", a.b.label);
+					};
+					i(m, null), f[29].push(m), t[Symbol.for("effects")].push(m);
+				}
+				return f;
+			};
+			let b = () => {
+				l[29](t.pills, s, d[29]);
+			};
+			t[Symbol.for("effects")].push(b), i(b, ["pills"]);
+			let x = () => {
+				t.accent;
+				for (let e = 0; e < t.pills.length; e++) {
+					if (e < v || e >= y) continue;
+					let n = {};
+					n.i = e, n.b = t.pills[e], n.key = n.b.key, s[29][n.key].set("color", n.b.focused ? t.accent : "0x00000000");
+				}
+			};
+			return t[Symbol.for("effects")].push(x), i(x), e = s[0], c[32] = {}, s[32] = this.element({ parent: e || "root" }, t), c[32].content = t.clock, c[32].x = 1824, c[32].y = 954, c[32].size = 34, c[32].mount = "{x: 1}", c[32].font = "lumio", c[32].color = "0xffffffe6", c[32].__textnode = !0, s[32].populate(c[32]), {
+				elms: s,
+				cleanup: () => {
+					e = null, d[7].length = 0, _ = null, l[7]([], s, d[7]), l[7] = null, d[29].length = 0, b = null, l[29]([], s, d[29]), l[29] = null, x = null, t = null, m.length = 0, s.length = 0, r.length = 0, c.length = 0, l.length = 0, u.length = 0, p.length = 0;
+				},
+				skips: p
+			};
+		},
+		effects: [
+			function(e, t, n, r, i, a, o) {
+				t[0].set("alpha", { transition: {
+					value: +!!e.shown,
+					duration: 220
+				} });
+			},
+			function(e, t, n, r, i, a, o) {
+				t[4].set("color", e.zone === "top" && e.ti === 0 ? e.accent : "0x00000000");
+			},
+			function(e, t, n, r, i, a, o) {
+				t[4].set("scale", { transition: {
+					value: e.zone === "top" && e.ti === 0 ? 1.1 : 1,
+					duration: 160
+				} });
+			},
+			function(e, t, n, r, i, a, o) {
+				t[5].set("src", e.icBack);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[6].set("x", e.tagsX);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[9].set("show", e.party);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[9].set("color", e.zone === "top" && e.ti === 1 ? e.accent : "0x00000000");
+			},
+			function(e, t, n, r, i, a, o) {
+				t[9].set("scale", { transition: {
+					value: e.zone === "top" && e.ti === 1 ? 1.1 : 1,
+					duration: 160
+				} });
+			},
+			function(e, t, n, r, i, a, o) {
+				t[10].set("src", e.icParty);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[11].set("color", e.zone === "mid" && e.mi === 0 ? e.accent : "0x00000000");
+			},
+			function(e, t, n, r, i, a, o) {
+				t[11].set("scale", { transition: {
+					value: e.zone === "mid" && e.mi === 0 ? 1.1 : 1,
+					duration: 160
+				} });
+			},
+			function(e, t, n, r, i, a, o) {
+				t[12].set("src", e.icLeft);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[13].set("color", e.zone === "mid" && e.mi === 1 ? e.accent : "0x00000061");
+			},
+			function(e, t, n, r, i, a, o) {
+				t[13].set("scale", { transition: {
+					value: e.zone === "mid" && e.mi === 1 ? 1.1 : 1,
+					duration: 160
+				} });
+			},
+			function(e, t, n, r, i, a, o) {
+				t[15].set("src", e.paused ? e.icPlay : e.icPause);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[16].set("show", e.loading);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[16].set("src", e.icRing);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[16].set("rotation", { transition: {
+					value: e.spin,
+					duration: 1e3,
+					easing: "linear"
+				} });
+			},
+			function(e, t, n, r, i, a, o) {
+				t[17].set("color", e.zone === "mid" && e.mi === 2 ? e.accent : "0x00000000");
+			},
+			function(e, t, n, r, i, a, o) {
+				t[17].set("scale", { transition: {
+					value: e.zone === "mid" && e.mi === 2 ? 1.1 : 1,
+					duration: 160
+				} });
+			},
+			function(e, t, n, r, i, a, o) {
+				t[18].set("src", e.icRight);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[19].set("show", e.live);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[20].set("content", e.tLive);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[21].set("content", e.title);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[21].set("x", e.live ? 206 : 96);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[22].set("show", !!e.meta);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[22].set("content", e.meta);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[23].set("show", !e.live);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[23].set("x", e.BAR_X);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[23].set("w", e.BAR_W);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[23].set("h", e.zone === "seek" ? 12 : 8);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[24].set("w", Math.max(0, Math.round(e.BAR_W * e.frac)));
+			},
+			function(e, t, n, r, i, a, o) {
+				t[24].set("h", e.zone === "seek" ? 12 : 8);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[24].set("color", e.accent);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[25].set("show", e.zone === "seek");
+			},
+			function(e, t, n, r, i, a, o) {
+				t[25].set("x", Math.round(e.BAR_W * e.frac) - 16);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[26].set("show", e.scrubbing);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[26].set("x", Math.round(e.BAR_W * e.frac) - 80);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[27].set("content", e.scrubText);
+			},
+			function(e, t, n, r, i, a, o) {
+				t[32].set("content", e.clock);
+			}
+		],
+		context: {},
+		usesHoverState: !1
+	},
+	state() {
+		let { accent: e } = Vu();
+		return {
+			accent: e,
+			BAR_X: $f,
+			BAR_W: ep,
+			shown: !1,
+			zone: "mid",
+			ti: 0,
+			mi: 1,
+			pi: 0,
+			title: "",
+			meta: "",
+			live: !1,
+			zap: !1,
+			party: !1,
+			paused: !1,
+			loading: !1,
+			spin: 0,
+			pos: 0,
+			dur: 0,
+			scrubTo: null,
+			hideT: 0,
+			goT: 0,
+			run: 0,
+			at: 0,
+			tags: [],
+			tagsX: 1824,
+			pills: [],
+			icBack: "",
+			icParty: "",
+			icPlay: "",
+			icPause: "",
+			icLeft: "",
+			icRight: "",
+			icRing: "",
+			icons: {},
+			tLive: X("LIVE")
+		};
+	},
+	computed: {
+		frac() {
+			this.dur, this.scrubTo, this.pos;
+			let e = this.dur, t = this.scrubTo == null ? this.pos : this.scrubTo;
+			return e > 0 ? Math.max(0, Math.min(1, t / e)) : 0;
+		},
+		scrubbing() {
+			return this.scrubTo, this.scrubTo != null;
+		},
+		scrubText() {
+			return this.scrubTo, rp(this.scrubTo);
+		},
+		clock() {
+			if (this.live, this.scrubTo, this.pos, this.dur, this.live) {
+				let e = /* @__PURE__ */ new Date();
+				return `${e.getHours()}:${String(e.getMinutes()).padStart(2, "0")}`;
+			}
+			return `${rp(this.scrubTo == null ? this.pos : this.scrubTo)} / ${rp(this.dur)}`;
+		}
+	},
+	hooks: { ready() {
+		window.LumioFast && (window.LumioFast.player = this), Z("back", 52, "#ffffff", !1).then((e) => this.icBack = e), Z("group", 52, "#ffffff").then((e) => this.icParty = e), Z("play", 72, "#ffffff").then((e) => this.icPlay = e), Z("pause", 72, "#ffffff").then((e) => this.icPause = e), cp().then((e) => this.icRing = e), Promise.all(tp.map(([, e]) => Z(e, 44, "#ffffff").then((t) => [e, t]))).then((e) => {
+			this.icons = Object.fromEntries(e);
+		}), this.$setInterval(() => {
+			if (!this.shown) return;
+			let e = ip().v, t = ip().el;
+			if (!e || !t) return;
+			this.pos = e.currentTime || 0, this.dur = isFinite(e.duration) ? e.duration : 0, this.paused = !!e.paused, this.loading = t.classList.contains("loading"), this.loading && (this.spin += 90);
+			let n = ap("#pmeta");
+			n && n.textContent !== this.meta && (this.meta = n.textContent);
+		}, 250);
+	} },
+	methods: {
+		start() {
+			let e = ip().req || {};
+			this.live = e.type === "live", this.zap = this.live && !!(ip().channels && ip().channels.length > 1), this.title = e.title || "", this.meta = e.subtitle || "", this.party = !!ap("#pparty");
+			let t = this.zap ? ["prevT", "next"] : this.live ? [null, null] : ["rew", "fwd"];
+			Promise.all(t.map((e) => e ? Z(e, 64, "#ffffff") : Promise.resolve(""))).then(([e, t]) => {
+				this.icLeft = e, this.icRight = t;
+			}), this.scrubTo = null, this.show("mid");
+		},
+		show(e) {
+			let t = this.shown;
+			this.zone = e || (t ? this.zone : "mid"), t || (this.mi = 1, this.ti = 0, this.pi = 0), this.shown = !0, this.drawTags(), this.drawPills(), window.LumioFast.controls(!0), this.$focus(), this.later();
+		},
+		hide() {
+			clearTimeout(this.hideT), this.scrubTo != null && this.commit(), this.shown = !1, window.LumioFast.controls(!1);
+		},
+		later() {
+			clearTimeout(this.hideT), this.hideT = setTimeout(() => {
+				let e = ip().v;
+				this.shown && e && !e.paused && this.scrubTo == null ? this.hide() : this.shown && this.later();
+			}, Qf);
+		},
+		key(e) {
+			if (e === "ArrowLeft" || e === "ArrowRight") return this.live ? (this.zap && op(e === "ArrowLeft" ? "#prew" : "#pfwd"), this.show("mid")) : (this.show("seek"), this.scrub(e === "ArrowRight" ? 1 : -1));
+			this.show("mid");
+		},
+		drawTags() {
+			let e = [...ip().el && ip().el.querySelectorAll("#ptags .p-tag") || []], t = 0, n = e.map((e, n) => {
+				let r = e.textContent || "", i = e.className, a = /gold/.test(i) ? ["#F5C518", "#000000"] : /blue/.test(i) ? ["#2563EB", "#ffffff"] : /teal/.test(i) ? ["#0D9488", "#ffffff"] : ["#ffffff2e", "#ffffff"], o = 28 + Math.round(r.length * 12.5), s = {
+					key: n + r,
+					text: r,
+					x: t,
+					w: o,
+					bg: a[0],
+					fg: a[1]
+				};
+				return t += o + 10, s;
+			});
+			this.tags = n, this.tagsX = (this.party ? 1728 : 1824) - Math.max(0, t - 10);
+		},
+		drawPills() {
+			let e = 0;
+			this.pills = tp.filter(([e]) => ap("#" + e)).map(([t, n, r], i) => {
+				let a = this.zone === "btns" && i === this.pi, o = X(r), s = a ? 100 + Math.round(o.length * 15) : 88, c = {
+					key: [t, a].join("|"),
+					id: t,
+					icon: this.icons[n] || "",
+					label: o,
+					x: e,
+					w: s,
+					focused: a
+				};
+				return e += s + 12, c;
+			});
+		},
+		scrub(e) {
+			let t = ip().v;
+			if (!t) return;
+			let n = Date.now();
+			this.run = n - (this.at || 0) < 700 ? (this.run || 0) + 1 : 0, this.at = n;
+			let r = this.run > 20 ? 60 : this.run > 8 ? 30 : 10, i = t.duration || 0, a = this.scrubTo == null ? t.currentTime : this.scrubTo;
+			this.pos = t.currentTime || 0, this.dur = isFinite(i) ? i : 0, this.scrubTo = Math.max(0, Math.min(i ? i - 2 : 1e9, a + e * r)), clearTimeout(this.goT), this.goT = setTimeout(() => this.commit(), 650);
+		},
+		commit() {
+			clearTimeout(this.goT);
+			let e = ip().v, t = this.scrubTo;
+			this.scrubTo = null, e && t != null && (e.currentTime = t, this.pos = t);
+		},
+		act() {
+			if (this.zone === "top") return this.ti === 0 ? (this.hide(), op("#pclose")) : (this.hide(), op("#pparty"));
+			if (this.zone === "mid") {
+				if (this.mi === 1) {
+					op("#ppp"), this.paused = !this.paused;
+					return;
+				}
+				return op(this.mi === 0 ? "#prew" : "#pfwd");
+			}
+			if (this.zone === "seek") {
+				if (this.scrubTo != null) return this.commit();
+				op("#ppp"), this.paused = !this.paused;
+				return;
+			}
+			let e = this.pills[this.pi];
+			e && (this.hide(), op("#" + e.id));
+		},
+		zones() {
+			return [
+				"top",
+				"mid",
+				...this.live ? [] : ["seek"],
+				"btns"
+			];
+		},
+		side(e) {
+			this.zone === "seek" ? this.scrub(e) : this.zone === "top" ? this.ti = Math.max(0, Math.min(+!!this.party, this.ti + e)) : this.zone === "mid" ? this.mi = Math.max(0, Math.min(2, this.mi + e)) : this.zone === "btns" && (this.pi = Math.max(0, Math.min(this.pills.length - 1, this.pi + e)), this.drawPills()), this.later();
+		}
+	},
+	input: {
+		left() {
+			this.side(np ? 1 : -1);
+		},
+		right() {
+			this.side(np ? -1 : 1);
+		},
+		up() {
+			let e = this.zones(), t = e.indexOf(this.zone);
+			t > 0 && (this.zone = e[t - 1], this.drawPills()), this.later();
+		},
+		down() {
+			let e = this.zones(), t = e.indexOf(this.zone);
+			t < e.length - 1 && (this.zone = e[t + 1], this.drawPills()), this.later();
+		},
+		enter() {
+			this.act(), this.later();
+		},
+		play() {
+			op("#ppp"), this.paused = !this.paused, this.later();
+		},
+		back() {
+			this.hide(), op("#pclose");
+		}
+	}
+});
+function cp() {
+	let e = document.createElement("canvas"), t = e.getContext("2d");
+	e.width = e.height = 360, t.scale(2, 2), t.lineWidth = 5, t.lineCap = "round", t.strokeStyle = "rgba(255,255,255,.14)", t.beginPath(), t.arc(90, 90, 84, 0, Math.PI * 2), t.stroke(), t.strokeStyle = "#ffffff", t.beginPath(), t.arc(90, 90, 84, -Math.PI / 2, Math.PI * .35), t.stroke();
+	try {
+		return Promise.resolve(e.toDataURL("image/png"));
+	} catch {
+		return Promise.resolve("");
+	}
+}
+// src/App.js
+var lp = ".sheet, .qp, .pop-bg, .lift-bg, .trailer-full, .welcome, .docbox", up = () => {
+	let e = window.LumioFast;
+	return e ? e.playing ? !e.ctl || !!document.querySelector(lp) : !e.active || e.menu || !!document.querySelector(".player, " + lp) : !0;
+}, dp = Iu.Application({
+	components: {
+		Home: af,
+		Catalog: _f,
+		LiveTv: Ef,
+		Soccer: If,
+		Settings: Wf,
+		Title: Zf,
+		Player: sp
+	},
+	code: {
+		render: function(e, t, n, r, i, a, o) {
+			let s = [], c = /* @__PURE__ */ "parent.rotation.rich.w.h.x.y.z.zIndex.color.src.texture.image.map.frame.fit.rtt.mount.pivot.scale.show.alpha.rounded.border.shadow.shader.clipping.clipradius.overflow.font.size.maxwidth.maxheight.maxlines.textoverflow.letterspacing.lineheight.contain.align.content.placement.inspector-data.interactive".split("."), l = [], u = [], d = [], f = [], p, m, h, g = !1, _ = 0, v = [];
+			if (l[0] = {}, l[0].___wrapper = !0, s[0] = this.element({ parent: e || "root" }, g === !0 ? h : t), l[0].w = 1920, l[0].h = 1080, s[0].populate(l[0]), g === !0 && --_, e = s[0], l[1] = {}, s[1] = this.element({ parent: e || "root" }, g === !0 ? h : t), l[1].w = 1920, l[1].h = 1080, l[1].scale = t.rtl ? "{x: -1, y: 1}" : 1, s[1].populate(l[1]), g === !0 && --_, v[2] = n.components && n.components.Home || r.Home, v[2].prepare !== void 0 && v[2].prepare(), e = s[1], l[2] = {}, s[2] = this.element({ parent: e || "root" }, g === !0 ? h : t), l[2].holder = !0, l[2].interactive = v[2].needsInteractive, l[2].alpha = +(t.page === "home"), f[2] = [], v[2] !== void 0 && v[2][Symbol.for("config")].props !== void 0) {
+				let e = v[2][Symbol.for("config")].props;
+				Array.isArray(e) === !1 && (e = Object.keys(v[2][Symbol.for("config")].props));
+				for (let t = 0; t < e.length; t++) {
+					let n = e[t];
+					c.indexOf(n) === -1 && (delete l[2][n], f[2].push(n));
+				}
+			}
+			if (s[2].populate(l[2]), g === !0 && --_, e = s[2], d[3] = {}, d[3].ref = "home", m = +(t.page === "home"), Array.isArray(m) === !0 && (m = a(m).slice(0)), d[3].alpha = m, p = d[3].is || "Home", r[3], typeof p == "string") {
+				if (r[3] = n.components && n.components[p] || r[p], !r[3]) throw Error("Component \"Home\" not found");
+			} else typeof p == "function" && p[Symbol.for("isComponent")] === !0 && (r[3] = p);
+			if (s[3] = r[3].call(null, { props: d[3] }, s[2], t), s[3][Symbol.for("slots")][0] ? (e = s[3][Symbol.for("slots")][0], h = s[3], g = !0) : e = s[3][Symbol.for("children")][0], g === !0 && _ === 0 && (g = !1), v[4] = n.components && n.components.Catalog || r.Catalog, v[4].prepare !== void 0 && v[4].prepare(), e = s[1], l[4] = {}, s[4] = this.element({ parent: e || "root" }, g === !0 ? h : t), l[4].holder = !0, l[4].interactive = v[4].needsInteractive, l[4].alpha = +(t.page === "catalog"), f[4] = [], v[4] !== void 0 && v[4][Symbol.for("config")].props !== void 0) {
+				let e = v[4][Symbol.for("config")].props;
+				Array.isArray(e) === !1 && (e = Object.keys(v[4][Symbol.for("config")].props));
+				for (let t = 0; t < e.length; t++) {
+					let n = e[t];
+					c.indexOf(n) === -1 && (delete l[4][n], f[4].push(n));
+				}
+			}
+			if (s[4].populate(l[4]), g === !0 && --_, e = s[4], d[5] = {}, d[5].ref = "catalog", m = +(t.page === "catalog"), Array.isArray(m) === !0 && (m = a(m).slice(0)), d[5].alpha = m, p = d[5].is || "Catalog", r[5], typeof p == "string") {
+				if (r[5] = n.components && n.components[p] || r[p], !r[5]) throw Error("Component \"Catalog\" not found");
+			} else typeof p == "function" && p[Symbol.for("isComponent")] === !0 && (r[5] = p);
+			if (s[5] = r[5].call(null, { props: d[5] }, s[4], t), s[5][Symbol.for("slots")][0] ? (e = s[5][Symbol.for("slots")][0], h = s[5], g = !0) : e = s[5][Symbol.for("children")][0], g === !0 && _ === 0 && (g = !1), v[6] = n.components && n.components.LiveTv || r.LiveTv, v[6].prepare !== void 0 && v[6].prepare(), e = s[1], l[6] = {}, s[6] = this.element({ parent: e || "root" }, g === !0 ? h : t), l[6].holder = !0, l[6].interactive = v[6].needsInteractive, l[6].alpha = +(t.page === "livetv"), f[6] = [], v[6] !== void 0 && v[6][Symbol.for("config")].props !== void 0) {
+				let e = v[6][Symbol.for("config")].props;
+				Array.isArray(e) === !1 && (e = Object.keys(v[6][Symbol.for("config")].props));
+				for (let t = 0; t < e.length; t++) {
+					let n = e[t];
+					c.indexOf(n) === -1 && (delete l[6][n], f[6].push(n));
+				}
+			}
+			if (s[6].populate(l[6]), g === !0 && --_, e = s[6], d[7] = {}, d[7].ref = "livetv", m = +(t.page === "livetv"), Array.isArray(m) === !0 && (m = a(m).slice(0)), d[7].alpha = m, p = d[7].is || "LiveTv", r[7], typeof p == "string") {
+				if (r[7] = n.components && n.components[p] || r[p], !r[7]) throw Error("Component \"LiveTv\" not found");
+			} else typeof p == "function" && p[Symbol.for("isComponent")] === !0 && (r[7] = p);
+			if (s[7] = r[7].call(null, { props: d[7] }, s[6], t), s[7][Symbol.for("slots")][0] ? (e = s[7][Symbol.for("slots")][0], h = s[7], g = !0) : e = s[7][Symbol.for("children")][0], g === !0 && _ === 0 && (g = !1), v[8] = n.components && n.components.Soccer || r.Soccer, v[8].prepare !== void 0 && v[8].prepare(), e = s[1], l[8] = {}, s[8] = this.element({ parent: e || "root" }, g === !0 ? h : t), l[8].holder = !0, l[8].interactive = v[8].needsInteractive, l[8].alpha = +(t.page === "soccer"), f[8] = [], v[8] !== void 0 && v[8][Symbol.for("config")].props !== void 0) {
+				let e = v[8][Symbol.for("config")].props;
+				Array.isArray(e) === !1 && (e = Object.keys(v[8][Symbol.for("config")].props));
+				for (let t = 0; t < e.length; t++) {
+					let n = e[t];
+					c.indexOf(n) === -1 && (delete l[8][n], f[8].push(n));
+				}
+			}
+			if (s[8].populate(l[8]), g === !0 && --_, e = s[8], d[9] = {}, d[9].ref = "soccer", m = +(t.page === "soccer"), Array.isArray(m) === !0 && (m = a(m).slice(0)), d[9].alpha = m, p = d[9].is || "Soccer", r[9], typeof p == "string") {
+				if (r[9] = n.components && n.components[p] || r[p], !r[9]) throw Error("Component \"Soccer\" not found");
+			} else typeof p == "function" && p[Symbol.for("isComponent")] === !0 && (r[9] = p);
+			if (s[9] = r[9].call(null, { props: d[9] }, s[8], t), s[9][Symbol.for("slots")][0] ? (e = s[9][Symbol.for("slots")][0], h = s[9], g = !0) : e = s[9][Symbol.for("children")][0], g === !0 && _ === 0 && (g = !1), v[10] = n.components && n.components.Settings || r.Settings, v[10].prepare !== void 0 && v[10].prepare(), e = s[1], l[10] = {}, s[10] = this.element({ parent: e || "root" }, g === !0 ? h : t), l[10].holder = !0, l[10].interactive = v[10].needsInteractive, l[10].alpha = +(t.page === "settings"), f[10] = [], v[10] !== void 0 && v[10][Symbol.for("config")].props !== void 0) {
+				let e = v[10][Symbol.for("config")].props;
+				Array.isArray(e) === !1 && (e = Object.keys(v[10][Symbol.for("config")].props));
+				for (let t = 0; t < e.length; t++) {
+					let n = e[t];
+					c.indexOf(n) === -1 && (delete l[10][n], f[10].push(n));
+				}
+			}
+			if (s[10].populate(l[10]), g === !0 && --_, e = s[10], d[11] = {}, d[11].ref = "settings", m = +(t.page === "settings"), Array.isArray(m) === !0 && (m = a(m).slice(0)), d[11].alpha = m, p = d[11].is || "Settings", r[11], typeof p == "string") {
+				if (r[11] = n.components && n.components[p] || r[p], !r[11]) throw Error("Component \"Settings\" not found");
+			} else typeof p == "function" && p[Symbol.for("isComponent")] === !0 && (r[11] = p);
+			if (s[11] = r[11].call(null, { props: d[11] }, s[10], t), s[11][Symbol.for("slots")][0] ? (e = s[11][Symbol.for("slots")][0], h = s[11], g = !0) : e = s[11][Symbol.for("children")][0], g === !0 && _ === 0 && (g = !1), v[12] = n.components && n.components.Title || r.Title, v[12].prepare !== void 0 && v[12].prepare(), e = s[1], l[12] = {}, s[12] = this.element({ parent: e || "root" }, g === !0 ? h : t), l[12].holder = !0, l[12].interactive = v[12].needsInteractive, l[12].alpha = +(t.page === "title"), f[12] = [], v[12] !== void 0 && v[12][Symbol.for("config")].props !== void 0) {
+				let e = v[12][Symbol.for("config")].props;
+				Array.isArray(e) === !1 && (e = Object.keys(v[12][Symbol.for("config")].props));
+				for (let t = 0; t < e.length; t++) {
+					let n = e[t];
+					c.indexOf(n) === -1 && (delete l[12][n], f[12].push(n));
+				}
+			}
+			if (s[12].populate(l[12]), g === !0 && --_, e = s[12], d[13] = {}, d[13].ref = "title", m = +(t.page === "title"), Array.isArray(m) === !0 && (m = a(m).slice(0)), d[13].alpha = m, p = d[13].is || "Title", r[13], typeof p == "string") {
+				if (r[13] = n.components && n.components[p] || r[p], !r[13]) throw Error("Component \"Title\" not found");
+			} else typeof p == "function" && p[Symbol.for("isComponent")] === !0 && (r[13] = p);
+			if (s[13] = r[13].call(null, { props: d[13] }, s[12], t), s[13][Symbol.for("slots")][0] ? (e = s[13][Symbol.for("slots")][0], h = s[13], g = !0) : e = s[13][Symbol.for("children")][0], g === !0 && _ === 0 && (g = !1), v[14] = n.components && n.components.Player || r.Player, v[14].prepare !== void 0 && v[14].prepare(), e = s[0], l[14] = {}, s[14] = this.element({ parent: e || "root" }, g === !0 ? h : t), l[14].holder = !0, l[14].interactive = v[14].needsInteractive, l[14].alpha = +(t.page === "player"), f[14] = [], v[14] !== void 0 && v[14][Symbol.for("config")].props !== void 0) {
+				let e = v[14][Symbol.for("config")].props;
+				Array.isArray(e) === !1 && (e = Object.keys(v[14][Symbol.for("config")].props));
+				for (let t = 0; t < e.length; t++) {
+					let n = e[t];
+					c.indexOf(n) === -1 && (delete l[14][n], f[14].push(n));
+				}
+			}
+			if (s[14].populate(l[14]), g === !0 && --_, e = s[14], d[15] = {}, d[15].ref = "player", m = +(t.page === "player"), Array.isArray(m) === !0 && (m = a(m).slice(0)), d[15].alpha = m, p = d[15].is || "Player", r[15], typeof p == "string") {
+				if (r[15] = n.components && n.components[p] || r[p], !r[15]) throw Error("Component \"Player\" not found");
+			} else typeof p == "function" && p[Symbol.for("isComponent")] === !0 && (r[15] = p);
+			return s[15] = r[15].call(null, { props: d[15] }, s[14], t), s[15][Symbol.for("slots")][0] ? (e = s[15][Symbol.for("slots")][0], h = s[15], g = !0) : e = s[15][Symbol.for("children")][0], g === !0 && _ === 0 && (g = !1), {
+				elms: s,
+				cleanup: () => {
+					m = null, h = null, e = null, v[2] = null, d[3] = null, r[3] = null, v[4] = null, d[5] = null, r[5] = null, v[6] = null, d[7] = null, r[7] = null, v[8] = null, d[9] = null, r[9] = null, v[10] = null, d[11] = null, r[11] = null, v[12] = null, d[13] = null, r[13] = null, v[14] = null, d[15] = null, r[15] = null, t = null, v.length = 0, s.length = 0, r.length = 0, l.length = 0, u.length = 0, d.length = 0, f.length = 0;
+				},
+				skips: f
+			};
+		},
+		effects: [
+			function(e, t, n, r, i, a, o) {
+				t[1].set("scale", e.rtl ? "{x: -1, y: 1}" : 1);
+			},
+			function(e, t, n, r, i, a, o) {
+				(a === void 0 || a[2] === void 0 || a[2].indexOf("alpha") === -1) && t[2].set("alpha", +(e.page === "home"));
+			},
+			function(e, t, n, r, i, a, o) {
+				t[3][Symbol.for("props")].alpha = +(e.page === "home");
+			},
+			function(e, t, n, r, i, a, o) {
+				(a === void 0 || a[4] === void 0 || a[4].indexOf("alpha") === -1) && t[4].set("alpha", +(e.page === "catalog"));
+			},
+			function(e, t, n, r, i, a, o) {
+				t[5][Symbol.for("props")].alpha = +(e.page === "catalog");
+			},
+			function(e, t, n, r, i, a, o) {
+				(a === void 0 || a[6] === void 0 || a[6].indexOf("alpha") === -1) && t[6].set("alpha", +(e.page === "livetv"));
+			},
+			function(e, t, n, r, i, a, o) {
+				t[7][Symbol.for("props")].alpha = +(e.page === "livetv");
+			},
+			function(e, t, n, r, i, a, o) {
+				(a === void 0 || a[8] === void 0 || a[8].indexOf("alpha") === -1) && t[8].set("alpha", +(e.page === "soccer"));
+			},
+			function(e, t, n, r, i, a, o) {
+				t[9][Symbol.for("props")].alpha = +(e.page === "soccer");
+			},
+			function(e, t, n, r, i, a, o) {
+				(a === void 0 || a[10] === void 0 || a[10].indexOf("alpha") === -1) && t[10].set("alpha", +(e.page === "settings"));
+			},
+			function(e, t, n, r, i, a, o) {
+				t[11][Symbol.for("props")].alpha = +(e.page === "settings");
+			},
+			function(e, t, n, r, i, a, o) {
+				(a === void 0 || a[12] === void 0 || a[12].indexOf("alpha") === -1) && t[12].set("alpha", +(e.page === "title"));
+			},
+			function(e, t, n, r, i, a, o) {
+				t[13][Symbol.for("props")].alpha = +(e.page === "title");
+			},
+			function(e, t, n, r, i, a, o) {
+				(a === void 0 || a[14] === void 0 || a[14].indexOf("alpha") === -1) && t[14].set("alpha", +(e.page === "player"));
+			},
+			function(e, t, n, r, i, a, o) {
+				t[15][Symbol.for("props")].alpha = +(e.page === "player");
+			}
+		],
+		context: {},
+		usesHoverState: !1
+	},
+	state() {
+		return {
+			page: "home",
+			rtl: (window.S || {}).lang === "ar" || (() => {
+				try {
+					return (0, eval)("S").lang === "ar";
+				} catch {
+					return !1;
+				}
+			})()
+		};
 	},
 	hooks: { ready() {
 		window.LumioFast && (window.LumioFast.app = this);
@@ -13802,112 +18132,316 @@ var _d = Pu.Component("Menu", {
 		return t && t.$focus(), t;
 	} },
 	input: { intercept(e) {
-		return Ud() ? void 0 : e;
+		return up() ? void 0 : e;
 	} }
-}), Gd = document.createElement("div");
-Gd.id = "fasthome", document.body.appendChild(Gd);
-var Kd = Gd.clientWidth || 1280, qd = Kd / 1920, Jd = document.createElement("div");
-Jd.id = "fasttrailer", Jd.style.cssText = `position:absolute;left:${96 * qd}px;top:${600 * qd}px;width:${587 * qd}px;height:${330 * qd}px;border-radius:${16 * qd}px;overflow:hidden;pointer-events:none;opacity:0;transition:opacity .6s;z-index:5`, Gd.appendChild(Jd);
-var Yd = null, Xd = 0, Zd = null, Qd = /* @__PURE__ */ new Map(), $d = (e) => {
+}), fp = document.createElement("div");
+fp.id = "fasthome", document.body.appendChild(fp);
+var pp = fp.clientWidth || 1280, Q = pp / 1920, mp = document.createElement("div");
+mp.id = "fasttrailer", mp.style.cssText = `position:absolute;left:${96 * Q}px;top:${600 * Q}px;width:${587 * Q}px;height:${330 * Q}px;border-radius:${16 * Q}px;overflow:hidden;pointer-events:none;opacity:0;transition:opacity .6s;z-index:5`, fp.appendChild(mp);
+var hp = null, gp = 0, _p = null, vp = /* @__PURE__ */ new Map(), yp = (e) => {
 	try {
 		return (0, eval)(e);
 	} catch {
 		return;
 	}
-}, $ = window.LumioFast = {
+}, bp = (yp("S") || {}).lang === "ar", xp = (e, t) => bp ? 1920 - e - t : e, Sp = null;
+if (bp) {
+	let e = (e) => {
+		for (let t = e.props.parent; t; t = t.props.parent) if (t.props.scaleX < 0) return !0;
+		return !1;
+	}, t = (t) => (t.props.texture != null || t instanceof it) && e(t);
+	for (let e of [ve, it]) {
+		let n = e.prototype.updateLocalTransform;
+		e.prototype.updateLocalTransform = function() {
+			n.call(this), this.__flip = t(this), this.__flip && (this.localTransform.translate(this.props.w, 0).scale(-1, 1), this._localIsTranslate = !1);
+		};
+	}
+	let n = ve.prototype.updateLocalTranslation;
+	ve.prototype.updateLocalTranslation = function() {
+		return this.__flip ? this.updateLocalTransform() : n.call(this);
+	};
+	let r = Object.getOwnPropertyDescriptor(ve.prototype, "texture");
+	Object.defineProperty(ve.prototype, "texture", {
+		get: r.get,
+		set(e) {
+			r.set.call(this, e), this.setUpdateType(2);
+		},
+		configurable: !0
+	});
+}
+{
+	let e = ve.prototype.updateLocalTransform;
+	ve.prototype.updateLocalTransform = function() {
+		return Sp ||= this.stage, e.call(this);
+	};
+}
+var $ = window.LumioFast = {
 	active: !1,
 	home: null,
 	app: null,
 	page: "home",
-	show(e) {
-		Gd.classList.add("on"), document.documentElement.classList.add("fast-on"), $.active = !0, $.page = "home", $.sceneOff(), $.app && $.app.front("home"), $.home && ($.home.arrive(e), $.home.fx());
-	},
-	showLive() {
-		$.trailerOff(), $.sceneOff(), $.tileScenes([]), Gd.classList.add("on"), document.documentElement.classList.add("fast-on"), $.active = !0, $.page = "livetv";
-		let e = () => {
-			let t = $.app && $.app.front("livetv");
-			t ? t.arrive() : setTimeout(e, 50);
+	menu: !1,
+	front(e, t, n) {
+		$.trailerOff(), $.sceneOff(), $.tileScenes([]), $.tileScenes([], "live"), $.tileScenes([], "cat"), fp.classList.add("on"), document.documentElement.classList.add("fast-on"), $.active = !0, $.page = e, $.menu = !!t, $.nav(e !== "catalog" && e !== "title" || !!t);
+		let r = () => {
+			let t = $.app && $.app.front(e);
+			t ? n(t) : setTimeout(r, 50);
 		};
-		e();
+		r();
+	},
+	show(e) {
+		$.front("home", e, (t) => {
+			t.arrive(e), t.fx();
+		});
+	},
+	showLive(e) {
+		$.front("livetv", e, (t) => t.arrive(e));
+	},
+	showSoccer(e) {
+		$.front("soccer", e, (t) => t.arrive(e));
+	},
+	showSettings(e) {
+		$.front("settings", e, (t) => t.arrive(e));
+	},
+	showTitle(e, t) {
+		$.front("title", !1, (n) => n.open(e, t));
 	},
 	showCatalog(e, t) {
-		$.trailerOff(), Gd.classList.add("on"), document.documentElement.classList.add("fast-on"), $.active = !0, $.page = "catalog", $.tileScenes([]);
-		let n = () => {
-			let r = $.app && $.app.front("catalog");
-			r ? r.open(e, t) : setTimeout(n, 50);
-		};
-		n();
+		$.front("catalog", !1, (n) => n.open(e, t));
 	},
-	async trailerFor(e, t) {
+	showSearch(e) {
+		$.front("catalog", e, (t) => t.openSearch(e));
+	},
+	showLibrary(e, t) {
+		$.front("catalog", t, (n) => n.openLibrary(e, t));
+	},
+	asleep: !1,
+	playing: !1,
+	ctl: !1,
+	playerOn() {
+		if ($.playing || !$.app) return;
+		$.trailerOff(), $.sceneOff(), $.tileScenes([]), $.tileScenes([], "live"), $.tileScenes([], "cat"), $.playing = !0, $.was = {
+			page: $.app.page,
+			fast: $.page
+		}, $.page = "player", fp.style.visibility = "", document.documentElement.classList.add("fast-player");
+		let e = $.app.front("player");
+		e && e.start(), setTimeout(() => {
+			try {
+				$.playing && Sp && Sp.cleanup(!0);
+			} catch {}
+		}, 400);
+	},
+	playerOff() {
+		if (!$.playing) return;
+		$.player && $.player.hide(), $.playing = !1, $.ctl = !1, document.documentElement.classList.remove("fast-player", "fast-ctl"), fp.style.visibility = "";
+		let e = $.was || {
+			page: "home",
+			fast: "home"
+		};
+		$.app.front(e.page), $.page = e.fast, $.active && $.page === "home" && $.home && $.home.fx(), $.active && $.page === "title" && $.title && $.title.refresh();
+	},
+	controls(e) {
+		$.ctl = !!e, document.documentElement.classList.toggle("fast-ctl", !!e), $.playing && (fp.style.visibility = e ? "" : "hidden");
+	},
+	playerKey(e) {
+		$.playing && $.player && $.player.key(e);
+	},
+	sleep(e) {
+		$.asleep = !!e, e && ($.trailerOff(), $.sceneOff(), $.tileScenes([]), $.tileScenes([], "live"), $.tileScenes([], "cat")), fp.style.visibility = e ? "hidden" : "", !e && $.active && $.page === "home" && $.home && $.home.fx(), !e && $.active && $.page === "title" && $.title && $.title.refresh();
+	},
+	holdMenu(e) {
+		let t = ((e) => {
+			try {
+				return (0, eval)(e);
+			} catch {
+				return;
+			}
+		})("openPosterMenu");
+		if (!t || !e || !e.id) return;
+		let n = document.getElementById("fasthold");
+		n || (n = document.createElement("div"), n.id = "fasthold", n.className = "poster", n.style.cssText = "position:fixed;left:-9999px;top:0;width:1px;height:1px", document.body.appendChild(n)), Object.assign(n.dataset, {
+			type: e.type,
+			id: String(e.id),
+			title: e.title || "",
+			poster: e.raw && e.raw.poster_path || "",
+			year: e.year || "",
+			cont: e.progress > 0 ? "1" : "",
+			from: "",
+			k: e.type + "-" + e.id
+		}), t(n);
+		let r = setInterval(() => {
+			document.querySelector(".pop-bg, .lift-bg") || (clearInterval(r), $.page === "home" && $.home && $.home.refresh && $.home.refresh());
+		}, 400);
+	},
+	nav(e) {
+		document.documentElement.classList.toggle("fast-nav", !!e);
+	},
+	toMenu(e) {
+		$.menu = !0, $.nav(!0), $.trailerOff(), window.LumioTV && window.LumioTV.focusTab && window.LumioTV.focusTab(e);
+	},
+	fromMenu() {
+		$.menu = !1;
+		let e = document.activeElement;
+		e && e.blur && e.blur();
+		let t = $.app && $.app.$select($.page);
+		t && (t.$focus(), t.fromMenu && t.fromMenu());
+	},
+	async trailerFor(e, t, n) {
 		$.trailerOff();
-		let n = ++Xd, r = ($d("S") || {}).trailers || "sound";
-		if (r === "off" || (await new Promise((e) => setTimeout(e, 1100)), n !== Xd || !t())) return;
-		let i = await $d("api").details(e.type, e.id).catch(() => null), a = i && $d("bestTrailer")(i.videos);
-		a && n === Xd && t() && (Yd = $d("mountTrailer")(Jd, a, {
-			muted: r === "muted",
+		let r = Object.assign({
+			x: 96,
+			y: 600,
+			w: 587,
+			h: 330,
+			r: 16,
+			under: !1
+		}, n);
+		Object.assign(mp.style, {
+			left: xp(r.x, r.w) * Q + "px",
+			top: r.y * Q + "px",
+			width: r.w * Q + "px",
+			height: r.h * Q + "px",
+			borderRadius: r.r * Q + "px",
+			zIndex: r.under ? -1 : 5
+		});
+		let i = ++gp, a = (yp("S") || {}).trailers || "sound";
+		if (a === "off" || (await new Promise((e) => setTimeout(e, 1100)), i !== gp || !t())) return;
+		let o = await yp("api").details(e.type, e.id).catch(() => null), s = o && yp("bestTrailer")(o.videos);
+		s && i === gp && t() && (hp = yp("mountTrailer")(mp, s, {
+			muted: a === "muted",
 			onPlay: () => {
-				n === Xd && (Jd.style.opacity = 1);
+				i === gp && (mp.style.opacity = 1, r.onPlay && r.onPlay());
 			},
-			onEnd: () => $.trailerOff()
-		}), Yd.el.style.cssText = "position:absolute;left:50%;top:50%;width:100%;height:100%;border:0;transform:translate(-50%,-50%) scale(1.36)");
+			onEnd: () => {
+				$.trailerOff(), r.onEnd && r.onEnd();
+			}
+		}), hp.el.style.cssText = "position:absolute;left:50%;top:50%;width:100%;height:100%;border:0;transform:translate(-50%,-50%) scale(1.36)");
 	},
 	scene(e) {
 		$.sceneOff();
 		let t = window.GenreScenes;
-		e && t && t.has(e) && (Zd = document.createElement("canvas"), Zd.style.cssText = `position:absolute;left:0;top:0;width:${1920 * qd}px;height:${440 * qd}px;pointer-events:none;transition:opacity .3s;z-index:4`, Gd.appendChild(Zd), t.attach(Zd, e, 0));
+		e && t && t.has(e) && (_p = document.createElement("canvas"), _p.style.cssText = `position:absolute;left:0;top:0;width:${1920 * Q}px;height:${440 * Q}px;pointer-events:none;transition:opacity .3s;z-index:4`, fp.appendChild(_p), t.attach(_p, e, 0));
 	},
-	tileScenes(e) {
-		let t = window.GenreScenes;
-		if (!t) return;
-		let n = /* @__PURE__ */ new Set();
-		for (let r of e) {
-			if (!t.has(r.scene)) continue;
-			n.add(r.k);
-			let e = Qd.get(r.k), i = `translate(${r.x * qd}px, ${r.y * qd}px)`;
-			e ? e.style.transform = i : (e = document.createElement("canvas"), e.style.cssText = `position:absolute;left:0;top:0;width:${400 * qd}px;height:${225 * qd}px;border-radius:${18 * qd}px;pointer-events:none;z-index:3;transform:${i}`, Gd.appendChild(e), t.attach(e, r.scene, r.i), Qd.set(r.k, e), e.offsetWidth, e.style.transition = "transform .3s cubic-bezier(.2,.8,.2,1)");
+	tileScenes(e, t = "home") {
+		let n = window.GenreScenes;
+		if (!n) return;
+		let r = /* @__PURE__ */ new Set();
+		for (let i of e) {
+			if (!n.has(i.scene)) continue;
+			let e = t + "|" + i.k;
+			r.add(e);
+			let a = vp.get(e), o = `translate(${xp(i.x, i.w || 400) * Q}px, ${i.y * Q}px)`;
+			if (a) a.style.transform = o;
+			else {
+				if (a = document.createElement("canvas"), a.style.cssText = `position:absolute;left:0;top:0;width:${(i.w || 400) * Q}px;height:${(i.h || 225) * Q}px;border-radius:${(i.r || 18) * Q}px;pointer-events:none;z-index:3;transform:${o}`, fp.appendChild(a), n.attach(a, i.scene, i.i), vp.set(e, a), i.label || i.name) {
+					let t = document.createElement("div"), n = a;
+					if (t.style.cssText = a.style.cssText.replace("z-index:3", "z-index:3;overflow:hidden"), n.style.transform = "none", n.style.left = "0", n.style.top = "0", n.style.zIndex = "1", fp.replaceChild(t, n), t.appendChild(n), i.label) {
+						let e = new Image();
+						e.style.cssText = `position:absolute;z-index:2;${bp ? "right" : "left"}:${14 * Q}px;bottom:${11 * Q}px;height:auto;width:auto;max-width:none;transform-origin:${bp ? "right" : "left"} bottom;transform:scale(${Q / 2})`, e.src = i.label, t.appendChild(e);
+					} else {
+						let e = document.createElement("div");
+						e.style.cssText = `position:absolute;z-index:2;left:0;right:0;bottom:0;padding:${40 * Q}px ${20 * Q}px ${16 * Q}px;background:linear-gradient(transparent,rgba(0,0,0,.72));color:#fff;font-family:lumio,Roboto,sans-serif;line-height:1.15;text-shadow:0 1px 3px rgba(0,0,0,.6)`;
+						let n = document.createElement("div"), r = document.createElement("div");
+						n.style.cssText = `font-weight:700;font-size:${30 * Q}px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis`, r.style.cssText = `font-size:${18 * Q}px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis`, n.textContent = i.name, r.textContent = i.sub || "", e.appendChild(n), i.sub && e.appendChild(r), t.appendChild(e);
+					}
+					vp.set(e, t), a = t;
+				}
+				a.offsetWidth, a.style.transition = "transform .3s cubic-bezier(.2,.8,.2,1)";
+			}
 		}
-		for (let [e, t] of Qd) n.has(e) || (t.remove(), Qd.delete(e));
+		for (let [e, n] of vp) e.startsWith(t + "|") && !r.has(e) && (n.remove(), vp.delete(e));
 	},
 	sceneShow(e) {
-		Zd && (Zd.style.opacity = +!!e);
+		_p && (_p.style.opacity = +!!e);
 	},
 	sceneOff() {
-		Zd && Zd.remove(), Zd = null;
+		_p && _p.remove(), _p = null;
 	},
 	trailerOff() {
-		if (Xd++, Jd.style.opacity = 0, Yd) {
+		if (gp++, mp.style.opacity = 0, hp) {
 			try {
-				Yd.stop();
+				hp.stop();
 			} catch {}
-			Yd = null;
+			hp = null;
 		}
-		Jd.innerHTML = "";
+		mp.innerHTML = "";
 	},
 	hide() {
-		$.trailerOff(), $.sceneOff(), $.tileScenes([]), $.active = !1, Gd.classList.remove("on"), document.documentElement.classList.remove("fast-on");
+		$.trailerOff(), $.sceneOff(), $.tileScenes([]), $.tileScenes([], "live"), $.tileScenes([], "cat"), $.active = !1, $.menu = !1, $.nav(!1), fp.classList.remove("on"), document.documentElement.classList.remove("fast-on");
 	}
-}, ef = new URL(
+}, Cp = new URL(
 	/* @vite-ignore */
 	"../../fonts/Roboto-latin-tv.ttf",
 	import.meta.url
 ).href;
 try {
-	let e = new FontFace("lumio", "url(" + ef + ")");
+	let e = new FontFace("lumio", "url(" + Cp + ")");
 	document.fonts.add(e), await e.load();
 } catch {}
-Pu.Launch(Wd, Gd, {
+var wp = /[A-Za-z\u00C0-\u024F]|[\u0590-\u08FF\uFB1D-\uFDFF\uFE70-\uFEFF]/, Tp = (e) => {
+	let t = wp.exec(String(e));
+	return t ? /[A-Za-z\u00C0-\u024F]/.test(t[0]) ? "ltr" : "rtl" : (yp("S") || {}).lang === "ar" ? "rtl" : "ltr";
+};
+for (let e of [window.CanvasRenderingContext2D, window.OffscreenCanvasRenderingContext2D]) {
+	if (!e || e.prototype.__lumio) continue;
+	let t = (e, t) => {
+		e.textAlign === "start" && (e.textAlign = "left"), e.direction = Tp(t);
+	}, n = e.prototype.fillText, r = e.prototype.strokeText;
+	e.prototype.fillText = function(...e) {
+		return t(this, e[0]), n.apply(this, e);
+	}, e.prototype.strokeText = function(...e) {
+		return t(this, e[0]), r.apply(this, e);
+	}, e.prototype.__lumio = !0;
+}
+var Ep = (e) => new URL(
+	/* @vite-ignore */
+	`../../fonts/Tajawal-${e}-arabic.ttf`,
+	import.meta.url
+).href, Dp = "U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F";
+for (let [e, t] of [
+	["Regular", "100 450"],
+	["Medium", "451 599"],
+	["Bold", "600 1000"]
+]) try {
+	let n = new FontFace("lumio", "url(" + Ep(e) + ")", {
+		unicodeRange: Dp,
+		weight: t
+	});
+	document.fonts.add(n), (yp("S") || {}).lang === "ar" && await n.load();
+} catch {}
+var Op = 0, kp = !1, Ap = 0, jp = ".sheet, .qp, .pop-bg, .lift-bg, .trailer-full, .welcome, .docbox", Mp = () => $.playing ? $.ctl && !document.querySelector(jp) : $.active && !$.menu && !$.asleep && !document.querySelector(".player, " + jp);
+addEventListener("keydown", (e) => {
+	e.keyCode === 13 && !e.fastOk && Mp() && (e.stopImmediatePropagation(), e.preventDefault(), Op || (Op = Date.now(), kp = !1, Ap = setTimeout(() => {
+		kp = !0;
+		let e = $.app && $.app.$select($.page);
+		e && e.hold && e.hold();
+	}, 650)));
+}, !0), addEventListener("keyup", (e) => {
+	if (e.keyCode !== 13 || !Op) return;
+	clearTimeout(Ap);
+	let t = kp;
+	if (Op = 0, kp = !1, t || !Mp()) return;
+	let n = new KeyboardEvent("keydown", {
+		key: "Enter",
+		code: "Enter",
+		keyCode: 13,
+		which: 13,
+		bubbles: !0
+	});
+	Object.defineProperty(n, "keyCode", { get: () => 13 }), Object.defineProperty(n, "which", { get: () => 13 }), n.fastOk = !0, document.dispatchEvent(n);
+}, !0), Iu.Launch(dp, fp, {
 	w: 1920,
 	h: 1080,
-	pixelRatio: qd,
-	renderQuality: Math.max(1, 1920 / Kd),
+	pixelRatio: Q,
+	renderQuality: Math.max(1, 1920 / pp),
 	canvasColor: "transparent",
 	defaultFont: "lumio",
 	fonts: [{
 		family: "lumio",
 		type: "web",
-		file: ef
+		file: Cp
 	}],
-	keymap: {
+	keymap: Object.assign({
 		10009: "back",
 		8: "back",
 		27: "back",
@@ -13915,8 +18449,17 @@ Pu.Launch(Wd, Gd, {
 		403: "red",
 		415: "play",
 		10252: "play"
-	},
+	}, bp ? {
+		37: "right",
+		39: "left"
+	} : {}),
 	viewportMargin: 400,
+	gpuMemory: {
+		max: 140,
+		target: .7,
+		cleanupInterval: 3e3,
+		baseline: 25
+	},
 	debugLevel: 0,
 	announcer: !1,
 	enableMouse: !1,

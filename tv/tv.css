@@ -28,7 +28,8 @@ html.tv .btn:focus, html.tv .chip:focus, html.tv .sbtn:focus { outline-offset: 4
    and everything but the player (and its menus and messages) steps aside while it plays */
 html.tv-playing, html.tv-playing body { background: transparent !important; }
 html.tv .player { background: transparent; }
-html.tv-playing body > :not(.player):not(#sheet-root):not(#toast) { visibility: hidden; }
+html.tv-playing body > :not(.player):not(#sheet-root):not(#toast):not(#fasthome) { visibility: hidden; }
+html.tv-playing:not(.fast-player) #fasthome { visibility: hidden; }   /* the film's controls are drawn there (fast-player) */
 html.tv .tv-av { position: absolute; inset: 0; width: 100%; height: 100%; }
 /* nothing for these on a TV: AirPlay, picture in picture, full screen, other players */
 html.tv #pair, html.tv #ppip, html.tv #bfull, html.tv #bopen { display: none; }
@@ -170,6 +171,7 @@ html.tv .tvset-row:focus { outline: none; background: #fff; color: #000; }
 html.tv .tvset-row:focus small { color: rgba(0, 0, 0, .6); }
 html.tv .tvset-av .av { border-radius: 12px; }
 html.tv .tvset-pane { min-width: 0; padding-top: 4px; }
+html.tv .tvset-solo { grid-template-columns: minmax(0, 860px); padding-top: 40px; }
 html.tv .tvset-h { font-size: 30px; margin: 4px 0 18px; }
 html.tv .tvset-pane .me-head { padding-top: 30px; }
 html.tv .tvset-pane .set-row { padding: 16px 20px; min-height: 64px; }
@@ -329,7 +331,17 @@ html.tv .tvset-nav { top: 16px; }
 #fasthome { position: fixed; inset: 0; z-index: 60; display: none; }
 #fasthome.on { display: block; }
 #fasthome canvas { display: block; }
-html.fast-on #nav, html.fast-on #view { visibility: hidden; }
+/* A film playing: its controls are drawn with Lightning over it (above the film, under its panels); the regular
+   controls stay in the page, unseen, doing their work. Skip Intro / Next Episode move up while the controls show. */
+html.fast-player #fasthome { display: block; z-index: 110; }
+html.fast-player .player .p-ui { visibility: hidden; }
+html.fast-ctl .player #spin { opacity: 0; }
+html.fast-player .player .skip-pill, html.fast-player .player .upnext { bottom: 40px !important; }
+html.fast-ctl .player .skip-pill, html.fast-ctl .player .upnext { bottom: 250px !important; }
+html.fast-on #view { visibility: hidden; }
+/* the menu bar is the regular app's own, over the Lightning pages too (the same bar on every tab); a page scrolled down hides it */
+html.fast-on #nav { z-index: 70; transition: opacity .25s, visibility .25s; }
+html.fast-on:not(.fast-nav) #nav { visibility: hidden; opacity: 0; }
 #tvmeter { position: fixed; top: 8px; right: 8px; z-index: 900; padding: 6px 10px; border-radius: 8px; background: rgba(0, 0, 0, .75);
   color: #7CFC9A; font: 600 13px/1.2 system-ui, sans-serif; pointer-events: none; }
 
@@ -342,3 +354,56 @@ html.tv .banner .ttl { left: 64px; bottom: calc(50 * var(--vh)); animation: none
 html.tv .banner .ttl h1 { font-size: 52px; }
 html.tv .banner .ttl p { font-size: 20px; }
 html.tv .banner ~ .gutter, html.tv .banner ~ .svc-row { position: relative; z-index: 2; }
+
+/* ── The menu bar copied from Lumio for Android TV (its shape, size, length and icons): a slim glass pill at the top in
+   the middle with six icons (Settings is the gear), the open tab on a filled circle in your colour; your picture on its
+   own at the top left and the time at the top right ── */
+html.tv .glass-nav { top: 18px; padding: 6px 8px; border-radius: 36px;
+  background: linear-gradient(180deg, rgba(255,255,255,.14), rgba(255,255,255,.06)), rgba(60, 56, 72, .42);
+  border: 1px solid rgba(255,255,255,.2); box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 10px 30px rgba(0,0,0,.35); }
+html.tv .glass-nav .nav-row { gap: 6px; }
+html.tv .nav-item { width: 62px; height: 54px; border-radius: 27px; color: rgba(255,255,255,.88); }
+html.tv .nav-item svg { width: 30px; height: 30px; }
+html.tv .glass-nav .nav-item.on { color: #fff; background: radial-gradient(circle at 50% 50%, var(--accent) 0 24px, transparent 25px); }
+html.tv .glass-nav .nav-item:focus { color: #fff; background: radial-gradient(circle at 50% 50%, rgba(255,255,255,.22) 0 24px, transparent 25px); }
+html.tv .glass-nav .nav-item.on:focus { background: radial-gradient(circle at 50% 50%, #fff 0 26px, transparent 27px), var(--accent); background: radial-gradient(circle at 50% 50%, var(--accent) 0 23px, #fff 23.5px 26px, transparent 27px); }
+html.tv .glass-nav:focus-within .nav-item { color: rgba(255,255,255,.7); }
+html.tv .glass-nav:focus-within .nav-item.on, html.tv .glass-nav .nav-item:focus { color: #fff; }
+/* Standard: as slim as the compact bar was, and longer (wider buttons, more room between them), the icons still big.
+   Compact: smaller again. The open tab and the one you're on are pills that fill their button. */
+html.tv .glass-nav:not(.compact) { padding: 4px 12px; border-radius: 28px; }
+html.tv .glass-nav:not(.compact) .nav-row { gap: 12px; }
+html.tv .glass-nav:not(.compact) .nav-item { width: 80px; height: 42px; border-radius: 21px; }
+html.tv .glass-nav:not(.compact) .nav-item svg { width: 28px; height: 28px; }
+html.tv .glass-nav.compact { padding: 3px 6px; border-radius: 21px; }
+html.tv .glass-nav.compact .nav-row { gap: 4px; }
+html.tv .glass-nav.compact .nav-item { width: 42px; height: 34px; border-radius: 17px; }
+html.tv .glass-nav.compact .nav-item svg { width: 20px; height: 20px; }
+html.tv .glass-nav.compact .nav-me .av { width: 20px !important; height: 20px !important; }
+/* no highlight on the buttons: the lamp (a glowing bar on the top edge and a cone of light in your colour) lights the
+   open tab, and follows the remote along the bar; the button you're on is white and a little bigger */
+html.tv .glass-nav .nav-item.on, html.tv .glass-nav .nav-item:focus, html.tv .glass-nav .nav-item.on:focus { background: none; box-shadow: none; }
+html.tv .glass-nav:not(.compact) .nav-lamp { width: 100px; margin-left: -50px; }
+html.tv .glass-nav:not(.compact) .nav-lamp::before { width: 38px; margin-left: -19px; }
+html.tv .glass-nav.compact .nav-lamp { width: 56px; margin-left: -28px; }
+html.tv .glass-nav.compact .nav-lamp::before { width: 22px; margin-left: -11px; }
+html.tv .glass-nav.compact ~ #tvme { width: 42px; height: 42px; top: 16px; }
+html.tv .glass-nav.compact ~ #tvclock { top: 18px; font-size: 24px; }
+html:not(.tv) .tv-corner { display: none; }
+html.tv .tv-corner { position: fixed; z-index: 71; top: 16px; transition: opacity .25s, visibility .25s, transform .15s; }
+html.tv #tvme { left: 64px; width: 54px; height: 54px; padding: 0; border-radius: 14px; overflow: hidden; border: 2px solid rgba(255,255,255,.22); background: rgba(255,255,255,.08); }
+html.tv #tvme .av { width: 100% !important; height: 100% !important; border-radius: 12px !important; }
+html.tv #tvme:focus { outline: none; border-color: #fff; transform: scale(1.08); box-shadow: 0 0 0 3px rgba(255,255,255,.35); }
+html.tv #tvclock { right: 64px; top: 26px; font-size: 28px; font-weight: 500; color: rgba(255,255,255,.72); letter-spacing: .01em; text-shadow: 0 1px 4px rgba(0,0,0,.5); }
+html.tv.nav-off .tv-corner, html.tv.tv-playing .tv-corner, html.fast-on:not(.fast-nav) .tv-corner { opacity: 0; visibility: hidden; }
+
+/* the player's seek bar takes the remote (←/→ go back / forward): its knob grows and rings when it's chosen */
+html.tv .p-seek:focus { outline: none; }
+html.tv .p-seek:focus .th { transform: scale(1.5); box-shadow: 0 0 0 4px rgba(255,255,255,.95), 0 0 18px rgba(255,255,255,.5); }
+html.tv .p-seek:focus .tr { height: 8px; }
+html.tv .glass-nav.tv-away ~ .tv-corner, html.tv .glass-nav.hidden ~ .tv-corner { opacity: 0; visibility: hidden; }
+/* scrubbing with ←/→: a knob and the time you're going to, over the seek bar; the film jumps there when you stop */
+html.tv .p-seek .tv-scrub { position: absolute; top: 50%; pointer-events: none; z-index: 3; }
+html.tv .p-seek .tv-scrub i { position: absolute; left: 0; top: 0; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px #fff; }
+html.tv .p-seek .tv-scrub b { position: absolute; left: 0; bottom: 22px; transform: translateX(-50%); padding: 6px 12px; border-radius: 10px; background: rgba(10,10,14,.88); border: 1px solid rgba(255,255,255,.2); color: #fff; font-size: 20px; font-weight: 600; white-space: nowrap; }
+html.tv .p-seek.scrubbing .th { opacity: .35; }

@@ -298,6 +298,7 @@ const P = {
   rew: 'M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z',
   fwd: 'M12 5V1l5 5-5 5V7c-3.31 0-6 2.69-6 6s2.69 6 6 6 6-2.69 6-6h2c0 4.42-3.58 8-8 8s-8-3.58-8-8 3.58-8 8-8z',
   download: 'M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z',
+  gear: 'M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z',
   cast: 'M21 3H3c-1.1 0-2 .9-2 2v3h2V5h18v14h-7v2h7c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM1 18v3h3c0-1.66-1.34-3-3-3zm0-4v2c2.76 0 5 2.24 5 5h2c0-3.87-3.13-7-7-7zm0-4v2c4.97 0 9 4.03 9 9h2c0-6.08-4.93-11-11-11z',
   stop: 'M6 6h12v12H6z',
   close: 'M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z',
@@ -1403,17 +1404,41 @@ function renderNav(active) {
   if (fresh) {
     nav.dataset.sig = sig;
     // the island (what's playing on your TV / Chromecast) opens above the tabs, like the apps' bar
-    nav.innerHTML = `<div class="nav-island" id="nav-island"><div></div></div><div class="nav-row"><i class="nav-lamp" aria-hidden="true"></i>` + TABS.map(([k, l, i]) => `<a class="nav-item ${i === 'avatar' ? 'nav-me' : ''}" data-k="${k}" href="#/${k}" aria-label="${T(l)}" title="${T(l)}">${i === 'avatar' ? avatarHTML(me.avatar, me.avatarUrl, 26) : ic(i)}</a>`).join('') + '</div>';
+    // Samsung TV: the bar of Lumio for Android TV — Settings as a gear in the bar, your picture on its own at the top left
+    const tvBar = !!window.LumioTV;
+    nav.innerHTML = `<div class="nav-island" id="nav-island"><div></div></div><div class="nav-row"><i class="nav-lamp" aria-hidden="true"></i>` + TABS.map(([k, l, i]) => `<a class="nav-item ${i === 'avatar' && !tvBar ? 'nav-me' : ''}" data-k="${k}" href="#/${k}" aria-label="${T(i === 'avatar' && tvBar ? 'Settings' : l)}" title="${T(i === 'avatar' && tvBar ? 'Settings' : l)}">${i === 'avatar' ? (tvBar ? ic('gear') : avatarHTML(me.avatar, me.avatarUrl, 26)) : ic(i)}</a>`).join('') + '</div>';
+    if (tvBar) tvCorners(me);
+    // TV: the lamp follows the remote along the bar, and goes back to the open tab when it leaves
+    if (tvBar && !nav.dataset.lampFocus) {
+      nav.dataset.lampFocus = '1';
+      nav.addEventListener('focusin', () => placeLamp(nav));
+      nav.addEventListener('focusout', () => setTimeout(() => placeLamp(nav), 0));
+    }
     navIsland(true);
   }
   nav.classList.toggle('compact', S.navStyle === 'compact');   // Settings → Appearance → Navigation bar
   nav.querySelectorAll('.nav-item').forEach(a => { const on = a.dataset.k === active; a.classList.toggle('on', on); on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); });
   nav.classList.toggle('hidden', !active);
+  document.documentElement.classList.toggle('nav-off', !active);
   view.classList.toggle('no-nav', !active);
   placeLamp(nav, fresh || !nav.dataset.lit);
 }
+/** Samsung TV: your profile picture at the top left (switch profile) and the time at the top right, as on Android TV. */
+function tvCorners(me) {
+  let a = $('#tvme'), c = $('#tvclock');
+  if (!a) { a = document.createElement('button'); a.id = 'tvme'; a.className = 'tv-corner'; a.onclick = () => profilesView(); document.body.appendChild(a); }
+  a.setAttribute('aria-label', T('Switch profile'));
+  a.innerHTML = avatarHTML(me.avatar, me.avatarUrl, 46);
+  if (!c) {
+    c = document.createElement('div'); c.id = 'tvclock'; c.className = 'tv-corner'; document.body.appendChild(c);
+    const tick = () => { try { c.textContent = new Date().toLocaleTimeString(S.lang === 'ar' ? 'ar' : 'en-US', { hour: 'numeric', minute: '2-digit' }); } catch (e) { c.textContent = ''; } };
+    tick(); setInterval(tick, 20000);
+  }
+}
 function placeLamp(nav, instant) {
-  const lamp = $('.nav-lamp', nav), on = $('.nav-item.on', nav);
+  // on the TV the lamp follows the remote along the bar (there's no other highlight there)
+  const at = window.LumioTV && document.activeElement && nav.contains(document.activeElement) && document.activeElement.closest('.nav-item');
+  const lamp = $('.nav-lamp', nav), on = at || $('.nav-item.on', nav);
   if (!lamp) return;
   if (!on) { lamp.style.opacity = 0; return; }
   if (instant) lamp.style.transition = 'none';
@@ -1484,6 +1509,7 @@ document.addEventListener('click', e => {
 // (the Samsung TV app: the full-size picture, sharp on a big screen)
 const heroSrc = (x, wide) => wide ? IMG + (window.LumioTV ? 'original' : 'w1280') + x.backdrop_path : IMG + 'w780' + (x.poster_path || x.backdrop_path);
 async function homeView(token) {
+  setTimeout(handoffOffer, 1600);   // "Continue from 42:13 — from another device", once
   if (window.LumioTV && LumioTV.fastHome && LumioTV.fastHome()) { view.innerHTML = ''; return; }   // Samsung TV: the fast home (test)
   view.innerHTML = `<div class="sk" style="height:min(560px,78vh);border-radius:0"></div>${skeletonRows()}`;
   const [trend, popM, popT, now, air, topM, topT] = await Promise.all([
@@ -1541,6 +1567,7 @@ async function homeView(token) {
 
 // ============================================================================ search
 function searchView() {
+  if (window.LumioTV && LumioTV.fastSearch && LumioTV.fastSearch()) { view.innerHTML = ''; return; }   // Samsung TV: drawn with Lightning
   view.innerHTML = `<div class="search gutter"><label>${ic('search')}<input id="q" type="search" placeholder="${T('Search movies & shows')}" autocomplete="off" enterkeyhint="search"></label></div><div id="results"></div>`;
   const input = $('#q'), out = $('#results');
   const empty = () => { out.innerHTML = discoverSections(); mountDiscover(out); };
@@ -1565,6 +1592,7 @@ const LIB_TABS = [['watchlist', 'Watchlist'], ['continue', 'Continue Watching'],
 const libraryHead = tab => `<h1 class="page-title gutter">${T("Library")}</h1>
     <div class="chips gutter">${LIB_TABS.map(([k, l]) => `<a class="chip ${k === tab ? 'on' : ''}" style="display:grid;place-items:center" href="#/library/${k}">${T(l)}</a>`).join('')}</div>`;
 function libraryView(tab = 'watchlist', token) {
+  if (window.LumioTV && LumioTV.fastLibrary && LumioTV.fastLibrary(tab)) { view.innerHTML = ''; return; }   // Samsung TV: drawn with Lightning
   if (tab === 'upcoming') return upcomingView(token);
   const list = tab === 'continue' ? LIB.filter(isContinue) : tab === 'history' ? LIB.filter(e => e.pos > 0) : LIB.filter(e => e.watch);
   view.innerHTML = `${libraryHead(tab)}
@@ -1940,6 +1968,7 @@ function followSheet(redraw) {
 
 /** Soccer tab (as in the phone app): competitions, then Live now, Today, My teams, Tomorrow, Coming up and Results. */
 function soccerView() {
+  if (window.LumioTV && LumioTV.fastSoccer && LumioTV.fastSoccer()) { view.innerHTML = ''; return; }   // Samsung TV: drawn with Lightning
   view.innerHTML = `<div class="sc"><h1 class="sc-title gutter">${ic('soccer')}<span>${T('Soccer')}</span><span id="sc-live"></span></h1><div id="soc-matches"></div></div>`;
   mountSoccer($('#soc-matches', view));
 }
@@ -2231,6 +2260,7 @@ const epRating = ep => ep && ep.vote_average > 0 && (ep.vote_count || 0) >= 5 ? 
 async function detailsView(type, id, token) {
   view.innerHTML = `<div class="sk" style="height:min(640px,62vh);border-radius:0"></div>`;
   if (await lockGate(type, id, token)) return;
+  if (window.LumioTV && LumioTV.fastTitle && LumioTV.fastTitle(type, id)) { view.innerHTML = ''; return; }   // Samsung TV: drawn with Lightning
   const d = await api.details(type, id);
   if (token !== routeToken) return;
   const e = libEntry(type, id), resume = isContinue(e) ? e : null;
@@ -2568,7 +2598,7 @@ function liftMenu(p, e, opts) {
     <div class="lift-opts">${opts.map((o, i) => `<button class="lift-opt${o.danger ? ' danger' : ''}" data-i="${i}" style="animation-delay:${60 + i * 35}ms"><span>${esc(T(o.t))}${o.s ? `<small>${esc(T(o.s))}</small>` : ''}</span>${ic(o.icon)}</button>`).join('')}</div></div>`;
   let busy = false;
   const close = () => { if (busy) return; document.removeEventListener('keydown', key); bg.classList.add('out'); setTimeout(() => bg.remove(), 320); };
-  const key = ev => { if (ev.key === 'Escape') close(); };
+  const key = ev => { if (ev.key === 'Escape') { ev.preventDefault(); close(); } };   // handled: a TV remote's Back stops here
   document.addEventListener('keydown', key);
   bg.onclick = ev => { if (!ev.target.closest('.lift-opt') && !busy) close(); };
   bg.querySelectorAll('.lift-opt').forEach(b => b.onclick = () => {
@@ -3155,6 +3185,64 @@ function saveProgress() {
     // finished an episode: Continue Watching moves on to the next one (when it's out), from its start
     return onToNext(e, done && r.type === 'tv' ? PLAYER.upNext : null);
   });
+  savedHere(r.type, r.id, r.season, r.episode, v.currentTime * 1000);
+}
+
+// ---- Handoff: pause on one device, and the next one you open offers "Continue from 42:13". Same rules as the apps
+// (data/Handoff.kt): a Continue Watching place that changed on another device in the last 6 hours, offered once.
+const HO_KEY = 'lumio.handoff1', hoShown = new Set();
+const hoGet = () => { try { return JSON.parse(localStorage.getItem(HO_KEY)) || {}; } catch (e) { return {}; } };
+const hoPut = h => { try { localStorage.setItem(HO_KEY, JSON.stringify(h)); } catch (e) { /* full */ } };
+const hoKey = e => `${e.type}-${e.id}@${e.updatedAt}`;
+/** Only moments after this browser / TV started keeping track (your own older plays never show up as handoffs). */
+function hoSince() { const h = hoGet(); if (!h.since) { h.since = Date.now(); hoPut(h); } return h.since; }
+/** This device saved its place in a title. */
+function savedHere(type, id, season, episode, pos) {
+  const h = hoGet(); h.since = h.since || Date.now(); h.mine = h.mine || {};
+  h.mine[type + '-' + id] = { season, episode, pos, at: Date.now() };
+  const ks = Object.keys(h.mine);
+  if (ks.length > 300) ks.sort((a, b) => h.mine[a].at - h.mine[b].at).slice(0, ks.length - 300).forEach(k => delete h.mine[k]);
+  hoPut(h);
+}
+/** The most recent place you reached on another device, still to offer here (or null). */
+function handoffCandidate(now = Date.now()) {
+  const h = hoGet(), since = hoSince(), gone = new Set(h.dismissed || []), mine = h.mine || {};
+  return LIB.filter(e => isContinue(e) && e.pos > 60000 && (e.updatedAt || 0) > since && now - e.updatedAt < 6 * 3600000)
+    .filter(e => {
+      const m = mine[e.type + '-' + e.id];
+      const ours = m && (m.at >= e.updatedAt - 5000 || (m.season == e.season && m.episode == e.episode && Math.abs(m.pos - e.pos) < 15000));
+      return !ours && !gone.has(hoKey(e)) && !hoShown.has(hoKey(e));
+    })
+    .sort((a, b) => b.updatedAt - a.updatedAt)[0] || null;
+}
+function handoffDone(e) { const h = hoGet(); h.dismissed = [...(h.dismissed || []), hoKey(e)].slice(-100); hoPut(h); }
+/** On Home: "Continue from 42:13 — from another device" with Resume (the remote starts on it) and Not now. */
+function handoffOffer() {
+  if (!/^(#\/?(home)?)?$/.test(location.hash) || PLAYER.v || document.querySelector('.pop-bg, .sheet, .welcome, .player, .profiles')) return;
+  const e = handoffCandidate(); if (!e) return;
+  hoShown.add(hoKey(e));
+  const clock = ms => { const s = Math.floor(ms / 1000); return s >= 3600 ? `${Math.floor(s / 3600)}:${String(Math.floor(s / 60) % 60).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}` : `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
+  const pic = e.backdrop || e.poster, ep = e.season != null && e.episode != null ? `S${e.season} • E${e.episode}  ·  ` : '';
+  const bg = document.createElement('div'); bg.className = 'pop-bg';
+  bg.innerHTML = `<div class="pop handoff" role="dialog"><div class="ho-pic">${pic ? `<img src="${IMG}w780${esc(pic)}" alt="">` : ''}<span class="ho-chip">${ic('cast')}${T('From another device')}</span></div>
+    <div class="ho-body"><b>${esc(e.title || '')}</b><small>${ep}${T('Continue from')} ${clock(e.pos)}</small><div class="ho-bar"><i style="width:${Math.round(progressOf(e) * 100)}%"></i></div>
+    <div class="ho-btns"><button class="btn tonal" id="ho-x">${T('Not now')}</button><button class="btn acc" id="ho-go">${ic('play')}${T('Resume')}</button></div></div></div>`;
+  bg.onclick = x => { if (x.target === bg) { handoffDone(e); closePop(); } };
+  $('#ho-x', bg).onclick = () => { handoffDone(e); closePop(); };
+  $('#ho-go', bg).onclick = () => { handoffDone(e); closePop(); quickPlay(e.type, e.id, e.season, e.episode); };
+  document.body.appendChild(bg);
+  setTimeout(() => { try { $('#ho-go', bg).focus({ preventScroll: true }); } catch (x) { /* gone */ } }, 150);
+}
+/** Samsung TV: a skip / next-episode prompt has the remote while the controls are hidden (OK presses it), as on Android TV. */
+function tvPrompt(el) {
+  if (!window.LumioTV) return;
+  const ui = el.querySelector('.p-ui'), pr = el.querySelector('.skip-pill, .upnext .un-play, .notyet #ny-r');
+  // the controls are showing (drawn with Lightning on the TV: fast-ctl; otherwise the page's own) → they keep the remote
+  const html = document.documentElement, showing = html.classList.contains('fast-player') ? html.classList.contains('fast-ctl') : ui && !ui.classList.contains('off');
+  if (!pr || showing) return;
+  const a = document.activeElement;
+  if (a && a.closest && a.closest('.skip-pill, .upnext, .notyet')) return;
+  try { pr.focus({ preventScroll: true }); } catch (x) { /* gone */ }
 }
 /** Trailers stop when a video starts: the title page's own trailer, the hover card's and a full-screen one. */
 function stopPageTrailers() {
@@ -3535,6 +3623,7 @@ function openPlayer() {
     if (!seg || mode === 'off' || (up.shown && (seg.kind === 'credits' || seg.kind === 'preview'))) return showPill(null);
     if (mode === 'auto' && !st.handled.has(seg)) { skipSeg(seg); toast(segLabel(seg.kind).replace('Skip', 'Skipped')); return; }
     showPill(seg);
+    tvPrompt(el);
   });
 
   // ---- next episode: "Up next" glass card near the end (or "not out yet" in the middle), like the apps
@@ -3585,6 +3674,7 @@ function openPlayer() {
     const credits = st.segs.find(x => x.kind === 'credits' || x.kind === 'preview');
     const at = credits && credits.start / 1000 > d / 2 ? credits.start / 1000 : d - 40;
     if (v.currentTime >= at) showUpNext();
+    tvPrompt(el);
   });
   async function onEnded() {
     saveProgress();
@@ -3660,6 +3750,7 @@ function openPlayer() {
   // Esc / Back closes an open window in one press, otherwise leaves the player
   const onKey = e => {
     if (PLAYER.el !== el) return removeEventListener('keydown', onKey);
+    if (document.documentElement.classList.contains('fast-ctl')) return;   // the TV's controls drawn with Lightning have the keys
     if (e.target.closest && e.target.closest('input, textarea, select')) return;
     const k = e.key;
     if (k === 'Escape' || k === 'GoBack' || k === 'BrowserBack') {
@@ -4565,6 +4656,9 @@ function tvTests() {
 }
 const TV_SET = ['me', 'party', 'appearance', 'language', 'content', 'addons', 'playback', 'about'];
 function tvSettings(page) {
+  // drawn with Lightning: the hub (and its Language, Playback and About pages) there; a page that needs typing here, alone
+  if (!page && window.LumioTV.fastSettings && window.LumioTV.fastSettings()) { view.innerHTML = ''; return; }
+  if (page && window.LumioFast && (TV_SET.includes(page) || page === 'account')) return tvSettingsPage(page);
   page = TV_SET.includes(page) ? page : 'me';
   const p = activeProfile();
   const label = k => k === 'me' ? p.name : k === 'appearance' ? T('Appearance') : T(SET_PAGES[k][0]);
@@ -4603,6 +4697,12 @@ function tvSettings(page) {
     const first = [...pane.querySelectorAll('button, a[href], input, select, textarea')].find(x => x.offsetParent !== null);
     first && first.focus();
   });
+}
+/** One settings page by itself (opened from the Lightning hub; Back goes to the hub). */
+function tvSettingsPage(page) {
+  const title = page === 'me' ? activeProfile().name : T((SET_PAGES[page] || [page])[0]);
+  view.innerHTML = `<div class="tvset tvset-solo"><div class="tvset-pane"><h1 class="tvset-h">${esc(title)}</h1>${settingsPage(page, false)}${page === 'about' ? tvTests() : ''}</div></div>`;
+  bindSettings(page);
 }
 function settingsSummary(k) {
   switch (k) {
@@ -5143,6 +5243,7 @@ async function refreshFromCloud() {
   if (JSON.stringify(CD) !== before) applyCloudChanges();
 }
 function applyCloudChanges() {
+  setTimeout(handoffOffer, 400);   // a place reached on another device just came in
   if (!profiles().some(p => p.id === PROFILE_ID)) { PROFILE_ID = MAIN; if (PROFILE_CHOSEN) PROFILE_CHOSEN = false; }
   loadProfileData(); applyTheme(); applyLang();
   if (!PROFILE_CHOSEN) { if (document.querySelector('.welcome.profiles')) profilesView(); }
