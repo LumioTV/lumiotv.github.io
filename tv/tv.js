@@ -580,6 +580,69 @@
    * website's player uses. The picture is drawn by the TV behind the page; subtitles are drawn by Lumio on top (in
    * your subtitle size and background), from the video's own tracks (AVPlay hands us the text) or from added files.
    */
+  let avWake = 0;
+  function avPageBack() {
+    if (window.LumioFast && window.LumioFast.playerOff) window.LumioFast.playerOff();
+    else if (window.LumioFast && window.LumioFast.sleep) window.LumioFast.sleep(false);
+    setTimeout(() => crumb(null), 3000);   // the page is back and the TV kept going: nothing to report
+  }
+  /*
+   * What the player was doing, kept on the TV while it plays: if the TV closes Lumio, the next start reports it
+   * (what it was doing, how far in, the picture size, the page's memory), since a closed app can't report anything.
+   */
+  let avCur = null, avWhat = '', avT0 = 0, avBeat = 0, avBeats = 0;
+  const avTrail = [];
+  // Kept in IndexedDB, which writes in the background: localStorage writes wait for the TV's storage, and while a 4K
+  // film fills its buffer that wait froze the whole page for a minute
+  let diagDb = null;
+  const diag = () => diagDb || (diagDb = new Promise((ok, no) => {
+    const r = indexedDB.open('lumio-diag', 1);
+    r.onupgradeneeded = () => r.result.createObjectStore('kv');
+    r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error);
+  }));
+  const diagPut = (k, val) => diag().then(db => { const os = db.transaction('kv', 'readwrite').objectStore('kv'); if (val == null) os.delete(k); else os.put(val, k); }).catch(() => {});
+  const diagTake = k => diag().then(db => new Promise(ok => {
+    const os = db.transaction('kv', 'readwrite').objectStore('kv'), r = os.get(k);
+    r.onsuccess = () => { os.delete(k); ok(r.result || null); }; r.onerror = () => ok(null);
+  })).catch(() => null);
+  let crumbDue = 0;
+  function crumb(what, v) {
+    try {
+      if (!what) { avCur = null; clearInterval(avBeat); avBeat = 0; clearTimeout(crumbDue); crumbDue = 0; return diagPut('crumb', null); }
+      avWhat = what; if (v) avCur = v;
+      // every 3 s while a film is open: the report then tells whether the page was still running when it stopped
+      if (!avBeat) avBeat = setInterval(() => { if (avCur) { avBeats++; crumb(avWhat); } }, 3000);
+      if (crumbDue) return;   // at most one write a second
+      crumbDue = setTimeout(() => {
+        crumbDue = 0; const v = avCur; if (!v) return;
+        const m = performance.memory;
+        diagPut('crumb', { what: avWhat, at: Date.now(), t: Math.round(v._now() / 1000), size: v.videoWidth ? v.videoWidth + 'x' + v.videoHeight : '',
+          buf: !!v._buf, heap: m ? Math.round(m.usedJSHeapSize / 1048576) : 0, trail: avTrail.slice(), t0: avT0, beats: avBeats });
+      }, 1000);
+    } catch (e) { /* no storage */ }
+  }
+  /** One step of the player, with the seconds since the film was opened (the report's timeline). */
+  function step(what) {
+    avTrail.push(Math.round((Date.now() - avT0) / 100) / 10 + ' ' + what);
+    if (avTrail.length > 30) avTrail.shift();
+    if (avCur) crumb(avWhat);
+  }
+  // Back while a film is open and the controls (drawn with Lightning) don't react within 1.5 s: the player closes
+  // anyway, so a stuck drawing can't trap you in a frozen film
+  addEventListener('keydown', e => {
+    if (!avCur || keyOf(e) !== 'Back') return;
+    const F = window.LumioFast, ctl = !!(F && F.ctl), el = PLAYER.el;
+    step('Back' + (ctl ? ' (controls on)' : ''));
+    setTimeout(() => {
+      if (!el || PLAYER.el !== el || (F && !!F.ctl !== ctl)) return;   // something reacted
+      step('Back: nothing reacted, closing');
+      try { closePlayer(); } catch (err) { step('close failed: ' + err.message); }
+    }, 1500);
+  }, true);
+  // the TV took the drawing's graphics memory back (the controls then freeze)
+  addEventListener('webglcontextlost', () => { if (avCur) step('drawing lost its graphics memory'); }, true);
+  addEventListener('error', e => { if (avCur) step('error: ' + String(e.message).slice(0, 80)); });
+  addEventListener('unhandledrejection', e => { if (avCur) step('rejection: ' + String(e.reason && e.reason.message || e.reason).slice(0, 80)); });
   class AvVideo extends EventTarget {
     constructor(host) {
       super();
@@ -592,9 +655,11 @@
       this._tracks = []; this._audio = []; this._audioOn = -1; this._textOn = -2; this._ext = new Map(); this._subTimer = null; this._lastTu = 0; this._tAt = 0; this._buf = false; this._delay = 0;
       this.buffered = { length: 1, start: () => 0, end: () => this._t / 1000 };
       new MutationObserver(() => this._fit()).observe(host, { attributes: true, attributeFilter: ['class'] });
-      this._vis = () => { try { if (document.hidden) { if (this._state !== 'NONE') avplay.suspend(); } else if (this._state !== 'NONE') avplay.restore(); } catch (e) { /* ignore */ } };
+      this._vis = () => { step(document.hidden ? 'to background' : 'back from background'); try { if (document.hidden) { if (this._state !== 'NONE') avplay.suspend(); } else if (this._state !== 'NONE') avplay.restore(); } catch (e) { /* ignore */ } };
       document.addEventListener('visibilitychange', this._vis);
       document.documentElement.classList.add('tv-playing');
+      // a film closed a moment ago and its page hasn't come back yet: back now, then this film takes over (as before)
+      if (avWake) { clearTimeout(avWake); avWake = 0; avPageBack(); }
       // the controls are drawn with Lightning over the film (or, without it, Lightning steps aside)
       if (window.LumioFast && window.LumioFast.playerOn) setTimeout(() => window.LumioFast.playerOn(), 0);
       else if (window.LumioFast && window.LumioFast.sleep) window.LumioFast.sleep(true);
@@ -620,14 +685,16 @@
       const ms = Math.max(0, Math.round(s * 1000));
       this._t = ms; this.seeking = true; this._emit('seeking');
       if (this._state === 'NONE' || this._state === 'IDLE') { this._startAt = ms; return; }
-      if (this._seekBusy) { this._seekNext = ms; return; }   // one seek at a time: quick presses go to the last place asked for
+      if (this._seekBusy) { this._seekNext = ms; step('seek later ' + Math.round(ms / 1000)); return; }   // one seek at a time: quick presses go to the last place asked for
       this._seekBusy = true;
+      step('seek ' + Math.round(ms / 1000) + ' (' + this._state + (this._buf ? ', loading' : '') + ')');
       const done = () => {
+        step('seeked');
         this._seekBusy = false;
         if (this._seekNext != null) { const n = this._seekNext; this._seekNext = null; this.currentTime = n / 1000; return; }
         this.seeking = false; this._mark(this._t); this._emit('seeked'); this._emit('timeupdate');
       };
-      try { avplay.seekTo(ms, done, done); } catch (e) { this._seekBusy = false; this.seeking = false; }
+      try { avplay.seekTo(ms, done, done); step('seek asked'); } catch (e) { step('seek refused ' + e.message); this._seekBusy = false; this.seeking = false; }
     }
     /** Subtitle timing in ms: more than 0 shows them later, less than 0 sooner (for the film's own ones too). */
     get subDelay() { return this._delay; }
@@ -662,48 +729,55 @@
     play() {
       this._want = true;
       if (this._state === 'READY' || this._state === 'PAUSED') {
-        try { avplay.play(); if (this._rate !== 1) avplay.setSpeed(this._rate); this._state = 'PLAYING'; this._mark(this._t); } catch (e) { return Promise.reject(e); }
+        step('play'); try { avplay.play(); step('playing'); if (this._rate !== 1) avplay.setSpeed(this._rate); this._state = 'PLAYING'; this._mark(this._t); } catch (e) { return Promise.reject(e); }
         if (this._paused) { this._paused = false; this._emit('play'); this._emit('playing'); }
       }
       return Promise.resolve();
     }
     pause() {
       this._want = false;
-      if (this._state === 'PLAYING') { const t = this._now(); try { avplay.pause(); this._state = 'PAUSED'; this._t = t; } catch (e) { /* ignore */ } }
+      if (this._state === 'PLAYING') { step('pause'); const t = this._now(); try { avplay.pause(); this._state = 'PAUSED'; this._t = t; } catch (e) { /* ignore */ } }
       if (!this._paused) { this._paused = true; this._emit('pause'); }
     }
     _open(url) {
       this._close(true);
       this._src = url; if (!url) return;
+      avTrail.length = 0; avT0 = Date.now(); avBeats = 0; crumb('opening', this); step('open'); this._mode = null;
       const self = this;
       try {
-        avplay.open(url); this._state = 'IDLE';
+        avplay.open(url); this._state = 'IDLE'; step('opened');
+        // (no SET_MODE_4K: it's for adaptive streams, and with a 4K file it froze the TV's page while getting it ready)
         avplay.setDisplayRect(0, 0, 1920, 1080);
         // start once a few seconds are ready (and carry on after a stall with a little more), not the TV's larger default
         try { avplay.setBufferingParam('PLAYER_BUFFER_FOR_PLAY', 'PLAYER_BUFFER_SIZE_IN_SECOND', 3); avplay.setBufferingParam('PLAYER_BUFFER_FOR_RESUME', 'PLAYER_BUFFER_SIZE_IN_SECOND', 6); } catch (e) { /* older TVs */ }
         this._fit();
         avplay.setListener({
-          onbufferingstart() { self._t = self._now(); self._buf = true; self._emit('waiting'); self.host.classList.add('loading'); },
           onbufferingprogress() {},
-          onbufferingcomplete() { self._buf = false; self._mark(self._t); self.host.classList.remove('loading'); self._emit('canplay'); if (!self._paused) self._emit('playing'); },
-          oncurrentplaytime(ms) { self._mark(ms); const now = Date.now(); if (now - self._lastTu > 240) { self._lastTu = now; self._emit('timeupdate'); } },
-          onstreamcompleted() { self.ended = true; self._paused = true; self._state = 'PAUSED'; self._emit('pause'); self._emit('ended'); },
-          onevent() {},
-          onerror() { self._emit('error'); },
+          onbufferingcomplete() { step('loaded'); self._buf = false; self._mark(self._t); self.host.classList.remove('loading'); self._emit('canplay'); if (!self._paused) self._emit('playing'); },
+          oncurrentplaytime(ms) { self._mark(ms); const now = Date.now(); if (now - self._lastTu > 240) { self._lastTu = now; self._emit('timeupdate'); } if (now - (self._crumbAt || 0) > 20000) { self._crumbAt = now; crumb('playing', self); } if (ms > 20000 && PLAYER.thumbs === undefined && PLAYER.v === self && self._dur > 0) PLAYER.thumbs = seekPictures(PLAYER.req && PLAYER.req.url, self._dur * 1000, ms); },
+          onbufferingstart() { self._t = self._now(); self._buf = true; self._emit('waiting'); self.host.classList.add('loading'); step('loading'); crumb('loading', self); },
+          onstreamcompleted() { step('ended'); self.ended = true; self._paused = true; self._state = 'PAUSED'; self._emit('pause'); self._emit('ended'); },
+          onevent(type, data) { step('event ' + type + (data ? ' ' + String(data).slice(0, 40) : '')); },
+          onerror(err) { step('player error ' + err); self._emit('error'); },
           onsubtitlechange(duration, text) { self._showInternal(text, +duration || 3000); },
         });
       } catch (e) { setTimeout(() => this._emit('error'), 0); return; }
       this._emit('loadstart');
+      step('preparing');
       avplay.prepareAsync(() => {
+        step('prepared');
         if (this._src !== url) return;
         this._state = 'READY'; this.readyState = 4;
         try { this._dur = avplay.getDuration() / 1000 || NaN; } catch (e) { this._dur = NaN; }
-        this._readTracks();
+        step('duration ' + Math.round(this._dur || 0) + ' s');
+        this._readTracks(); step('tracks ' + this.videoWidth + 'x' + this.videoHeight + ', ' + this._audio.length + ' audio');
         if (this._delay) try { avplay.setSubtitlePosition(this._delay); } catch (e) { /* older TVs */ }
-        if (this._startAt) { const at = this._startAt; this._startAt = 0; try { avplay.seekTo(at); } catch (e) { /* ignore */ } }
-        this._emit('loadedmetadata'); this._emit('loadeddata'); this._emit('canplay');
+        if (this._startAt) { const at = this._startAt; this._startAt = 0; step('seek to ' + Math.round(at / 1000) + ' s'); try { avplay.seekTo(at); } catch (e) { /* ignore */ } step('seek asked'); }
+        // the film starts first, then the page hears it's ready (a page update that stalls can't hold the film back)
         if (this._want || this.autoplay !== false) this.play();
-      }, () => { if (this._src === url) this._emit('error'); });
+        for (const ev of ['loadedmetadata', 'loadeddata', 'canplay']) { step('tell ' + ev); this._emit(ev); }
+        step('page told');
+      }, err => { step('prepare failed ' + err); if (this._src === url) this._emit('error'); });
     }
     _readTracks() {
       let info = [];
@@ -753,19 +827,446 @@
       this.sub.innerHTML = `<span>${subHtml(text)}</span>`;
     }
     _fit() {
-      try { avplay.setDisplayMethod(this.host.classList.contains('zoom') || this.host.classList.contains('fill') ? 'PLAYER_DISPLAY_MODE_FULL_SCREEN' : 'PLAYER_DISPLAY_MODE_LETTER_BOX'); } catch (e) { /* not ready */ }
+      // only when the fit changes: the player's class also changes on every loading / seeking, and calling Samsung's
+      // player then (mid-seek in a 4K film) made the page wait on it
+      const mode = this.host.classList.contains('zoom') || this.host.classList.contains('fill') ? 'PLAYER_DISPLAY_MODE_FULL_SCREEN' : 'PLAYER_DISPLAY_MODE_LETTER_BOX';
+      if (mode === this._mode || this._state === 'NONE') return;
+      try { avplay.setDisplayMethod(mode); this._mode = mode; step('fit ' + (mode.includes('FULL') ? 'fill' : 'whole')); } catch (e) { /* not ready */ }
     }
     _close(reopening) {
-      try { if (this._state !== 'NONE') { avplay.stop(); avplay.close(); } } catch (e) { /* ignore */ }
+      if (this._state !== 'NONE') step('stopping');
+      // still getting ready (it may be stuck there): only close it, as stopping a player that never started can hang
+      try { if (this._state === 'IDLE') { avplay.close(); step('closed unready'); } else if (this._state !== 'NONE') { avplay.stop(); avplay.close(); step('stopped'); } } catch (e) { step('stop failed'); }
       this._state = 'NONE'; this._paused = true; this.readyState = 0; this._t = 0; this._tAt = 0; this._buf = false; this._dur = NaN; this._audio = []; this._textOn = -2;
       this._tracks = this._tracks.filter(t => t._av == null);
       this.sub.innerHTML = '';
-      if (!reopening) {
+      if (!reopening && !this._gone) {
+        this._gone = true; crumb('leaving the film', this); step('closed');
         clearInterval(this._tick); document.removeEventListener('visibilitychange', this._vis); document.documentElement.classList.remove('tv-playing');
-        if (window.LumioFast && window.LumioFast.playerOff) window.LumioFast.playerOff();
-        else if (window.LumioFast && window.LumioFast.sleep) window.LumioFast.sleep(false);
+        // the page behind comes back once the TV has let go of the film: redrawing it (its pictures, a trailer) while
+        // a 4K film's memory is still being freed ran the TV out of memory, and it closed Lumio on Back
+        clearTimeout(avWake); avWake = setTimeout(() => { avWake = 0; avPageBack(); }, 900);
       }
     }
+  }
+
+  // ---------------------------------------------------------------------------------------------- seek previews
+  /*
+   * Pictures over the seek bar, made the way the Android app makes them (Stremio Origin's way): an MKV film carries
+   * its own index of key pictures (its "Cues"). That index is read once; each preview is then one small ranged read
+   * of just that key picture's bytes, decoded by the page itself (WebCodecs) into a small picture. No second Samsung
+   * player, nothing saved on the TV. Order: where you're moving to, then around where the film is, then spread over
+   * the film; nothing in the background while the film is loading.
+   */
+  const Mkv = (() => {
+    const EBML = 0x1A45DFA3, SEGMENT = 0x18538067, SEEKHEAD = 0x114D9B74, INFO = 0x1549A966, TRACKS = 0x1654AE6B,
+      CUES = 0x1C53BB6B, CLUSTER = 0x1F43B675;
+    /** A variable-length number (EBML): value, length; ids keep their marker bits; unknown = all value bits set. */
+    function vint(b, i, id) {
+      if (i >= b.length) return null;
+      const first = b[i];
+      let len = 1, mask = 0x80;
+      while (len <= 8 && !(first & mask)) { mask >>= 1; len++; }
+      if (len > 8 || i + len > b.length) return null;
+      let v = id ? first : first & (mask - 1), ones = (first & (mask - 1)) === mask - 1;
+      for (let j = 1; j < len; j++) { v = v * 256 + b[i + j]; if (b[i + j] !== 255) ones = false; }
+      return { value: v, len, unknown: !id && ones };
+    }
+    function elem(b, i) {
+      const id = vint(b, i, true); if (!id) return null;
+      const sz = vint(b, i + id.len); if (!sz) return null;
+      const data = i + id.len + sz.len, size = sz.unknown ? null : sz.value;
+      return { id: id.value, data, size, end: data + (size || 0) };
+    }
+    const uint = (b, from, len) => { let v = 0; for (let j = 0; j < len; j++) v = v * 256 + b[from + j]; return v; };
+    const float = (b, from, len) => { const d = new DataView(b.buffer, b.byteOffset + from, len); return len === 4 ? d.getFloat32(0) : len === 8 ? d.getFloat64(0) : 0; };
+    function children(b, from, to, each) {
+      let i = from;
+      while (i < to) {
+        const e = elem(b, i); if (!e || e.size == null || e.data + e.size > b.length) return;
+        each(e); i = e.data + e.size;
+      }
+    }
+    /** The film's index, or null (not an MKV, no index, or no video track). read(offset, len) → Uint8Array. */
+    async function index(read) {
+      const head = await read(0, 128 * 1024);
+      const no = why => { throw new Error(why + ' · starts ' + Array.from(head.subarray(0, 12), x => (x < 16 ? '0' : '') + x.toString(16)).join(' ')); };
+      const ebml = elem(head, 0); if (!ebml || ebml.id !== EBML || ebml.size == null) no('not an MKV');
+      const seg = elem(head, ebml.end); if (!seg || seg.id !== SEGMENT) no('no MKV segment');
+      const segStart = seg.data, seeks = new Map();
+      let scale = 1e6, duration = 0, track = null, codec = '', config = null, w = 0, h = 0;
+      const readSeekHead = (b, from, to) => children(b, from, to, s => {
+        if (s.id !== 0x4DBB) return;
+        let id = null, pos = null;
+        children(b, s.data, s.end, c => { if (c.id === 0x53AB) id = uint(b, c.data, c.size); if (c.id === 0x53AC) pos = uint(b, c.data, c.size); });
+        if (id != null && pos != null && !seeks.has(id)) seeks.set(id, pos);
+      });
+      const readTracks = (b, from, to) => children(b, from, to, t => {
+        if (t.id !== 0xAE || track != null) return;
+        let num = 0, type = 0, cid = '', priv = null, pw = 0, ph = 0;
+        children(b, t.data, t.end, c => {
+          if (c.id === 0xD7) num = uint(b, c.data, c.size);
+          else if (c.id === 0x83) type = uint(b, c.data, c.size);
+          else if (c.id === 0x86) cid = String.fromCharCode.apply(null, b.subarray(c.data, c.end));
+          else if (c.id === 0x63A2) priv = b.slice(c.data, c.end);
+          else if (c.id === 0xE0) children(b, c.data, c.end, v => { if (v.id === 0xB0) pw = uint(b, v.data, v.size); if (v.id === 0xBA) ph = uint(b, v.data, v.size); });
+        });
+        if (type === 1) { track = num; codec = cid; config = priv; w = pw; h = ph; }
+      });
+      const readInfo = (b, from, to) => children(b, from, to, c => {
+        if (c.id === 0x2AD7B1) scale = uint(b, c.data, c.size);
+        if (c.id === 0x4489) duration = float(b, c.data, c.size);
+      });
+      // the top of the Segment: SeekHead, Info, Tracks (until the first Cluster)
+      let i = seg.data;
+      while (i < head.length - 12) {
+        const e = elem(head, i);
+        if (!e || e.id === CLUSTER || e.size == null) break;
+        if (e.end > head.length) {
+          if (e.id === TRACKS || e.id === INFO || e.id === SEEKHEAD) {
+            const b = await read(i, Math.min(e.end - i, 4 * 1024 * 1024)), inner = elem(b, 0);
+            if (!inner) break;
+            if (e.id === TRACKS) readTracks(b, inner.data, b.length); else if (e.id === INFO) readInfo(b, inner.data, b.length); else readSeekHead(b, inner.data, b.length);
+          }
+          i = e.end; if (i >= head.length) break; else continue;
+        }
+        if (e.id === SEEKHEAD) readSeekHead(head, e.data, e.end);
+        else if (e.id === INFO) readInfo(head, e.data, e.end);
+        else if (e.id === TRACKS) readTracks(head, e.data, e.end);
+        i = e.end;
+      }
+      // an element further on: one read when it fits the guess
+      const at = async (pos, max, guess = 256 * 1024) => {
+        let b = await read(segStart + pos, guess);
+        const e = elem(b, 0); if (!e || e.size == null || e.size > max) return null;
+        const need = e.data + e.size;
+        b = b.length < need ? await read(segStart + pos, need) : b.subarray(0, need);
+        return [b, e];
+      };
+      if (track == null && seeks.has(TRACKS)) { const r = await at(seeks.get(TRACKS), 4 * 1024 * 1024); if (r) readTracks(r[0], r[1].data, r[0].length); }
+      if (!seeks.has(CUES) && seeks.has(SEEKHEAD)) { const r = await at(seeks.get(SEEKHEAD), 1024 * 1024, 4096); if (r && r[1].id === SEEKHEAD) readSeekHead(r[0], r[1].data, r[0].length); }
+      if (track == null) no('no video track found');
+      if (!seeks.has(CUES)) no('no index of key pictures listed (' + seeks.size + ' entries)');
+      const cr = await at(seeks.get(CUES), 32 * 1024 * 1024); if (!cr || cr[1].id !== CUES) no('the index is not where the file says');
+      const [cues, ce] = cr, keys = [];
+      children(cues, ce.data, cues.length, p => {
+        if (p.id !== 0xBB) return;
+        let time = -1; const pos = [];
+        children(cues, p.data, p.end, c => {
+          if (c.id === 0xB3) time = uint(cues, c.data, c.size);
+          if (c.id === 0xB7) {
+            let tr = 0, cl = -1, rel = null;
+            children(cues, c.data, c.end, q => { if (q.id === 0xF7) tr = uint(cues, q.data, q.size); else if (q.id === 0xF1) cl = uint(cues, q.data, q.size); else if (q.id === 0xF0) rel = uint(cues, q.data, q.size); });
+            pos.push([tr, cl, rel]);
+          }
+        });
+        const hit = pos.find(x => x[0] === track && x[1] >= 0);
+        if (hit && time >= 0) keys.push({ ms: time * scale / 1e6, cluster: segStart + hit[1], rel: hit[2] });
+      });
+      if (!keys.length) no('the index lists no key pictures of the video');
+      keys.sort((a, b) => a.ms - b.ms);
+      return { track, codec, config, width: w, height: h, durationMs: duration * scale / 1e6, keys };
+    }
+    /** The video frame in the SimpleBlock / BlockGroup at [at] of [b] (read from [base]); fetches the rest if cut off. */
+    async function block(read, b, at, base, track) {
+      const e = elem(b, at); if (!e || e.size == null) return null;
+      if (e.data + e.size > b.length) {
+        const more = await read(base + at, e.data - at + e.size), nb = new Uint8Array(at + more.length);
+        nb.set(more, at); b = nb;
+      }
+      let from = e.data, to = e.data + e.size;
+      if (e.id === 0xA0) {                                         // BlockGroup → its Block
+        let found = false;
+        children(b, e.data, to, c => { if (c.id === 0xA1 && !found) { from = c.data; to = c.end; found = true; } });
+        if (!found) return null;
+      } else if (e.id !== 0xA3) return null;
+      const tn = vint(b, from); if (!tn || tn.value !== track) return null;
+      if (b[from + tn.len + 2] & 0x06) return null;                // laced: not a single picture
+      return b.slice(from + tn.len + 3, to);
+    }
+    /** The bytes of one key picture (length-prefixed NAL units for H.264 / H.265). */
+    async function keyframe(read, idx, k, guess) {
+      if (k.rel != null) {
+        const b = await read(k.cluster, 16 + k.rel + guess), cl = elem(b, 0);
+        if (!cl || cl.id !== CLUSTER) return null;
+        return block(read, b, cl.data + k.rel, k.cluster, idx.track);
+      }
+      const b = await read(k.cluster, guess + 64 * 1024), cl = elem(b, 0);
+      if (!cl || cl.id !== CLUSTER) return null;
+      let i = cl.data;
+      while (i < b.length - 8) {
+        const e = elem(b, i); if (!e || e.size == null) return null;
+        if (e.id === 0xA3 || e.id === 0xA0) { const f = await block(read, b, i, k.cluster, idx.track); if (f) return f; }
+        i = e.data + e.size;
+      }
+      return null;
+    }
+    function nearest(keys, t) {
+      let lo = 0, hi = keys.length - 1;
+      while (lo < hi) { const mid = (lo + hi + 1) >> 1; if (keys[mid].ms <= t) lo = mid; else hi = mid - 1; }
+      const next = keys[lo + 1];
+      return next && next.ms - t < t - keys[lo].ms ? next : keys[lo];
+    }
+    const hex2 = n => (n < 16 ? '0' : '') + n.toString(16);
+    /** The WebCodecs name of the video's codec (from its avcC / hvcC), or null. */
+    function codecString(codec, c) {
+      if (!c) return null;
+      if (/^V_MPEG4\/ISO\/AVC/.test(codec) && c.length > 4) return 'avc1.' + hex2(c[1]) + hex2(c[2]) + hex2(c[3]);
+      if (/^V_MPEGH\/ISO\/HEVC/.test(codec) && c.length > 22) {
+        const space = c[1] >> 6, tier = (c[1] >> 5) & 1, profile = c[1] & 31;
+        let compat = ((c[2] << 24) | (c[3] << 16) | (c[4] << 8) | c[5]) >>> 0, rev = 0;
+        for (let j = 0; j < 32; j++) { rev = ((rev << 1) | (compat & 1)) >>> 0; compat >>>= 1; }
+        const cons = Array.from(c.subarray(6, 12));
+        while (cons.length && !cons[cons.length - 1]) cons.pop();
+        return 'hvc1.' + ['', 'A', 'B', 'C'][space] + profile + '.' + rev.toString(16).toUpperCase() + '.' + (tier ? 'H' : 'L') + c[12] +
+          cons.map(x => '.' + x.toString(16).toUpperCase()).join('');
+      }
+      return null;
+    }
+    /** A frame without Dolby Vision's extra units (types 62 / 63: its picture data and enhancement layer). */
+    function baseLayer(codec, f, config) {
+      if (!/HEVC/.test(codec) || !config || config.length < 22) return f;
+      const n = (config[21] & 3) + 1, keep = [];
+      let i = 0, size = 0, dropped = false;
+      while (i + n <= f.length) {
+        let l = 0; for (let j = 0; j < n; j++) l = l * 256 + f[i + j];
+        if (l <= 0 || i + n + l > f.length) break;
+        const type = (f[i + n] >> 1) & 63;
+        if (type >= 48) dropped = true; else { keep.push(f.subarray(i, i + n + l)); size += n + l; }
+        i += n + l;
+      }
+      if (!dropped) return f;
+      const out = new Uint8Array(size); let o = 0;
+      for (const k of keep) { out.set(k, o); o += k.length; }
+      return out;
+    }
+    return { index, keyframe, nearest, codecString, baseLayer };
+  })();
+  /** The same for MP4 films: their "moov" table says where every key picture is and how big (one exact read each). */
+  const Mp4 = (() => {
+    const u32 = (b, i) => b[i] * 16777216 + (b[i + 1] << 16) + (b[i + 2] << 8) + b[i + 3];
+    const u64 = (b, i) => u32(b, i) * 4294967296 + u32(b, i + 4);
+    const kind = (b, i) => String.fromCharCode(b[i], b[i + 1], b[i + 2], b[i + 3]);
+    function box(b, i, total) {
+      if (i + 8 > b.length) return null;
+      let size = u32(b, i), hdr = 8;
+      if (size === 1) { if (i + 16 > b.length) return null; size = u64(b, i + 8); hdr = 16; } else if (size === 0) size = (total || Infinity) - i;
+      return size < hdr ? null : { type: kind(b, i + 4), data: i + hdr, end: i + size };
+    }
+    function kids(b, from, to, each) {
+      let i = from;
+      while (i + 8 <= to) { const x = box(b, i); if (!x || x.end > to) return; each(x); i = x.end; }
+    }
+    const child = (b, p, type) => { let f = null; if (p) kids(b, p.data, p.end, x => { if (!f && x.type === type) f = x; }); return f; };
+    const path = (b, p, ...types) => types.reduce((at, t) => at && child(b, at, t), p);
+    const CODEC = { avc1: 'V_MPEG4/ISO/AVC', avc3: 'V_MPEG4/ISO/AVC', hvc1: 'V_MPEGH/ISO/HEVC', hev1: 'V_MPEGH/ISO/HEVC', dvh1: 'V_MPEGH/ISO/HEVC', dvhe: 'V_MPEGH/ISO/HEVC' };
+    /** The film's key pictures (time, where, how big), from its moov wherever it is in the file. */
+    async function index(read, head, no) {
+      let off = 0, moov = null;
+      for (let n = 0; n < 64; n++) {                       // the boxes at the top of the file, one header read each
+        const h = off + 16 <= head.length ? head.subarray(off, off + 16) : await read(off, 16);
+        const x = h.length >= 8 && box(h, 0);
+        if (!x) break;
+        if (x.type === 'moov') {
+          const len = x.end - x.data;
+          if (len > 48 * 1024 * 1024) no('its table is too big');
+          moov = off + x.end <= head.length ? head.subarray(off + x.data, off + x.end) : await read(off + x.data, len);
+          break;
+        }
+        if (!Number.isFinite(x.end)) break;                // the last box runs to the end of the file
+        off += x.end;
+      }
+      if (!moov) no('an MP4 without its table (a streamed one)');
+      let found = null;
+      kids(moov, 0, moov.length, t => {
+        if (found || t.type !== 'trak') return;
+        const hdlr = path(moov, t, 'mdia', 'hdlr');
+        if (!hdlr || kind(moov, hdlr.data + 8) !== 'vide') return;
+        found = t;
+      });
+      if (!found) no('no video track found');
+      const mdhd = path(moov, found, 'mdia', 'mdhd'), stbl = path(moov, found, 'mdia', 'minf', 'stbl');
+      if (!mdhd || !stbl) no('no sample table');
+      const v1 = moov[mdhd.data] === 1, scale = u32(moov, mdhd.data + (v1 ? 20 : 12)), dur = v1 ? u64(moov, mdhd.data + 24) : u32(moov, mdhd.data + 16);
+      const stsd = child(moov, stbl, 'stsd'), entry = stsd && box(moov, stsd.data + 8);
+      if (!entry) no('no codec description');
+      const codec = CODEC[entry.type];
+      if (!codec) no('codec ' + entry.type);
+      let config = null;
+      kids(moov, entry.data + 78, entry.end, x => { if (!config && (x.type === 'avcC' || x.type === 'hvcC')) config = moov.slice(x.data, x.end); });
+      const w = (moov[entry.data + 24] << 8) | moov[entry.data + 25], h = (moov[entry.data + 26] << 8) | moov[entry.data + 27];
+      const stss = child(moov, stbl, 'stss'), stts = child(moov, stbl, 'stts'), stsc = child(moov, stbl, 'stsc'), stsz = child(moov, stbl, 'stsz'),
+        stco = child(moov, stbl, 'stco') || child(moov, stbl, 'co64');
+      if (!stts || !stsc || !stsz || !stco || !u32(moov, stsz.data + 8)) no('a fragmented MP4 (its table is spread through the file)');
+      const wide = stco.type === 'co64', chunks = u32(moov, stco.data + 4), chunkAt = c => wide ? u64(moov, stco.data + 8 + c * 8) : u32(moov, stco.data + 8 + c * 4);
+      const fixed = u32(moov, stsz.data + 4), count = u32(moov, stsz.data + 8), sizeOf = s => fixed || u32(moov, stsz.data + 12 + s * 4);
+      const sync = new Set();
+      if (stss) for (let j = 0, n = u32(moov, stss.data + 4); j < n; j++) sync.add(u32(moov, stss.data + 8 + j * 4) - 1);
+      // decode times: runs of (count, step)
+      const runs = []; for (let j = 0, n = u32(moov, stts.data + 4); j < n; j++) runs.push([u32(moov, stts.data + 8 + j * 8), u32(moov, stts.data + 12 + j * 8)]);
+      // chunks: runs of (first chunk, samples in each)
+      const sc = []; for (let j = 0, n = u32(moov, stsc.data + 4); j < n; j++) sc.push([u32(moov, stsc.data + 8 + j * 12) - 1, u32(moov, stsc.data + 12 + j * 12)]);
+      const keys = [];
+      let s = 0, ri = 0, left = runs.length ? runs[0][0] : 0, t = 0;
+      for (let k = 0; k < sc.length && s < count; k++) {
+        const last = k + 1 < sc.length ? sc[k + 1][0] : chunks, per = sc[k][1];
+        for (let c = sc[k][0]; c < last && s < count; c++) {
+          let at = chunkAt(c);
+          for (let j = 0; j < per && s < count; j++, s++) {
+            const size = sizeOf(s);
+            if (!stss || sync.has(s)) keys.push({ ms: t * 1000 / scale, off: at, size });
+            at += size;
+            while (ri < runs.length && !left) { ri++; left = ri < runs.length ? runs[ri][0] : 0; }
+            if (ri < runs.length) { t += runs[ri][1]; left--; }
+          }
+        }
+      }
+      if (!keys.length) no('the table lists no key pictures');
+      // no stss: every sample is a key picture (rare); keep about one every 2 s
+      const kept = stss ? keys : keys.filter((k, i, a) => !i || Math.floor(k.ms / 2000) !== Math.floor(a[i - 1].ms / 2000));
+      return { track: 1, codec, config, width: w, height: h, durationMs: dur * 1000 / scale, keys: kept, mp4: entry.type };
+    }
+    return { index };
+  })();
+  /** A film's key pictures, MKV or MP4. */
+  async function filmIndex(read) {
+    const head = await read(0, 128 * 1024);
+    const cached = (o, l) => o === 0 && l <= head.length ? Promise.resolve(head.subarray(0, l)) : read(o, l);
+    const no = why => { throw new Error(why + ' · starts ' + Array.from(head.subarray(0, 12), x => (x < 16 ? '0' : '') + x.toString(16)).join(' ')); };
+    if (String.fromCharCode(head[4], head[5], head[6], head[7]) === 'ftyp') return Mp4.index(cached, head, no);
+    return Mkv.index(cached);
+  }
+  /** The bytes of one key picture: exactly where the MP4 table says, or found in its MKV cluster. */
+  const keyBytes = (read, idx, k, guess) => k.size ? read(k.off, k.size) : Mkv.keyframe(read, idx, k, guess);
+  const PIC_W = 384, PIC_H = 216, SPOT = 10000;
+  const spotOf = ms => Math.floor(Math.max(0, ms) / SPOT) * SPOT;
+  /** How far apart the background pictures are: about a fortieth of the film, 10 s to 2 min (as in the apps). */
+  const picGap = d => Math.min(120000, Math.max(10000, Math.floor((d / 40 + 5000) / 10000) * 10000));
+  /**
+   * Previews for the film at [src] ([durMs] long, playing at [nowMs]), or null when this TV can't make them.
+   * near(ms, within): a picture (data URL) for that spot or the closest one made; want(ms): that spot next;
+   * onPicture(fn): told when a picture is made; dead(); close().
+   */
+  function seekPictures(src, durMs, nowMs) {
+    if (typeof window.VideoDecoder !== 'function' || !/^https?:/i.test(src || '') || /\.(m3u8|mpd)(\?|$)/i.test(src)) return null;
+    let url = src, dead = false, idx = null, dec = null, codec = '', first = 0, fails = 0, biggest = 0, lanes = 0, onPic = null, reported = false, steps = '';
+    const began = Date.now(), ctl = new AbortController(), byKey = new Map(), waiting = new Map();
+    let urgent = [], plan = [], decoding = Promise.resolve();
+    const busy = () => !!(PLAYER.el && PLAYER.el.classList.contains('loading'));
+    async function read(off, len) {
+      const r = await fetch(url, { headers: { Range: 'bytes=' + off + '-' + (off + len - 1) }, signal: ctl.signal });
+      if (r.status !== 206) { ctl.abort(); throw new Error('the server sends no parts (' + r.status + ')'); }   // not the whole film
+      if (r.url && r.url !== url) url = r.url;            // after a redirect: straight there next time
+      if (!off) steps += 'sent ' + (r.headers.get('content-type') || '?') + ', ' + ((r.headers.get('content-range') || '').split('/')[1] || '?') + ' bytes · ';
+      return new Uint8Array(await r.arrayBuffer());
+    }
+    function report(ok, why) {
+      if (reported) return; reported = true;
+      const took = (((ok ? first : Date.now()) - began) / 1000).toFixed(1) + ' s';
+      const what = idx ? (idx.mp4 ? 'mp4 ' + idx.mp4 : 'mkv ' + idx.codec) + ' · ' + idx.width + 'x' + idx.height + ' ' + codec : 'no index';
+      fetch(SB_URL + '/rest/v1/crash_reports', { method: 'POST',
+        headers: { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+        body: JSON.stringify({ platform: 'tv', device: 'Samsung TV', message: ('PREVIEWS · ' + (ok ? 'ok · first picture in ' + took : 'off · ' + why + ' · after ' + took) + ' · ' + what).slice(0, 500), stack: steps.slice(0, 2000) }) }).catch(() => {});
+    }
+    function giveUp(why) { if (dead) return; dead = true; report(false, why); try { ctl.abort(); } catch (e) { /* */ } try { if (dec && dec.state !== 'closed') dec.close(); } catch (e) { /* */ } if (onPic) onPic(); }
+    function openDecoder() {
+      // each picture's finish() waits in d.take: the decoder's output (or its error) goes there
+      const d = new VideoDecoder({
+        output: f => { const cb = d.take; d.take = null; if (cb) cb(f); else f.close(); },
+        error: e => { steps += ' · decoder: ' + (e && e.message); const cb = d.take; d.take = null; if (cb) cb(null); },
+      });
+      d.configure({ codec, description: idx.config, optimizeForLatency: true });
+      return d;
+    }
+    /** One key picture → a small JPEG (one at a time through the decoder). */
+    function decode(data, ms) {
+      const job = decoding.then(() => new Promise(ok => {
+        if (dead) return ok(null);
+        if (!dec || dec.state === 'closed') { try { dec = openDecoder(); } catch (e) { steps += ' · reopen: ' + e.message; return ok(null); } }
+        let done = false, timer = 0;
+        const finish = f => {
+          if (done) { if (f) f.close(); return; }
+          done = true; clearTimeout(timer); if (dec) dec.take = null;
+          if (!f) return ok(null);
+          try {
+            const c = document.createElement('canvas'); c.width = PIC_W; c.height = PIC_H;
+            const g = c.getContext('2d'), fw = f.displayWidth || PIC_W, fh = f.displayHeight || PIC_H, k = Math.min(PIC_W / fw, PIC_H / fh);
+            g.fillStyle = '#000'; g.fillRect(0, 0, PIC_W, PIC_H);
+            g.drawImage(f, (PIC_W - fw * k) / 2, (PIC_H - fh * k) / 2, fw * k, fh * k);
+            ok(c.toDataURL('image/jpeg', 0.8));
+          } catch (e) { steps += ' · draw: ' + e.message; ok(null); } finally { f.close(); }
+        };
+        timer = setTimeout(() => finish(null), 10000);
+        try {
+          dec.take = finish;
+          dec.decode(new EncodedVideoChunk({ type: 'key', timestamp: Math.round(ms * 1000), data }));
+          dec.flush().then(() => finish(null), () => finish(null));   // nothing came out: no picture
+        } catch (e) { steps += ' · decode: ' + e.message; finish(null); }
+      }));
+      decoding = job.catch(() => null);
+      return job;
+    }
+    async function make(k) {
+      const t0 = Date.now();
+      const guess = Math.min(4 * 1024 * 1024, Math.max(256 * 1024, Math.round(biggest * 1.25)));
+      let bytes = null;
+      try { bytes = await keyBytes(read, idx, k, guess); } catch (e) { if (!steps.includes('read:')) steps += ' · read: ' + e.message; }
+      if (!bytes || dead) return null;
+      if (bytes.length > biggest) biggest = bytes.length;
+      const t1 = Date.now(), pic = await decode(Mkv.baseLayer(idx.codec, bytes, idx.config), k.ms);
+      if (!first) steps += ' · read ' + Math.round(bytes.length / 1024) + ' KB in ' + (t1 - t0) + ' ms · decode ' + (Date.now() - t1) + ' ms' + (pic ? '' : ' (nothing)');
+      return pic;
+    }
+    function pump() {
+      while (!dead && idx) {
+        const fromYou = urgent.length > 0;
+        if (lanes >= (fromYou ? 2 : 1)) return;              // one lane always free for where you're moving to
+        const t = fromYou ? urgent.shift() : plan.shift();
+        if (t == null) return;
+        // the film comes first: nothing in the background while it's loading
+        if (!fromYou && busy()) { plan.unshift(t); setTimeout(pump, 1500); return; }
+        const k = Mkv.nearest(idx.keys, t);
+        if (byKey.has(k.ms)) continue;
+        if (waiting.has(k.ms)) continue;
+        waiting.set(k.ms, 1); lanes++;
+        make(k).then(pic => {
+          waiting.delete(k.ms);
+          if (pic) { byKey.set(k.ms, pic); if (!first) { first = Date.now(); report(true); } if (onPic) onPic(); }
+          else if (++fails >= 4 && !first) giveUp('nothing decoded' + steps);
+        }).finally(() => { lanes--; setTimeout(pump, fromYou ? 0 : 150); });
+      }
+    }
+    (async () => {
+      const t0 = Date.now();
+      try { idx = await filmIndex(read); } catch (e) { return giveUp(e.message + ' · ' + steps); }
+      steps += 'index ' + (Date.now() - t0) + ' ms, ' + idx.keys.length + ' keys';
+      codec = Mkv.codecString(idx.codec, idx.config) || '';
+      if (!codec) return giveUp('codec ' + idx.codec);
+      try {
+        const s = await VideoDecoder.isConfigSupported({ codec, description: idx.config, codedWidth: idx.width || 1920, codedHeight: idx.height || 1080 });
+        if (!s.supported) return giveUp('this TV does not decode ' + codec + ' in the page');
+        dec = openDecoder();
+      } catch (e) { return giveUp('decoder: ' + e.message); }
+      const d = durMs || idx.durationMs, g = picGap(d), spots = n => Array.from({ length: n }, (_, i) => spotOf(d * (i + 1) / (n + 1)));
+      const around = [0, 1, -1, 2, -2, 3, -3].map(i => spotOf(nowMs || 0) + i * g).filter(x => x >= 0 && x < d);
+      const all = []; for (let x = 0; x < d; x += g) all.push(spotOf(x));
+      plan = [...new Set([...around, ...spots(8), ...spots(20), ...all])];
+      pump();
+    })();
+    return {
+      dead: () => dead,
+      onPicture(fn) { onPic = fn; },
+      want(ms) { if (dead) return; urgent = [spotOf(ms)]; pump(); },
+      near(ms, within) {
+        if (!idx || !byKey.size) return null;
+        const k = Mkv.nearest(idx.keys, ms);
+        if (byKey.has(k.ms)) return byKey.get(k.ms);
+        let best = null, bd = within;
+        for (const [at, pic] of byKey) { const dd = Math.abs(at - ms); if (dd <= bd) { bd = dd; best = pic; } }
+        return best;
+      },
+      close() { dead = true; onPic = null; try { ctl.abort(); } catch (e) { /* */ } try { if (dec && dec.state !== 'closed') dec.close(); } catch (e) { /* */ } },
+    };
   }
 
   // ---------------------------------------------------------------------------------------------- fast home
@@ -862,6 +1363,8 @@
     exit: exitApp,
     /** A YouTube trailer, shown through Lumio's page on the website (YouTube won't play inside the app's own pages). */
     trailer: url => SITE + 'tv/yt.html#' + encodeURIComponent(url),
+    /** Pictures for the seek bar (see seekPictures): the Lightning controls ask for them. */
+    seekPictures,
     /** The player's video: Samsung's player on a Samsung TV; the page's own <video> anywhere else (a test browser). */
     video(el) { return avplay ? new AvVideo(el) : el.querySelector('video'); },
   };
@@ -871,6 +1374,20 @@
    * versions, and whether the page can decode video pictures itself (WebCodecs, and for which kinds of video) or ask
    * for a second Samsung player. Those decide how seek previews can work on Samsung TVs.
    */
+  // the TV closed Lumio last time while it was playing: report what it was doing (see crumb)
+  if (avplay) setTimeout(function () {
+    try { localStorage.removeItem('lumio_crumb'); } catch (e) { /* the old place */ }
+    diagTake('crumb').then(function (c) {
+      if (!c || Date.now() - c.at > 6 * 3600000) return;
+      var v = ((document.querySelector('script[src*="app.js"]') || {}).src || '').match(/v=(\w+)/);
+      fetch(SB_URL + '/rest/v1/crash_reports', { method: 'POST',
+        headers: { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+        body: JSON.stringify({ platform: 'tv', app_version: (v ? v[1] : '').slice(0, 40), device: 'Samsung TV',
+          message: ('TVEXIT · Lumio closed while ' + c.what + ' · ' + c.t + ' s in · ' + (c.size || '?') + (c.buf ? ' · loading' : '') + ' · page memory ' + c.heap + ' MB · page ran ' + (c.t0 ? Math.round((c.at - c.t0) / 1000) : '?') + ' s after opening · last: ' + (c.trail || []).slice(-6).join(' > ')).slice(0, 500),
+          stack: JSON.stringify(c) }) }).catch(function () {});
+    });
+  }, 5000);
+
   if (avplay) setTimeout(function () {
     try {
       if (localStorage.getItem('lumio_tvcaps1') === '1') return;
@@ -898,7 +1415,7 @@
           ' · WebCodecs ' + (info.webcodecs ? 'yes' : 'no') + ' · second player ' + (info.secondPlayer ? 'yes' : 'no');
         return fetch(SB_URL + '/rest/v1/crash_reports', { method: 'POST',
           headers: { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
-          body: JSON.stringify({ platform: 'tv-samsung', app_version: (v ? v[1] : '').slice(0, 40), device: String(info.model || 'Samsung TV').slice(0, 120),
+          body: JSON.stringify({ platform: 'tv', app_version: (v ? v[1] : '').slice(0, 40), device: String(info.model || 'Samsung TV').slice(0, 120),
             os: ('Tizen ' + info.tizen).slice(0, 60), message: line.slice(0, 500), stack: JSON.stringify(info) }) })
           .then(function (r) { if (r.ok) localStorage.setItem('lumio_tvcaps1', '1'); });
       }).catch(function () { });
