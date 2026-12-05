@@ -17999,12 +17999,12 @@ var Jd = 244, Yd = {
 			let n = Date.now();
 			this.run = n - (this.at || 0) < 700 ? (this.run || 0) + 1 : 0, this.at = n;
 			let r = this.run > 20 ? 60 : this.run > 8 ? 30 : 10, i = t.duration || 0, a = this.scrubTo == null ? t.currentTime : this.scrubTo;
-			this.pos = t.currentTime || 0, this.dur = isFinite(i) ? i : 0, this.scrubTo = Math.max(0, Math.min(i ? i - 2 : 1e9, a + e * r)), this.preview(), clearTimeout(this.goT), this.goT = setTimeout(() => this.commit(), 650);
+			this.scrubTo ?? (this.resumeAfter = !t.paused, t.paused || (t.pause(), this.paused = !0)), this.pos = t.currentTime || 0, this.dur = isFinite(i) ? i : 0, this.scrubTo = Math.max(0, Math.min(i ? i - 2 : 1e9, a + e * r)), this.dir = e, this.preview();
 		},
 		preview() {
 			let e = window.LumioTV, t = op(), n = t.v;
-			if (!e || !e.seekPictures || !n) return;
-			t.thumbs === void 0 && (t.thumbs = e.seekPictures(t.req && t.req.url, (n.duration || 0) * 1e3, (n.currentTime || 0) * 1e3));
+			if (!e || !e.startPictures || !n) return;
+			t.thumbs === void 0 && e.startPictures();
 			let r = t.thumbs;
 			if (!r || r.dead()) {
 				this.pic = "";
@@ -18015,12 +18015,15 @@ var Jd = 244, Yd = {
 				let e = r.near(this.scrubTo * 1e3, 6e4);
 				e && e !== this.pic && (this.pic = e);
 			};
-			r.onPicture(i), i(), r.want(this.scrubTo * 1e3);
+			r.onPicture(i), i(), r.want(this.scrubTo * 1e3, this.dir);
 		},
 		commit() {
-			clearTimeout(this.goT);
 			let e = op().v, t = this.scrubTo;
-			this.scrubTo = null, this.pic = "", e && t != null && (e.currentTime = t, this.pos = t);
+			this.scrubTo = null, this.pic = "", e && t != null && (e.currentTime = t, this.pos = t), e && e.paused && (e.play(), this.paused = !1), this.later();
+		},
+		cancel() {
+			let e = op().v;
+			this.scrubTo = null, this.pic = "", e && this.resumeAfter && e.paused && (e.play(), this.paused = !1), this.later();
 		},
 		act() {
 			if (this.zone === "top") return this.ti === 0 ? (this.hide(), cp("#pclose")) : (this.hide(), cp("#pparty"));
@@ -18070,9 +18073,11 @@ var Jd = 244, Yd = {
 			this.act(), this.later();
 		},
 		play() {
+			if (this.scrubTo != null) return this.commit();
 			cp("#ppp"), this.paused = !this.paused, this.later();
 		},
 		back() {
+			if (this.scrubTo != null) return this.cancel();
 			this.hide(), cp("#pclose");
 		}
 	}

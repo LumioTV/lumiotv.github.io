@@ -1091,6 +1091,9 @@ function streamScore(s, orig) {
   if (s.h === 'Dolby Vision') sc += /HDR/.test(up) ? (window.LumioTV ? 0 : 25) : window.LumioTV ? -1500 : 0; else if (s.h) sc += 20;
   // Samsung: a whole-disc copy (REMUX, 60-100 Mbit/s) or a very large file stalls over Wi-Fi in the TV's player
   if (window.LumioTV && (/\bREMUX\b/.test(up) || (s.gb || 0) > 45)) sc -= 200;
+  // Samsung: Dolby Vision in an MP4 (e.g. WEB-DL.DV.HDR10+.MP4): every crash the TV reported on 5 December was one —
+  // frozen while getting it ready, or after a jump — so it goes below 1080p (still there to pick by hand)
+  if (window.LumioTV && s.h === 'Dolby Vision' && containerOf(s) === 'mp4') sc -= 900;
   if (s.imax) sc += squareScreen() ? 40 : 15;                     // more picture; never outranks a sharper resolution
   sc += containerScore(s, isIOS() || SAFARI);                      // Safari / iPhone can't play MKV: a copy they can play first
   // Sound the browser can actually play: no browser decodes DTS or TrueHD, and only Safari (Apple) decodes Dolby
@@ -1122,7 +1125,8 @@ function playTraits(s) {
   return [`c:${containerOf(s) || '?'}`, codec && `v:${codec}`, `h:${s.h || 'sdr'}`, sound && `a:${sound}`, s.addon && `src:${s.addon}`].filter(Boolean);
 }
 // the Samsung TV keeps its own (fresh) record: what failed on it during its early builds says nothing about it now
-const PLAYS_KEY = globalThis.LumioTV ? 'lumio.plays.tv2' : 'lumio.plays';
+// (tv3: the record of 5 December had whole servers and kinds marked down for single files that froze the TV)
+const PLAYS_KEY = globalThis.LumioTV ? 'lumio.plays.tv3' : 'lumio.plays';
 /** A copy with these [traits] played well (+1) or wouldn't play here (−1). */
 function learnPlay(traits, ok) {
   if (!traits?.length) return;
@@ -1136,7 +1140,30 @@ const playBonus = (s, m = raw.get(PLAYS_KEY, {})) => {
   return globalThis.LumioTV ? Math.max(-240, Math.min(240, b)) : b;   // on the TV it can't outweigh 4K and HDR
 };
 
-const rankStreams = (list, orig) => { const m = raw.get(PLAYS_KEY, {}); return list.map(s => [s, streamScore(s, orig) + playBonus(s, m)]).sort((a, b) => b[1] - a[1]).map(x => x[0]); };
+// Samsung: copies that made the TV close Lumio soon after opening them (tv.js tells, at the next start): last in the
+// list for 2 weeks, so the next-best one plays instead of the same one again
+const TV_BAD_KEY = 'lumio.tvbad2';   // 2: the first list also held copies that played and froze on a jump (fine copies)
+globalThis.lumioTvBadCopy = c => {
+  if (!c?.url) return;
+  const m = raw.get(TV_BAD_KEY, {}), now = Date.now();
+  m[c.url.slice(0, 400)] = now;
+  for (const [k, t] of Object.entries(m)) if (now - t > 14 * 864e5) delete m[k];
+  raw.set(TV_BAD_KEY, Object.fromEntries(Object.entries(m).sort((a, b) => b[1] - a[1]).slice(0, 60)));
+  // only that file: one file freezing the TV says nothing about its server or its kind (it marked down every
+  // TorBox, MP4 and Dolby Vision copy, so a 1080p one came first)
+};
+const tvBad = (s, bad) => globalThis.LumioTV && s.url && bad[s.url.slice(0, 400)] ? -5000 : 0;
+// Samsung: the copies a title starts with, best first, with each one's score (names, never links): once per title and
+// launch, so a TV that picks an odd copy shows why
+const tvPicked = new Set();
+function tvPickReport(ranked, orig, what) {
+  if (!globalThis.LumioTV || tvPicked.has(what)) return; tvPicked.add(what);
+  const m = raw.get(PLAYS_KEY, {}), bad = raw.get(TV_BAD_KEY, {});
+  const rows = ranked.slice(0, 6).map((s, i) => `${i + 1}) ${Math.round(streamScore(s, orig))}${playBonus(s, m) ? ' learnt ' + playBonus(s, m) : ''}${tvBad(s, bad) ? ' FROZE' : ''} · ${s.q || '?'} ${s.h || 'SDR'} ${s.a || ''} ${s.gb ? s.gb + ' GB' : ''} · ${(s.label || '').replace(/\s+/g, ' ').slice(0, 40)} · ${(s.details || '').replace(/\s+/g, ' ').slice(0, 110)}`);
+  fetch(`${SB_URL}/rest/v1/crash_reports`, { method: 'POST', headers: { apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}`, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+    body: JSON.stringify({ platform: 'tv', device: 'Samsung TV', message: `PICK · ${what} · ${ranked.length} copies · first: ${rows[0] || 'none'}`.slice(0, 500), stack: rows.join('\n').slice(0, 4000) }) }).catch(() => {});
+}
+const rankStreams = (list, orig) => { const m = raw.get(PLAYS_KEY, {}), bad = globalThis.LumioTV ? raw.get(TV_BAD_KEY, {}) : {}; return list.map(s => [s, streamScore(s, orig) + playBonus(s, m) + tvBad(s, bad)]).sort((a, b) => b[1] - a[1]).map(x => x[0]); };
 const AUDIO_RANK = ['Dolby Atmos', 'Dolby TrueHD', 'DTS:X', 'DTS-HD MA', 'Dolby Digital+', 'Dolby Digital'];
 const audioTag = s => { s = s.toUpperCase();
   return /ATMOS/.test(s) ? 'Dolby Atmos' : /TRUE-?HD/.test(s) ? 'Dolby TrueHD' : /DTS[:-]?X/.test(s) ? 'DTS:X' : /DTS-HD|DTS HD|DTS-MA/.test(s) ? 'DTS-HD MA'
@@ -2774,6 +2801,7 @@ async function quickPlay(type, id, season, episode) {
     if (!imdb || !S.addons.some(a => supports(a, 'stream'))) return manual();
     // the Samsung TV uses (or waits for) the look-up already made while you were on the title
     const ranked = window.LumioTV ? (await streamsFor(type, id, season, episode)).ranked : rankStreams(await getStreams(type, imdb, season, episode), d.original_language), best = ranked[0];
+    tvPickReport(ranked, d.original_language, `${type} ${id}${season != null ? ` S${season}E${episode}` : ''}`);
     if (my !== QP) return;
     if (!best) return manual('No stream found — choose one yourself');
     done();
@@ -4042,7 +4070,9 @@ async function lockGate(type, id, token) {
 }
 function playEntry(e, fromStart) {
   if (fromStart) updateLib(e.type, e.id, cur => Object.assign(cur, { pos: 0 }));
-  if (e.url && !e.url.startsWith('blob:')) startPlayer({ url: e.url, title: e.title, subtitle: e.season != null ? `S${e.season} • E${e.episode}` : '', type: e.type, id: e.id, imdb: e.imdb, season: e.season, episode: e.episode, poster: e.poster, backdrop: e.backdrop, addon: e.addon });
+  // resuming: the same copy (its scenes line up); starting over on the Samsung TV: the best copy now (a copy picked by hand
+  // once, or one that froze, isn't kept for the next watch)
+  if (e.url && !e.url.startsWith('blob:') && !(fromStart && window.LumioTV)) startPlayer({ url: e.url, title: e.title, subtitle: e.season != null ? `S${e.season} • E${e.episode}` : '', type: e.type, id: e.id, imdb: e.imdb, season: e.season, episode: e.episode, poster: e.poster, backdrop: e.backdrop, addon: e.addon });
   else quickPlay(e.type, e.id, e.season, e.episode);   // e.g. a new episode: the best stream straight away
 }
 function openPosterMenu(p) {
