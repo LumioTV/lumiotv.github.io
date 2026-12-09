@@ -89,11 +89,18 @@ const GENRES = [
   ['kids', 'Kids', null, 'with_genres=10762', '#8ECAE6', '#1B3A4A'],
 ].map(([key, name, mq, tq, c1, c2]) => ({ key, name, mq, tq, c1, c2, emoji: GENRE_EMOJI[key] || '🎬' }));
 // Home → Franchises / Production Studios / Decades (same ids as the apps, checked against TMDB on every build)
+/** TMDB's "marvel cinematic universe (mcu)" keyword. */
+const MCU_KEYWORD = '180547';
 const FRANCHISES = [
   ['f_hp', 'Harry Potter', '#7F5A17', '#120B03', 'magic', [1241], null],
   ['f_hobbit', 'The Hobbit', '#8A3B12', '#1A0A04', 'ember', [121938], null],
   ['f_lotr', 'The Lord of the Rings', '#6B5418', '#100C04', 'ring', [119], null],
-  ['f_marvel', 'Marvel Studios', '#C8102E', '#2A0309', 'comic', [], '420', 299534],
+  // Marvel Studios: the MCU only (its keyword); the other Marvel films have their own cards right after it. Same as the apps.
+  ['f_marvel', 'Marvel Cinematic Universe', '#C8102E', '#2A0309', 'comic', [], '420', 299534, { kw: MCU_KEYWORD }],
+  ['f_spiderman', 'Spider-Man', '#D0202A', '#0A1330', 'comic', [556, 125574, 531241, 573436], null],
+  ['f_xmen', 'X-Men', '#E0A410', '#120E02', 'comic', [748, 453993, 448150], null],
+  ['f_ff', 'Fantastic Four', '#1F6FD1', '#040C1C', 'comic', [9744], null, null, { movies: [166424, 617126] }],
+  ['f_marvel_more', 'More Marvel', '#B3101F', '#140205', 'comic', [], '420|7505|19551|13252', null, { nokw: MCU_KEYWORD, ex: ['f_spiderman', 'f_xmen', 'f_ff'] }],
   ['f_dc', 'DC', '#0476F2', '#02122E', 'signal', [], '429|9993|128064|184898', 209112],
   ['f_avatar', 'Avatar', '#0E7C9E', '#031A24', 'biolume', [87096], null],
   ['f_fast', 'Fast & Furious', '#E0661A', '#1C0C02', 'speed', [9485], null],
@@ -123,7 +130,9 @@ const FRANCHISES = [
   ['f_iceage', 'Ice Age', '#4FA3C7', '#08202C', 'snow', [8354], null],
   ['f_kungfu', 'Kung Fu Panda', '#B8862B', '#1F1404', 'petals', [77816], null],
   ['f_frozen', 'Frozen', '#6EC1E4', '#0B2533', 'snow', [386382], null],
-].map(([key, name, c1, c2, fx, cols, cos, art]) => ({ key, name, c1, c2, fx, cols, cos, art }));
+].map(([key, name, c1, c2, fx, cols, cos, art, more]) => ({ key, name, c1, c2, fx, cols, cos, art, movies: [], ex: [], ...(more || {}) }));
+/** A saga fetched whole: collections and/or single films (rather than a paged company or keyword search). */
+const sagaParts = f => !!f && (f.cols.length > 0 || f.movies.length > 0);
 const STUDIOS = [
   ['s_wb', 'Warner Bros.', '174', '#1A4FA3', '#06142E', 'clouds'],
   ['s_universal', 'Universal', '33', '#1C3D7A', '#02060F', 'globe'],
@@ -168,7 +177,17 @@ const DISCOVER = [
 const SORTS = [['popular', 'Popular', 'popularity.desc', 'popularity.desc'], ['top', 'Top Rated', 'vote_average.desc', 'vote_average.desc'], ['new', 'Newest', 'primary_release_date.desc', 'first_air_date.desc']];
 const ORDER_SORT = ['order', 'Release order', 'primary_release_date.asc', 'first_air_date.asc'];
 const decadeQuery = d => { const today = new Date().toISOString().slice(0, 10), end = `${d.from + 9}-12-31`; return `primary_release_date.gte=${d.from}-01-01&primary_release_date.lte=${end > today ? today : end}&vote_count.gte=150`; };
-const franchiseQuery = f => f.cos ? `with_companies=${f.cos}&vote_count.gte=150&primary_release_date.lte=${new Date().toISOString().slice(0, 10)}` : '';
+const franchiseQuery = f => {
+  const today = new Date().toISOString().slice(0, 10);
+  if (f.kw) return `with_keywords=${f.kw}&vote_count.gte=150&primary_release_date.lte=${today}`;
+  if (f.cos) return `with_companies=${f.cos}${f.nokw ? `&without_keywords=${f.nokw}&vote_count.gte=50` : '&vote_count.gte=150'}&primary_release_date.lte=${today}`;
+  return '';
+};
+/** The film ids already on these franchises' cards (More Marvel leaves out Spider-Man, X-Men, Fantastic Four). */
+const excludedIds = (() => { const kept = {}; return keys => kept[keys] || (kept[keys] = (async () => {
+  const fs = FRANCHISES.filter(f => keys.includes(f.key));
+  return new Set((await api.parts(fs.flatMap(f => f.cols), fs.flatMap(f => f.movies))).map(x => x.id));
+})().catch(() => { delete kept[keys]; return new Set(); })); })();
 /** Franchise backdrop / studio logo path from TMDB, remembered in this browser. */
 let ART_ = null; const artCache = () => ART_ || (ART_ = raw.get('tile_art2', {}));
 async function tileArt(key) {
@@ -188,6 +207,7 @@ async function tileArt(key) {
  * (in the app's language when there is one). Kept in this browser. Same as the apps.
  */
 async function franchiseLogo(key) {
+  if (LOCAL_LOGO[key]) return SITE_BASE + LOCAL_LOGO[key];   // shipped with the site (007's gun logo), before anything kept
   // logo2: the 007 card had its first film's logo (Dr. No) kept; look them up again once
   const ART = artCache(), k = `logo2:${key}:${S.lang === 'ar' ? 'ar' : 'en'}`; if (ART[k]) return ART[k];
   if (ART[k] === '') return null;                     // looked before: it has none, its name is shown
@@ -195,21 +215,18 @@ async function franchiseLogo(key) {
   let path = null;
   try {
     if (f.cos) { for (const id of f.cos.split('|')) { path = (await api.company(id)).logo_path; if (path) break; } }
-    else if (SAGA_LOGO.has(key)) {                  // the saga's own logo (007), never its first film's; none → its name
-      for (const id of f.cols) { path = pickLogo((await tmdb(`collection/${id}/images?include_image_language=en,null`)).logos); if (path) break; }
-      path = path || '';
-    } else if (f.cols.length) {
-      const first = (await api.parts(f.cols)).filter(p => p.release_date).sort((a, b) => a.release_date.localeCompare(b.release_date))[0];
+    else if (sagaParts(f)) {
+      const first = (await api.parts(f.cols, f.movies)).filter(p => p.release_date).sort((a, b) => a.release_date.localeCompare(b.release_date))[0];
       if (first) path = await logoPath('movie', first.id);
     }
   } catch (e) { path = null; }
   if (path != null) { ART[k] = path; raw.set('tile_art2', ART); }
   return path || null;
 }
-/** The saga's own logo, not its first film's (see franchiseLogo). */
-const SAGA_LOGO = new Set(['f_007']);
+/** A saga's own logo shipped with the site, never its first film's ("Dr. No" on the 007 card). Same as the apps. */
+const LOCAL_LOGO = { f_007: 'logos/f_007.webp', f_marvel: 'logos/f_mcu.webp' };
 /** Logos whose black ink vanishes on the dark cards (Marvel Studios' "STUDIOS", Sony Pictures' name): drawn white there. Same as the apps. */
-const WHITE_INK = new Set(['f_marvel', 's_marvel', 's_sony']);
+const WHITE_INK = new Set(['f_marvel_more', 's_marvel', 's_sony']);
 const isInk = (r, g, b, a) => a >= 24 && Math.max(r, g, b) < 110 && Math.max(r, g, b) - Math.min(r, g, b) < 40;
 const inked = new Map();
 /** [url] with its dark, colourless pixels turned white (transparency kept); the plain url if the picture can't be read. */
@@ -794,16 +811,17 @@ function applyTheme() {
     }
   } else { const l = document.querySelector('link[rel="apple-touch-icon"]'); if (l) l.href = 'icons/apple-touch-icon.png'; document.querySelector('link[rel="icon"]')?.remove(); }
   document.documentElement.classList.toggle('amoled', !!S.amoled);
-  // background theme (same list as the apps): page and card colours, and pools of light fixed behind the page
-  const th = S.amoled ? null : (BG_THEMES.find(t => t[0] === S.bgTheme) || BG_THEMES[0]);
+  // background theme (same list as the apps): page and card colours, and pools of light fixed behind the page.
+  // AMOLED black works with every background: pure black under the same light, a little softer (as the apps).
+  const th = BG_THEMES.find(t => t[0] === S.bgTheme) || BG_THEMES[0], am = S.amoled ? .75 : 1;
   const rs = document.documentElement.style;
-  if (th) { rs.setProperty('--bg', th[3]); rs.setProperty('--s1', th[4]); rs.setProperty('--s2', th[5]); }
+  if (!S.amoled) { rs.setProperty('--bg', th[3]); rs.setProperty('--s1', th[4]); rs.setProperty('--s2', th[5]); }
   else ['--bg', '--s1', '--s2'].forEach(v => rs.removeProperty(v));
-  rs.setProperty('--glows', th && th[6].length ? th[6].map(([c, x, y, r, a]) => {
+  rs.setProperty('--glows', th[6].length ? th[6].map(([c, x, y, r, a0]) => { const a = a0 * am;
     const col = c === 'accent' ? `color-mix(in srgb, var(--accent) ${Math.round(a * 100)}%, transparent)` : `${c}${Math.round(a * 255).toString(16).padStart(2, '0')}`;
     return `radial-gradient(circle at ${x * 100}% ${y * 100}%, ${col}, transparent ${Math.round(r * 70)}%)`;
   }).join(', ') : 'none');
-  document.documentElement.classList.toggle('bg-glass', !!th && th[0] === 'glass');
+  document.documentElement.classList.toggle('bg-glass', th[0] === 'glass' && !S.amoled);
   const bg = S.amoled ? '#000000' : th[3];
   document.querySelector('meta[name=theme-color]').setAttribute('content', bg);
   let cue = document.getElementById('cue-style');
@@ -926,8 +944,9 @@ const api = {
   collection: id => tmdb(`collection/${id}`),
   company: id => tmdb(`company/${id}`),
   /** Every film of these TMDB collections (a saga), de-duplicated. */
-  async parts(ids) {
-    const all = (await Promise.all(ids.map(id => api.collection(id).then(r => r.parts || []).catch(() => [])))).flat();
+  async parts(ids, movies = []) {
+    const all = (await Promise.all([...ids.map(id => api.collection(id).then(r => r.parts || []).catch(() => [])),
+      ...movies.map(id => tmdb(`movie/${id}`).then(m => [m]).catch(() => []))])).flat();
     const seen = new Set(); const today = new Date().toISOString().slice(0, 10);
     return all.filter(x => x.release_date && x.release_date <= today && !seen.has(x.id) && seen.add(x.id)).map(x => Object.assign(x, { media_type: 'movie' }));
   },
@@ -1412,7 +1431,7 @@ const CATPICKS = {};
 function catPicks(kind, key) {
   const k = kind + '/' + key; if (CATPICKS[k]) return CATPICKS[k];
   const info = catalogInfo(kind, key); if (!info) return Promise.resolve([]);
-  const once = (kind === 'discover' && key === 'foryou') || !!(info.franchise && info.franchise.cols.length);
+  const once = (kind === 'discover' && key === 'foryou') || sagaParts(info.franchise);
   const get = t => catalogPage(kind, key, info, SORTS, t, 'popular', 1).catch(() => []);
   const p = CATPICKS[k] = Promise.all([info.tq != null && !once ? get('tv') : [], info.mq != null || once ? get('movie') : []]).then(([tv, films]) => showcaseMix(tv, films));
   p.then(l => { if (!l.length) delete CATPICKS[k]; });
@@ -1523,7 +1542,7 @@ function mountShowcases(root, list) {
 }
 function mountDiscover(root) {
   root.querySelectorAll('[data-art]').forEach(el => artObserver ? artObserver.observe(el) : fillArt(el));
-  root.querySelectorAll('img[data-flogo]').forEach(im => franchiseLogo(im.dataset.flogo).then(async p => { if (p) { const u = IMG + 'w300' + p; im.src = WHITE_INK.has(im.dataset.flogo) ? await whiteInk(u) : u; im.closest('.show-lbl').classList.add('has-flogo'); } }));
+  root.querySelectorAll('img[data-flogo]').forEach(im => franchiseLogo(im.dataset.flogo).then(async p => { if (p) { const u = p.startsWith('/') ? IMG + 'w300' + p : p; im.src = WHITE_INK.has(im.dataset.flogo) ? await whiteInk(u) : u; im.closest('.show-lbl').classList.add('has-flogo'); } }));
   fillRowArt(root);
   mountShowcases(root, []);
   loadServices().then(list => { const r = $('#services-rail', root); if (r) { r.innerHTML = servicesHTML(list); mountShowcases(r, list); } });
@@ -2294,9 +2313,9 @@ async function catalogPage(kind, key, info, sorts, myType, mySort, page) {
   let res = [];
   try {
     const sort = sorts.find(s => s[0] === mySort);
-    if (info.franchise && info.franchise.cols.length) {
+    if (sagaParts(info.franchise)) {
       if (page === 1) {
-        const all = await api.parts(info.franchise.cols), by = {
+        const all = await api.parts(info.franchise.cols, info.franchise.movies), by = {
           order: (a, b) => a.release_date.localeCompare(b.release_date), new: (a, b) => b.release_date.localeCompare(a.release_date),
           top: (a, b) => (b.vote_average || 0) - (a.vote_average || 0), popular: (a, b) => (b.popularity || 0) - (a.popularity || 0) };
         res = all.sort(by[mySort] || by.order);
@@ -2305,7 +2324,10 @@ async function catalogPage(kind, key, info, sorts, myType, mySort, page) {
       if (key === 'foryou') res = await forYou();
       else if (key === 'trending') res = await api.trending(myType, 'week', page);
       else res = await api.list(myType, key, page);
-    } else res = await api.discover(myType, (myType === 'movie' ? info.mq : info.tq) || '', myType === 'movie' ? sort[2] : sort[3], page);
+    } else {
+      res = await api.discover(myType, (myType === 'movie' ? info.mq : info.tq) || '', myType === 'movie' ? sort[2] : sort[3], page);
+      if (info.franchise && info.franchise.ex.length) { const skip = await excludedIds(info.franchise.ex); res = res.filter(x => !skip.has(x.id)); }
+    }
   } catch (e) { res = []; }
   return res;
 }
@@ -2336,6 +2358,12 @@ async function catalogView(kind, key, token) {
     </div>`;
   if (kind === 'world') GenreScenes.attach($('#bn-scene'), info.scene, 0);
   fillRowArt(view);
+  // a franchise: its own logo in the banner (as on its card); the name stays until the logo is known, or if it has none
+  if (info.franchise) franchiseLogo(key).then(async p => {
+    const h = $('.banner .ttl h1', view); if (!p || !h || token !== routeToken) return;
+    const u = p.startsWith('/') ? IMG + 'w500' + p : p, src = WHITE_INK.has(key) ? await whiteInk(u) : u;
+    h.innerHTML = `<img class="cat-flogo" src="${esc(src)}" alt="${esc(T(info.title))}">`;
+  }).catch(() => {});
   view.querySelectorAll('.banner [data-art]').forEach(fillArt);
   mountShowcases(view, []);
   const grid = $('#cgrid');
@@ -5101,12 +5129,12 @@ function appearanceView() {
         <button class="dot custom ${S.accent === 'custom' ? 'on' : ''}" data-acc="custom"><i><span style="background:${esc(S.customAccent)}">${ic('check')}</span></i>${T("Custom")}</button></div>
       ${S.accent === 'custom' ? `<div style="padding-top:14px"><input type="color" id="custc" value="${esc(S.customAccent)}" aria-label="Custom colour"></div>` : ''}</div></div>
     <div class="card"><div class="set-row" style="display:block"><b>${T("Background")}</b><small class="dim">${T("The colour behind every page, and the cards on it")}</small>
-      <div class="ap-bgs">${BG_THEMES.map(([k, n, about, bg, s1, s2, glows]) => `<button class="ap-bg ${!S.amoled && S.bgTheme === k ? 'on' : ''}" data-bgt="${k}">
+      <div class="ap-bgs">${BG_THEMES.map(([k, n, about, bg, s1, s2, glows]) => `<button class="ap-bg ${S.bgTheme === k ? 'on' : ''}" data-bgt="${k}">
         <span class="sw" style="background:${glows.map(([c, x, y, r, a]) => `radial-gradient(circle at ${x * 100}% ${y * 100}%, ${c === 'accent' ? 'var(--accent)' : c}${c === 'accent' ? '' : Math.round(Math.min(.6, a * 1.6) * 255).toString(16).padStart(2, '0')}, transparent ${Math.round(r * 70)}%)`).concat([bg]).join(', ')}">
           <i style="background:${s1}"></i><i style="background:${s2};width:70%"></i>${ic('check')}</span><b>${T(n)}</b><small class="dim">${T(about)}</small></button>`).join('')}</div></div></div>
     <div class="card"><div class="set-row" style="display:block"><b>${T("Navigation bar")}</b><small class="dim">${T("Either size grows to show what's going on (casting, a film on your TV, downloads), like the iPhone's island. Tap it for the controls.")}</small>
       <div class="chips" style="padding-top:12px">${[['standard', 'Standard'], ['compact', 'Compact']].map(([k, n]) => `<button class="chip ${(S.navStyle || 'standard') === k ? 'on' : ''}" data-nav="${k}">${T(n)}</button>`).join('')}</div></div></div>
-    <div class="card"><div class="set-row"><div><b>${T("AMOLED black")}</b><small>${T("Use pure black backgrounds for OLED screens")}</small></div>${sw('amoled', S.amoled)}</div></div>
+    <div class="card"><div class="set-row"><div><b>${T("AMOLED black")}</b><small>${T("Pure black under any background, for OLED screens")}</small></div>${sw('amoled', S.amoled)}</div></div>
     <div class="card"><div class="set-row"><div><b>${T("Startup animation")}</b><small>${T("Lumio's dots appear one by one when it opens (any key or tap skips it)")}</small></div>${sw('apintro', S.intro !== false)}</div>
       ${S.intro !== false ? `<div class="set-row"><div><b>${T("Startup sound")}</b><small>${T("Soft and short; plays at your media volume and never over your music")}</small></div>${sw('apintros', S.introSound !== false)}</div>` : ''}</div>
     <div class="card"><div class="set-row" style="display:block"><b>${T("Trailers")}</b><small class="dim">${T("Trailers play by themselves at the top of a title's page")}</small>
@@ -5125,7 +5153,7 @@ function appearanceView() {
   $('#amoled').onclick = () => set({ amoled: !S.amoled });
   $('#antisp').onclick = () => set({ antiSpoiler: !S.antiSpoiler });
   view.querySelectorAll('[data-nav]').forEach(b => b.onclick = () => { set({ navStyle: b.dataset.nav }); $('#nav')?.classList.toggle('compact', S.navStyle === 'compact'); });
-  view.querySelectorAll('[data-bgt]').forEach(b => b.onclick = () => set({ bgTheme: b.dataset.bgt, amoled: false }));
+  view.querySelectorAll('[data-bgt]').forEach(b => b.onclick = () => set({ bgTheme: b.dataset.bgt }));
   $('#apintro').onclick = () => set({ intro: S.intro === false });
   $('#apintros') && ($('#apintros').onclick = () => set({ introSound: S.introSound === false }));
   view.querySelectorAll('[data-acc]').forEach(b => b.onclick = () => set({ accent: b.dataset.acc }));
